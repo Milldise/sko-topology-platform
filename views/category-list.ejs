@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Солтүстік Қазақстан топонимдері</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Nunito', sans-serif; background-color: #f0f4f0; color: #1a2e1a; overflow-x: hidden; }
+        .cat-hero { position: relative; height: 380px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 70px; }
+        .cat-hero-bg { position: absolute; inset: 0; transition: background 0.5s; }
+        .cat-hero-pattern { position: absolute; inset: 0; opacity: 0.12; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+        .cat-hero-wave { position: absolute; bottom: -2px; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+        .cat-hero-wave svg { display: block; width: 100%; height: 70px; }
+        .cat-hero-content { position: relative; z-index: 3; text-align: center; color: white; }
+        .cat-hero-icon { font-size: 4.5rem; display: block; margin-bottom: 12px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); animation: floatIcon 3s ease-in-out infinite; }
+        @keyframes floatIcon { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+        .cat-hero-title { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 900; letter-spacing: 1px; text-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .cat-hero-subtitle { font-size: 1.1rem; opacity: 0.9; margin-top: 8px; font-weight: 500; }
+        .stats-bar { display: flex; justify-content: center; gap: 40px; padding: 22px 30px; background: white; box-shadow: 0 2px 20px rgba(0,0,0,0.06); flex-wrap: wrap; }
+        .stat-item { display: flex; align-items: center; gap: 10px; }
+        .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--cat-color, #00796b); }
+        .stat-label { font-size: 0.85rem; color: #666; line-height: 1.3; }
+        .search-filter-bar { max-width: 1200px; margin: 40px auto 0; padding: 0 30px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .search-wrapper { flex: 1; min-width: 260px; position: relative; }
+        .search-input { width: 100%; padding: 14px 20px 14px 50px; border: 2px solid #e0ece0; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: 1rem; background: white; color: #1a2e1a; transition: border-color 0.3s, box-shadow 0.3s; outline: none; }
+        .search-input:focus { border-color: var(--cat-color, #00796b); box-shadow: 0 0 0 4px rgba(0,121,107,0.1); }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; opacity: 0.5; }
+        .sort-select { padding: 14px 20px; border: 2px solid #e0ece0; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: 0.95rem; background: white; color: #1a2e1a; cursor: pointer; outline: none; appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300796b' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; transition: border-color 0.3s; }
+        .sort-select:focus { border-color: var(--cat-color, #00796b); }
+        .results-count { font-size: 0.95rem; color: #666; white-space: nowrap; }
+
+        /* ALPHABET BAR */
+        .alphabet-bar { max-width: 1200px; margin: 16px auto 0; padding: 0 30px; }
+        .alphabet-scroll { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 18px; background: white; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+        .alpha-btn { min-width: 36px; height: 36px; padding: 0 6px; border: 2px solid #e0ece0; border-radius: 9px; background: white; font-family: 'Nunito', sans-serif; font-size: 0.92rem; font-weight: 700; color: #555; cursor: pointer; transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.15s; display: flex; align-items: center; justify-content: center; }
+        .alpha-btn:hover:not(.disabled) { border-color: var(--cat-color, #00796b); color: var(--cat-color, #00796b); transform: translateY(-2px); }
+        .alpha-btn.active { background: var(--cat-color, #00796b); border-color: var(--cat-color, #00796b); color: white; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .alpha-btn.disabled { opacity: 0.25; cursor: default; pointer-events: none; }
+
+        .cards-grid { max-width: 1200px; margin: 24px auto 80px; padding: 0 30px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+        .page-background { position: fixed; inset: -10px; z-index: -1; background-repeat: no-repeat; background-position: bottom center; background-size: 100% auto; }
+        .topo-card { background: rgba(235,240,235,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 32px 80px rgba(0,0,0,0.25); border: 1px solid rgba(0,0,0,0.08); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease, background 0.3s ease; display: flex; flex-direction: column; opacity: 0; transform: translateY(30px); animation: cardReveal 0.5s ease forwards; }
+        @keyframes cardReveal { to { opacity: 1; transform: translateY(0); } }
+        .topo-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 30px 90px rgba(0,0,0,0.35); background: rgba(245,250,245,0.95); }
+        .card-visual { height: 140px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .card-visual-bg { position: absolute; inset: 0; background: linear-gradient(135deg, var(--cat-light, #e0f2f1), var(--cat-mid, #80cbc4)); }
+        .card-visual-icon { font-size: 3.5rem; position: relative; z-index: 1; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)); transition: transform 0.3s ease; }
+        .topo-card:hover .card-visual-icon { transform: scale(1.2) rotate(5deg); }
+        .card-circle { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.15); }
+        .card-body { padding: 22px 24px; flex: 1; display: flex; flex-direction: column; }
+        .card-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: #1a2e1a; margin-bottom: 8px; line-height: 1.3; }
+        .card-district { font-size: 0.82rem; color: var(--cat-color, #00796b); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
+        .card-desc { font-size: 0.92rem; color: #555; line-height: 1.6; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-footer { padding: 14px 24px; border-top: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
+        .card-tags { display: flex; gap: 6px; }
+        .card-tag { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: var(--cat-light, #e0f2f1); color: var(--cat-color, #00796b); }
+        .card-arrow { width: 34px; height: 34px; border-radius: 50%; background: var(--cat-color, #00796b); color: white; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: transform 0.3s ease, background 0.3s; }
+        .topo-card:hover .card-arrow { transform: translateX(4px); background: var(--cat-dark, #004d40); }
+        .empty-state { text-align: center; padding: 80px 20px; grid-column: 1 / -1; }
+        .empty-icon { font-size: 4rem; margin-bottom: 15px; }
+        .empty-title { font-size: 1.3rem; font-weight: 600; color: #333; margin-bottom: 8px; }
+        .empty-text { color: #777; font-size: 0.95rem; }
+        @media (max-width: 768px) {
+            .cat-hero { height: 300px; } .cat-hero-title { font-size: 2.2rem; } .cat-hero-icon { font-size: 3rem; }
+            .cards-grid { padding: 0 15px; gap: 16px; grid-template-columns: 1fr; }
+            .search-filter-bar, .alphabet-bar { padding: 0 15px; }
+            .alpha-btn { min-width: 32px; height: 32px; font-size: 0.82rem; }
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="page-background" id="pageBackground"></div>
+
+<header class="header">
+    <div class="container header-inner">
+        <a href="/"><img src="/images/logo.png" alt="Солтүстік Қазақстан топонимдері" class="logo-img"></a>
+        <nav class="nav">
+            <ul>
+                <li><a href="/">Басты бет</a></li>
+                <li class="dropdown">
+                    <a href="#" class="active">Сөздік</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/category/oikonym">Ойконимдер</a></li>
+                        <li><a href="/category/hydronym">Гидронимдер</a></li>
+                        <li><a href="/category/oronym">Оронимдер</a></li>
+                    </ul>
+                </li>
+                <li><a href="/map">Карта</a></li>
+                <li><a href="/facts">Деректер</a></li> <li><a href="/tasks">Тапсырмалар</a></li>
+                <li><a href="/games">Ойындар</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="cat-hero" id="catHero">
+    <div class="cat-hero-bg" id="heroBg"></div>
+    <div class="cat-hero-pattern"></div>
+    <div class="cat-hero-content">
+        <span class="cat-hero-icon" id="heroIcon">🏞️</span>
+        <h1 class="cat-hero-title"><%= title %></h1>
+        <p class="cat-hero-subtitle" id="heroSubtitle">Жүктелуде...</p>
+    </div>
+    <div class="cat-hero-wave">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path id="wavePath" d="M0,40 C360,80 1080,0 1440,40 L1440,70 L0,70 Z" fill="#f0f4f0"/>
+        </svg>
+    </div>
+</section>
+
+<div class="stats-bar">
+    <div class="stat-item"><span class="stat-num" id="totalCount"><%= items.length %></span><span class="stat-label">Жалпы<br>нысандар</span></div>
+    <div class="stat-item" id="stat2" style="display:none"><span class="stat-num" id="kazCount">—</span><span class="stat-label">Қазақша<br>атаулар</span></div>
+    <div class="stat-item" id="stat3" style="display:none"><span class="stat-num" id="slavCount">—</span><span class="stat-label">Славянша<br>атаулар</span></div>
+    <div class="stat-item" id="stat4" style="display:none"><span class="stat-num" id="districtCount">—</span><span class="stat-label">Аудан<br>қамтылды</span></div>
+</div>
+
+<div class="search-filter-bar">
+    <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Атауы бойынша іздеу...">
+    </div>
+    <select class="sort-select" id="sortSelect">
+        <option value="az">А → Я</option>
+        <option value="za">Я → А</option>
+        <option value="district">Аудан бойынша</option>
+    </select>
+    <span class="results-count" id="resultsCount"></span>
+</div>
+
+<!-- ALPHABET BAR -->
+<div class="alphabet-bar">
+    <div class="alphabet-scroll" id="alphabetScroll"></div>
+</div>
+
+<div class="cards-grid" id="cardsGrid">
+    <% items.forEach(function(item, index) { %>
+    <a href="/toponym/<%= item.id %>" class="topo-card"
+        style="animation-delay: <%= Math.min(index * 0.07, 1.2) %>s"
+        data-name="<%= item.name.toLowerCase() %>"
+        data-name-first="<%= item.name.charAt(0).toUpperCase() %>"
+        data-district="<%= (item.district || '').toLowerCase() %>"
+        data-origin="<%= item.origin || '' %>">
+        <div class="card-visual">
+            <div class="card-visual-bg"></div>
+            <div class="card-circle" style="width:120px;height:120px;top:-40px;right:-20px;"></div>
+            <div class="card-circle" style="width:60px;height:60px;bottom:-10px;left:20px;"></div>
+            <span class="card-visual-icon" id="icon-<%= item.id %>"></span>
+        </div>
+        <div class="card-body">
+            <div class="card-name"><%= item.name %></div>
+            <div class="card-district"><span>📍</span><%= item.district || 'Аудан белгісіз' %></div>
+            <p class="card-desc"><%= item.description || 'Этимологиялық мәлімет қолжетімсіз.' %></p>
+        </div>
+        <div class="card-footer">
+            <div class="card-tags">
+                <% if (item.origin === 'қаз') { %><span class="card-tag">Қазақша</span>
+                <% } else if (item.origin) { %><span class="card-tag">Славянша</span><% } %>
+                <% if (item.subtype) { %><span class="card-tag"><%= item.subtype === 'өзен' ? '🌊 Өзен' : '💧 Көл' %></span><% } %>
+            </div>
+            <div class="card-arrow">→</div>
+        </div>
+    </a>
+    <% }); %>
+    <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🔎</div>
+        <div class="empty-title">Нәтиже табылмады</div>
+        <p class="empty-text">Басқа кілт сөзбен іздеп көріңіз</p>
+    </div>
+</div>
+
+<footer style="margin-top:0;"><p>© 2026 Солтүстік Қазақстан топонимдері | Барлық құқықтар қорғалған</p></footer>
+<button class="help-fab" id="helpFab" title="Сайт туралы анықтама" aria-label="Анықтама">?</button>
+
+<!-- Оверлей + Модал -->
+<div class="help-overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="help-modal">
+
+        <div class="help-modal-header">
+            <button class="help-close" id="helpClose" aria-label="Жабу">✕</button>
+            <h2 id="helpModalTitle">🌿 Сайтты пайдалану нұсқаулығы</h2>
+            <p>«Солтүстік Қазақстан топонимдері» порталына қош келдіңіз!</p>
+        </div>
+
+        <div class="help-modal-body">
+
+            <!-- БАСТАПҚЫ БЕТ -->
+            <div class="help-section">
+                <div class="help-section-title">🗺️ Сайт не туралы?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">📖</span>
+                        <div>Бұл сайт Солтүстік Қазақстан облысының <strong>жер-су атаулары (топонимдерін)</strong> зерттеуге арналған. Мұнда ауылдар, өзендер, көлдер, таулар атауларының шығу тегі мен мағынасы туралы мәліметтер жинақталған.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЖЫЛДАМ НАВИГАЦИЯ -->
+            <div class="help-section">
+                <div class="help-section-title">⚡ Жылдам өту</div>
+                <div class="help-section-body">
+                    <div class="help-nav-grid">
+                        <a href="/" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🏠</span>Басты бет
+                        </a>
+                        <a href="/category/oikonym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🏘️</span>Ойконимдер
+                        </a>
+                        <a href="/category/hydronym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🌊</span>Гидронимдер
+                        </a>
+                        <a href="/category/oronym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">⛰️</span>Оронимдер
+                        </a>
+                        <a href="/map" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🗺️</span>Карта
+                        </a>
+                        <a href="/facts" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">💡</span>Деректер
+                        </a>
+                        <a href="/tasks" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">✏️</span>Тапсырмалар
+                        </a>
+                        <a href="/games" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🎮</span>Ойындар
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СӨЗДІК -->
+            <div class="help-section">
+                <div class="help-section-title">📚 Сөздік — топонимдерді қалай іздеуге болады?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">1️⃣</span>
+                        <div><strong>Жоғарғы мәзірден «Сөздік» бөлімін тап</strong> Үш санат бар: Ойконимдер, Гидронимдер, Оронимдер.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🔍</span>
+                        <div><strong>Іздеу жолы арқылы топонимді тап</strong> Атауының алғашқы әріптерін теру жеткілікті — жүйе өздігінен сүзеді.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🔤</span>
+                        <div><strong>Алфавит жолағын пайдалан</strong> Белгілі бір әріптен басталатын барлық атауларды көргің келсе — жоғарғы алфавит жолағынан сол әріпті бас.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🖱️</span>
+                        <div><strong>Картаға өту үшін атауын бас</strong> Топоним карточкасын басқанда толық сипаттама мен Яндекс картасы ашылады.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- САНАТТАР -->
+            <div class="help-section">
+                <div class="help-section-title">📂 Санаттар не дегенді білдіреді?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">🏘️</span>
+                        <div><strong>Ойконимдер</strong> Елді мекендер атаулары — қалалар, ауылдар, кенттер. Мысалы: Петропавл, Тайынша, Явленка.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🌊</span>
+                        <div><strong>Гидронимдер</strong> Су нысандарының атаулары — өзендер, көлдер, бұлақтар. Мысалы: Есіл, Имантау, Шалқар.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">⛰️</span>
+                        <div><strong>Оронимдер</strong> Жер бедері атаулары — таулар, төбелер, жазықтар. Мысалы: Айыртау, Сырымбет, Дәуқара.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ДЕРЕКТЕР МЕН ТАПСЫРМАЛАР -->
+            <div class="help-section">
+                <div class="help-section-title">💡 Деректер, Тапсырмалар, Ойындар</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">💡</span>
+                        <div><strong>Деректер бөлімі</strong> Петропавлдың тарихы, табиғат кереметтері, ауылдар туралы қызықты фактілер жинақталған.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">✏️</span>
+                        <div><strong>Тапсырмалар бөлімі</strong> 11 интерактивті жаттығу бар: бос орынды толтыр, сәйкестендір, сұрыпта — білімді бекіт!</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🎮</span>
+                        <div><strong>Ойындар порталы</strong> 10 ойын бар — Викторина, Анаграмма, Stop the Bus, Сөзді тап және т.б. Ойнап үйрен!</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🗺️</span>
+                        <div><strong>Карта бөлімі</strong> Топонимдердің облыс бойынша орналасуын картадан, тілдік жіктелуін кестеден көре аласың.</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align:center;font-size:.8rem;color:#aaa;margin-top:8px;">
+                © 2026 Солтүстік Қазақстан топонимдері
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const TYPE = '<%= categoryType %>';
+
+    const LANDSCAPES = {
+        oikonym: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 400"><rect width="1440" height="400" fill="#edf7ee"/><path d="M0,250 C150,228 320,255 520,235 C720,215 920,248 1120,228 C1280,212 1380,235 1440,228 L1440,400 L0,400Z" fill="#c8e6c9" opacity="0.65"/><path d="M0,282 C180,260 400,286 640,265 C860,244 1080,278 1280,258 C1370,248 1420,262 1440,258 L1440,400 L0,400Z" fill="#a5d6a7" opacity="0.7"/><path d="M0,312 C220,292 480,316 740,298 C980,280 1220,310 1440,295 L1440,400 L0,400Z" fill="#81c784" opacity="0.6"/><path d="M0,340 C300,324 620,344 940,330 C1160,320 1340,338 1440,330 L1440,400 L0,400Z" fill="#66bb6a" opacity="0.5"/><line x1="210" y1="308" x2="210" y2="286" stroke="#388e3c" stroke-width="1.5" opacity="0.35"/><line x1="680" y1="304" x2="680" y2="282" stroke="#388e3c" stroke-width="1.5" opacity="0.35"/><line x1="1150" y1="306" x2="1150" y2="284" stroke="#388e3c" stroke-width="1.5" opacity="0.35"/></svg>`,
+        hydronym: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 400"><rect width="1440" height="400" fill="#e8f4fd"/><path d="M0,215 C200,200 460,220 720,205 C980,190 1220,215 1440,202 L1440,235 L0,235Z" fill="#b3e5fc" opacity="0.55"/><path d="M0,233 C220,220 480,238 740,224 C980,210 1220,232 1440,220 L1440,256 L0,256Z" fill="#81d4fa" opacity="0.6"/><path d="M0,254 C240,242 520,258 800,244 C1040,230 1260,252 1440,240 L1440,400 L0,400Z" fill="#4fc3f7" opacity="0.3"/><path d="M0,272 C60,268 120,276 180,272 C240,268 300,276 360,272 C420,268 480,276 540,272 C600,268 660,276 720,272 C780,268 840,276 900,272 C960,268 1020,276 1080,272 C1140,268 1200,276 1260,272 C1320,268 1380,274 1440,272" stroke="#29b6f6" stroke-width="2.5" fill="none" opacity="0.5"/><path d="M0,294 C80,289 160,299 240,294 C320,289 400,299 480,294 C560,289 640,299 720,294 C800,289 880,299 960,294 C1040,289 1120,299 1200,294 C1280,289 1360,297 1440,294" stroke="#0288d1" stroke-width="2" fill="none" opacity="0.4"/></svg>`,
+        oronym: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 400"><rect width="1440" height="400" fill="#f5f0eb"/><path d="M0,262 L55,205 L115,238 L195,168 L275,220 L365,152 L455,208 L545,145 L635,202 L725,132 L815,190 L905,148 L995,204 L1085,158 L1175,208 L1265,162 L1355,205 L1440,178 L1440,400 L0,400Z" fill="#d7ccc8" opacity="0.65"/><path d="M0,288 L75,228 L165,265 L275,194 L375,248 L480,204 L590,258 L700,182 L810,238 L920,196 L1030,250 L1140,206 L1250,255 L1360,215 L1440,242 L1440,400 L0,400Z" fill="#bcaaa4" opacity="0.7"/><path d="M0,314 L110,260 L230,296 L370,228 L500,278 L630,240 L760,288 L900,222 L1020,272 L1150,234 L1280,280 L1390,248 L1440,265 L1440,400 L0,400Z" fill="#a1887f" opacity="0.65"/><path d="M0,342 C160,324 380,346 620,330 C840,314 1080,340 1300,324 L1440,325 L1440,400 L0,400Z" fill="#8d6e63" opacity="0.55"/></svg>`
+    };
+
+    const CONFIG = {
+        oikonym:  { gradient:'linear-gradient(135deg,#1b5e20 0%,#388e3c 50%,#66bb6a 100%)', color:'#2e7d32', light:'#e8f5e9', mid:'#a5d6a7', dark:'#1b5e20', icon:'🏘️', subtitle:'Елді мекен атаулары — қалалар, ауылдар, кенттер', bodyBg:'#edf7ee' },
+        hydronym: { gradient:'linear-gradient(135deg,#01579b 0%,#0288d1 50%,#4fc3f7 100%)', color:'#0277bd', light:'#e1f5fe', mid:'#81d4fa', dark:'#01579b', icon:'🌊', subtitle:'Су нысандарының атаулары — өзен, көл, бұлақ',    bodyBg:'#e8f4fd' },
+        oronym:   { gradient:'linear-gradient(135deg,#4e342e 0%,#8d6e63 50%,#d7b89c 100%)', color:'#6d4c41', light:'#efebe9', mid:'#bcaaa4', dark:'#4e342e', icon:'⛰️', subtitle:'Жер бедері атаулары — тау, төбе, жазық',         bodyBg:'#f5f0eb' }
+    };
+
+    const conf = CONFIG[TYPE] || CONFIG.oikonym;
+
+    document.documentElement.style.setProperty('--cat-color', conf.color);
+    document.documentElement.style.setProperty('--cat-light', conf.light);
+    document.documentElement.style.setProperty('--cat-mid',   conf.mid);
+    document.documentElement.style.setProperty('--cat-dark',  conf.dark);
+
+    const svgString = LANDSCAPES[TYPE] || LANDSCAPES.oikonym;
+    const encoded   = btoa(unescape(encodeURIComponent(svgString)));
+    document.body.style.backgroundColor = conf.bodyBg;
+    const pageBg = document.getElementById('pageBackground');
+    pageBg.style.backgroundImage = `url("data:image/svg+xml;base64,${encoded}")`;
+    pageBg.style.filter = 'blur(4px)';
+
+    document.getElementById('wavePath').setAttribute('fill', conf.bodyBg);
+    document.getElementById('heroBg').style.background = conf.gradient;
+    document.getElementById('heroIcon').textContent     = conf.icon;
+    document.getElementById('heroSubtitle').textContent = conf.subtitle;
+
+    const iconMap = {
+        oikonym:  ['🏘️','🏠','🏡','🌾','🏗️','🌆','🏚️','🏙️'],
+        hydronym: ['🌊','💧','🏞️','🌀','💦','🐟','🌿','🏄'],
+        oronym:   ['⛰️','🗻','🌄','🏔️','🪨','🌿','🦅','🏕️']
+    };
+    const icons = iconMap[TYPE] || iconMap.oikonym;
+    document.querySelectorAll('[id^="icon-"]').forEach((el, i) => { el.textContent = icons[i % icons.length]; });
+
+    const allCards  = Array.from(document.querySelectorAll('.topo-card'));
+    const kazCount  = allCards.filter(c => c.dataset.origin === 'қаз').length;
+    const slavCount = allCards.filter(c => c.dataset.origin && c.dataset.origin !== 'қаз').length;
+    const districts = new Set(allCards.map(c => c.dataset.district).filter(Boolean));
+    if (kazCount > 0 || slavCount > 0) {
+        document.getElementById('kazCount').textContent  = kazCount;
+        document.getElementById('slavCount').textContent = slavCount;
+        document.getElementById('stat2').style.display   = 'flex';
+        document.getElementById('stat3').style.display   = 'flex';
+    }
+    if (districts.size > 0) {
+        document.getElementById('districtCount').textContent = districts.size;
+        document.getElementById('stat4').style.display = 'flex';
+    }
+
+    // ════════════════════════════════════════════════
+    //  АЛФАВИТ ЖОЛАҒЫ
+    // ════════════════════════════════════════════════
+    const KAZ_ALPHA = [
+        'А','Ә','Б','В','Г','Ғ','Д','Е','Ё','Ж','З',
+        'И','Й','К','Қ','Л','М','Н','Ң','О','Ө','П',
+        'Р','С','Т','У','Ұ','Ү','Ф','Х','Һ','Ц','Ч',
+        'Ш','Щ','Ы','І','Э','Ю','Я'
+    ];
+
+    // Деректерде бар бастапқы әріптер
+    const existingLetters = new Set(allCards.map(c => c.dataset.nameFirst || ''));
+
+    let activeLetter = '';
+
+    const alphaWrap = document.getElementById('alphabetScroll');
+
+    // «Барлығы» батырмасы
+    const allBtn = document.createElement('button');
+    allBtn.className = 'alpha-btn active';
+    allBtn.textContent = 'Барлығы';
+    allBtn.style.minWidth = '72px';
+    allBtn.addEventListener('click', () => selectLetter(''));
+    alphaWrap.appendChild(allBtn);
+
+    // Бөлгіш
+    const divider = document.createElement('div');
+    divider.style.cssText = 'width:1px;background:#e8e8e8;margin:4px 2px;align-self:stretch;';
+    alphaWrap.appendChild(divider);
+
+    // Әріп батырмалары
+    KAZ_ALPHA.forEach(letter => {
+        const btn = document.createElement('button');
+        btn.className = 'alpha-btn';
+        btn.textContent = letter;
+        btn.dataset.letter = letter;
+        if (!existingLetters.has(letter)) btn.classList.add('disabled');
+        btn.addEventListener('click', () => { if (!btn.classList.contains('disabled')) selectLetter(letter); });
+        alphaWrap.appendChild(btn);
+    });
+
+    function selectLetter(letter) {
+        activeLetter = letter;
+        document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+        if (letter === '') {
+            allBtn.classList.add('active');
+        } else {
+            const target = alphaWrap.querySelector(`[data-letter="${letter}"]`);
+            if (target) target.classList.add('active');
+            // Іздеу жолын тазалау
+            document.getElementById('searchInput').value = '';
+        }
+        applyFilters();
+    }
+
+    // ════════════════════════════════════════════════
+    //  ІЗДЕУ + СҮЗГІ + СҰРЫПТАУ
+    // ════════════════════════════════════════════════
+    const searchInput  = document.getElementById('searchInput');
+    const sortSelect   = document.getElementById('sortSelect');
+    const grid         = document.getElementById('cardsGrid');
+    const emptyState   = document.getElementById('emptyState');
+    const resultsCount = document.getElementById('resultsCount');
+
+    searchInput.addEventListener('input', () => {
+        if (searchInput.value.trim()) {
+            activeLetter = '';
+            document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+            allBtn.classList.add('active');
+        }
+        applyFilters();
+    });
+
+    sortSelect.addEventListener('change', applyFilters);
+
+    function applyFilters() {
+        const q    = searchInput.value.toLowerCase().trim();
+        const sort = sortSelect.value;
+
+        let visible = allCards.filter(card => {
+            if (activeLetter && card.dataset.nameFirst !== activeLetter) return false;
+            if (q) return card.dataset.name.includes(q) || card.dataset.district.includes(q);
+            return true;
+        });
+
+        visible.sort((a, b) => {
+            if (sort === 'az')       return a.dataset.name.localeCompare(b.dataset.name, 'kk');
+            if (sort === 'za')       return b.dataset.name.localeCompare(a.dataset.name, 'kk');
+            if (sort === 'district') return a.dataset.district.localeCompare(b.dataset.district, 'kk');
+            return 0;
+        });
+
+        allCards.forEach(c => c.classList.add('hidden'));
+        visible.forEach((c, i) => {
+            c.classList.remove('hidden');
+            c.style.animationDelay = `${i * 0.04}s`;
+            grid.appendChild(c);
+        });
+
+        emptyState.classList.toggle('hidden', visible.length > 0);
+        resultsCount.textContent = visible.length > 0 ? `${visible.length} нысан табылды` : '';
+    }
+
+    resultsCount.textContent = `${allCards.length} нысан`;
+
+    (function() {
+        const fab     = document.getElementById('helpFab');
+        const overlay = document.getElementById('helpOverlay');
+        const closeBtn= document.getElementById('helpClose');
+
+        function openHelp()  { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function closeHelp() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+
+        // Делаем closeHelp глобальной (для ссылок внутри модала)
+        window.closeHelp = closeHelp;
+
+        fab.addEventListener('click', openHelp);
+        closeBtn.addEventListener('click', closeHelp);
+
+        // Клик вне модала — закрыть
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) closeHelp();
+        });
+
+        // ESC — закрыть
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeHelp();
+        });
+    })();
+
+</script>
+</body>
+</html>

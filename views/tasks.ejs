@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тапсырмалар | Солтүстік Қазақстан топонимдері</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #edf6f0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400'%3E%3Crect width='1440' height='400' fill='%23edf6f0'/%3E%3Cpath d='M0,282 C180,260 400,286 640,265 C860,244 1080,278 1280,258 C1370,248 1420,262 1440,258 L1440,400 L0,400Z' fill='%23a5d6a7' opacity='0.5'/%3E%3Cpath d='M0,312 C220,292 480,316 740,298 C980,280 1220,310 1440,295 L1440,400 L0,400Z' fill='%2381c784' opacity='0.4'/%3E%3Cpath d='M0,345 C300,330 680,348 1000,334 C1220,324 1380,340 1440,335 L1440,400 L0,400Z' fill='%2366bb6a' opacity='0.35'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: bottom center;
+      background-size: 100% auto;
+      background-attachment: fixed;
+      color: #1a2e1a;
+      overflow-x: hidden;
+    }
+
+    /* ══════════════════ HERO ══════════════════ */
+    .tasks-hero {
+      position: relative;
+      height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden; margin-top: 70px;
+      background: linear-gradient(135deg, #004d40 0%, #00796b 55%, #26a69a 100%);
+    }
+    .tasks-hero::before {
+      content:''; position:absolute; inset:0; opacity:.08;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .tasks-hero-content { position:relative; z-index:2; color:white; }
+    .tasks-hero h1 {
+      font-family:'Playfair Display',serif; font-size:3rem; font-weight:900;
+      text-shadow: 0 2px 20px rgba(0,0,0,.3); margin-bottom:10px;
+    }
+    .tasks-hero p { font-size:1.1rem; opacity:.9; }
+    .tasks-hero-wave { position:absolute; bottom:-2px; left:0; width:100%; overflow:hidden; line-height:0; }
+    .tasks-hero-wave svg { display:block; width:100%; height:60px; }
+
+    /* ══════════════════ WRAPPER ══════════════════ */
+    .page-wrap { max-width:1100px; margin:0 auto; padding:50px 24px 100px; }
+
+    /* ══════════════════ SECTION TITLES ══════════════════ */
+    .section-label {
+      display:inline-flex; align-items:center; gap:10px;
+      background: linear-gradient(135deg, #00796b, #26a69a);
+      color:white; border-radius:50px; padding:8px 22px;
+      font-size:.85rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:1px; margin-bottom:20px;
+    }
+    .section-title {
+      font-family:'Playfair Display',serif; font-size:2rem;
+      color:#1b4a3a; margin-bottom:8px;
+    }
+    .section-sub { font-size:.97rem; color:#666; margin-bottom:36px; line-height:1.6; }
+
+    /* ══════════════════ FACTS GRID ══════════════════ */
+    .facts-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+      gap:24px; margin-bottom:70px;
+    }
+
+    .fact-card {
+      background:white; border-radius:20px;
+      padding:28px 26px 22px;
+      box-shadow: 0 4px 22px rgba(0,0,0,.07);
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+      opacity:0; transform:translateY(24px);
+      animation: fadeUp .5s ease forwards;
+      border-top: 5px solid var(--fc, #26a69a);
+      position:relative; overflow:hidden;
+    }
+    .fact-card::before {
+      content:''; position:absolute; top:-30px; right:-30px;
+      width:100px; height:100px; border-radius:50%;
+      background:var(--fc, #26a69a); opacity:.06;
+    }
+    .fact-card:hover { transform:translateY(-6px); box-shadow:0 18px 45px rgba(0,0,0,.11); }
+
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+    .fact-card-tag {
+      display:inline-block; padding:3px 12px; border-radius:20px;
+      font-size:.75rem; font-weight:700; margin-bottom:12px;
+      background:var(--ft, #e0f2f1); color:var(--fc, #00796b);
+    }
+    .fact-card-title {
+      font-family:'Playfair Display',serif; font-size:1.25rem;
+      color:#1a2e1a; margin-bottom:10px; font-weight:700;
+    }
+    .fact-card-body { font-size:.93rem; color:#555; line-height:1.7; }
+    .fact-card-body strong { color:#1a2e1a; }
+
+    /* ══════════════════ TASKS ══════════════════ */
+    .tasks-list { display:flex; flex-direction:column; gap:28px; margin-bottom:70px; }
+
+    .task-block {
+      background:white; border-radius:20px;
+      padding:36px 36px 28px;
+      box-shadow:0 4px 22px rgba(0,0,0,.07);
+      opacity:0; transform:translateY(24px);
+      animation: fadeUp .5s ease forwards;
+    }
+
+    .task-number {
+      display:inline-flex; align-items:center; justify-content:center;
+      width:36px; height:36px; border-radius:50%;
+      background: linear-gradient(135deg,#00796b,#26a69a);
+      color:white; font-weight:800; font-size:1rem;
+      margin-right:12px; flex-shrink:0;
+    }
+    .task-header { display:flex; align-items:flex-start; gap:0; margin-bottom:20px; }
+    .task-title { font-size:1.1rem; font-weight:700; color:#1a2e1a; line-height:1.5; padding-top:5px; }
+
+    /* Drag-and-drop сұрыптау */
+    .sort-container { display:flex; gap:20px; flex-wrap:wrap; }
+    .sort-items { flex:1; min-width:200px; }
+    .sort-col-title { font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:#00796b; margin-bottom:10px; }
+    .sort-drop-zone {
+      min-height:120px; background:#f8fdf9;
+      border:2px dashed #b2dfdb; border-radius:14px; padding:12px;
+      display:flex; flex-direction:column; gap:8px; transition:.2s;
+    }
+    .sort-drop-zone.drag-over { border-color:#00796b; background:#e0f2f1; }
+
+    .sort-item {
+      background:white; border:2px solid #e0ece0; border-radius:10px;
+      padding:10px 14px; font-size:.9rem; font-weight:600; cursor:grab;
+      user-select:none; transition:.2s; color:#1a2e1a;
+      display:flex; align-items:center; gap:8px;
+    }
+    .sort-item::before { content:'⠿'; color:#ccc; font-size:1rem; }
+    .sort-item:hover { border-color:#26a69a; background:#f0faf9; }
+    .sort-item.dragging { opacity:.4; }
+
+    /* Fill-in-the-blank */
+    .fill-sentence {
+      font-size:1rem; line-height:2.2; color:#333;
+      background:#f8fdf9; border-radius:12px; padding:18px 22px; margin-bottom:16px;
+    }
+    .blank-input {
+      border:none; border-bottom:2px solid #26a69a;
+      background:transparent; font-family:'Nunito',sans-serif;
+      font-size:1rem; font-weight:700; color:#00796b;
+      width:130px; text-align:center; outline:none; padding:2px 4px;
+      transition:.2s;
+    }
+    .blank-input:focus { border-bottom-color:#00796b; }
+    .blank-input.correct { color:#2e7d32; border-bottom-color:#2e7d32; }
+    .blank-input.wrong   { color:#c62828; border-bottom-color:#c62828; animation:shake .4s; }
+
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+    /* Choose-category */
+    .choose-grid { display:flex; flex-direction:column; gap:14px; }
+    .choose-row {
+      display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    }
+    .choose-toponym {
+      background:#f8fdf9; border:2px solid #b2dfdb; border-radius:10px;
+      padding:10px 18px; font-weight:700; font-size:.97rem; min-width:160px; color:#1a2e1a;
+    }
+    .choose-btn-group { display:flex; gap:8px; flex-wrap:wrap; }
+    .choose-btn {
+      border:2px solid #e0e0e0; background:white; border-radius:50px;
+      padding:7px 16px; font-family:'Nunito',sans-serif; font-size:.85rem;
+      font-weight:700; cursor:pointer; transition:.2s; color:#555;
+    }
+    .choose-btn:hover:not(.locked) { border-color:#26a69a; color:#00796b; }
+    .choose-btn.selected-correct { border-color:#2e7d32; background:#e8f5e9; color:#2e7d32; }
+    .choose-btn.selected-wrong   { border-color:#c62828; background:#ffcdd2; color:#c62828; }
+    .choose-btn.locked { cursor:default; }
+    .choose-btn.reveal { border-color:#2e7d32; background:#e8f5e9; color:#2e7d32; }
+
+    /* Crossword clues */
+    .clues-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .clue-item {
+      background:#f8fdf9; border-radius:12px; padding:14px 16px;
+      border-left:4px solid #26a69a;
+    }
+    .clue-q { font-size:.88rem; color:#666; margin-bottom:6px; }
+    .clue-input {
+      width:100%; border:none; border-bottom:2px solid #b2dfdb;
+      background:transparent; font-family:'Nunito',sans-serif;
+      font-size:1rem; font-weight:700; color:#00796b;
+      outline:none; padding:2px 0; transition:.2s;
+    }
+    .clue-input:focus { border-bottom-color:#00796b; }
+    .clue-input.correct { color:#2e7d32; border-bottom-color:#2e7d32; }
+    .clue-input.wrong   { color:#c62828; border-bottom-color:#c62828; animation:shake .4s; }
+
+    /* Buttons */
+    .btn-check {
+      background:linear-gradient(135deg,#00796b,#26a69a);
+      color:white; border:none; padding:12px 28px; border-radius:50px;
+      font-family:'Nunito',sans-serif; font-size:.97rem; font-weight:700;
+      cursor:pointer; margin-top:18px;
+      box-shadow:0 4px 14px rgba(0,121,107,.28);
+      transition:transform .2s, box-shadow .2s;
+    }
+    .btn-check:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,121,107,.35); }
+
+    .task-result {
+      margin-top:14px; padding:12px 18px; border-radius:10px;
+      font-weight:700; font-size:.95rem; min-height:20px; transition:.3s;
+    }
+    .task-result.ok  { background:#e8f5e9; color:#2e7d32; }
+    .task-result.err { background:#fff3e0; color:#e65100; }
+
+    /* ══════════════════ RESPONSIVE ══════════════════ */
+    @media (max-width:700px) {
+      .tasks-hero h1 { font-size:2rem; }
+      .task-block { padding:24px 16px 20px; }
+      .clues-grid { grid-template-columns:1fr; }
+      .sort-container { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="/"><img src="/images/logo.png" alt="Солтүстік Қазақстан топонимдері" class="logo-img"></a>
+    <nav class="nav">
+      <ul>
+        <li><a href="/">Басты бет</a></li>
+        <li class="dropdown">
+          <a href="#">Сөздік</a>
+          <ul class="dropdown-menu">
+            <li><a href="/category/oikonym">Ойконимдер</a></li>
+            <li><a href="/category/hydronym">Гидронимдер</a></li>
+            <li><a href="/category/oronym">Оронимдер</a></li>
+          </ul>
+        </li>
+        <li><a href="/map">Карта</a></li>
+        <li><a href="/facts">Деректер</a></li>
+       <li><a href="/tasks" class="active">Тапсырмалар</a></li>
+        <li><a href="/games">Ойындар</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="tasks-hero">
+  <div class="tasks-hero-content">
+    <h1>Тапсырмалар</h1>
+    <p>Топонимдер бойынша білімді бекіту жаттығулары</p>
+  </div>
+  <div class="tasks-hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#edf6f0"/>
+    </svg>
+  </div>
+</section>
+
+<div class="page-wrap">
+
+
+
+  <!-- ══════════════════════════════════════════
+       ТАПСЫРМАЛАР
+  ══════════════════════════════════════════ -->
+  <div style="margin-bottom:16px;">
+    <span class="section-label">✏️ Жаттығулар</span>
+    <h2 class="section-title">Интерактивті тапсырмалар</h2>
+    <p class="section-sub">Топонимдер бойынша білімді тексер. Тапсырмаларды орындап, нәтижені тексер.</p>
+  </div>
+
+  <div class="tasks-list">
+
+    <!-- ── ТАПСЫРМА 1: Бос орынды толтыр ── -->
+    <div class="task-block" style="animation-delay:.05s">
+      <div class="task-header">
+        <span class="task-number">1</span>
+        <div class="task-title">Бос орынды толтыр — Топонимдердің мағынасын жаз</div>
+      </div>
+      <div class="fill-sentence" id="fill-sentences">
+        <!-- JS рендерит -->
+      </div>
+      <button class="btn-check" onclick="checkFill()">Тексеру</button>
+      <div class="task-result" id="fill-result"></div>
+    </div>
+
+    <!-- ── ТАПСЫРМА 2: Категорияны анықта ── -->
+    <div class="task-block" style="animation-delay:.10s">
+      <div class="task-header">
+        <span class="task-number">2</span>
+        <div class="task-title">Топонимнің түрін анықта — ойконим, гидроним немесе ороним?</div>
+      </div>
+      <div class="choose-grid" id="choose-grid"><!-- JS --></div>
+      <button class="btn-check" onclick="checkChoose()">Тексеру</button>
+      <div class="task-result" id="choose-result"></div>
+    </div>
+
+    <!-- ── ТАПСЫРМА 3: Сұрыпта (Drag & Drop) ── -->
+    <div class="task-block" style="animation-delay:.15s">
+      <div class="task-header">
+        <span class="task-number">3</span>
+        <div class="task-title">Топонимдерді шығу тегі бойынша сұрыпта — қазақша немесе славянша</div>
+      </div>
+      <p style="font-size:.9rem;color:#888;margin-bottom:16px;">Атауларды тышқанмен сәйкес бағанға апар (немесе кнопка арқылы таңда).</p>
+      <div class="sort-container">
+        <div class="sort-items">
+          <div class="sort-col-title">📦 Атаулар</div>
+          <div class="sort-drop-zone" id="sort-source"></div>
+        </div>
+        <div class="sort-items">
+          <div class="sort-col-title" style="color:#c0392b;">🇰🇿 Қазақша</div>
+          <div class="sort-drop-zone" id="sort-kaz"></div>
+        </div>
+        <div class="sort-items">
+          <div class="sort-col-title" style="color:#1565c0;">🌍 Славянша</div>
+          <div class="sort-drop-zone" id="sort-slav"></div>
+        </div>
+      </div>
+      <button class="btn-check" onclick="checkSort()">Тексеру</button>
+      <div class="task-result" id="sort-result"></div>
+    </div>
+
+    <!-- ── ТАПСЫРМА 4: Сипаттамадан атауды тап ── -->
+    <div class="task-block" style="animation-delay:.20s">
+      <div class="task-header">
+        <span class="task-number">4</span>
+        <div class="task-title">Сипаттамасы бойынша топонимді тап</div>
+      </div>
+      <div class="clues-grid" id="clues-grid"><!-- JS --></div>
+      <button class="btn-check" onclick="checkClues()">Тексеру</button>
+      <div class="task-result" id="clues-result"></div>
+    </div>
+
+    <!-- ── ТАПСЫРМА 5: Дұрыс / Бұрыс ── -->
+    <div class="task-block" style="animation-delay:.25s">
+      <div class="task-header">
+        <span class="task-number">5</span>
+        <div class="task-title">Дұрыс па, бұрыс па? — Пікірді бағала</div>
+      </div>
+      <div id="truefalse-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+      <button class="btn-check" onclick="checkTF()">Тексеру</button>
+      <div class="task-result" id="tf-result"></div>
+    </div>
+
+    <div class="task-block" style="animation-delay:.30s">
+          <div class="task-header">
+            <span class="task-number">6</span>
+            <div class="task-title">«Жер-судың сырын аш» — Атауды мағынасымен сәйкестендір</div>
+          </div>
+          <p style="font-size:.9rem;color:#888;margin-bottom:20px;">
+            Оң жақтағы мағынаны сол жақтағы атауға апар (немесе таңда). Әр атаудың бір ғана дұрыс жұбы бар.
+          </p>
+
+          <div style="display:flex;gap:24px;flex-wrap:wrap;">
+            <!-- Левая колонка: атауы -->
+            <div style="flex:1;min-width:200px;">
+              <div class="sort-col-title" style="margin-bottom:10px;">📍 Атаулар</div>
+              <div style="display:flex;flex-direction:column;gap:10px;" id="match-left"></div>
+            </div>
+            <!-- Правая колонка: мағынасы -->
+            <div style="flex:2;min-width:260px;">
+              <div class="sort-col-title" style="margin-bottom:10px;">📖 Мағынасы</div>
+              <div style="display:flex;flex-direction:column;gap:10px;" id="match-right"></div>
+            </div>
+          </div>
+
+          <button class="btn-check" onclick="checkMatch()">Тексеру</button>
+          <div class="task-result" id="match-result"></div>
+        </div>
+
+        <!-- ── ТАПСЫРМА 7: Ауыл атауларын сәйкестендір ── -->
+        <div class="task-block" style="animation-delay:.35s">
+          <div class="task-header">
+            <span class="task-number">7</span>
+            <div class="task-title">Ауыл атауын мағынасымен сәйкестендір</div>
+          </div>
+          <p style="font-size:.9rem;color:#888;margin-bottom:20px;">Әр ауылдың мағыналық сипаттамасын дұрыс таңда.</p>
+          <div style="display:flex;gap:24px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:180px;">
+              <div class="sort-col-title" style="margin-bottom:10px;">🏘️ Ауыл атаулары</div>
+              <div style="display:flex;flex-direction:column;gap:10px;" id="match2-left"></div>
+            </div>
+            <div style="flex:2;min-width:260px;">
+              <div class="sort-col-title" style="margin-bottom:10px;">📖 Мағынасы</div>
+              <div style="display:flex;flex-direction:column;gap:10px;" id="match2-right"></div>
+            </div>
+          </div>
+          <button class="btn-check" onclick="checkMatch2()">Тексеру</button>
+          <div class="task-result" id="match2-result"></div>
+        </div>
+
+        <!-- ── ТАПСЫРМА 8: Анаграмма ── -->
+        <div class="task-block" style="animation-delay:.40s">
+          <div class="task-header">
+            <span class="task-number">8</span>
+            <div class="task-title">«Топонимдерді жина» — Анаграмманы шеш</div>
+          </div>
+          <p style="font-size:.9rem;color:#888;margin-bottom:20px;">
+            Шатастырылған әріптерден СҚО-дағы жер атауын құрастыр.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:14px;" id="anagram-list"></div>
+          <button class="btn-check" onclick="checkAnagram()">Тексеру</button>
+          <div class="task-result" id="anagram-result"></div>
+        </div>
+
+        <!-- ── ТАПСЫРМА 9: Географиялық математика ── -->
+        <div class="task-block" style="animation-delay:.45s">
+          <div class="task-header">
+            <span class="task-number">9</span>
+            <div class="task-title">«Географиялық математика» — Екі бөліктен атауды құрастыр</div>
+          </div>
+          <p style="font-size:.9rem;color:#888;margin-bottom:20px;">
+            Түбір мен жалғауды қосып, Айыртау ауданының нысанын жаз.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:10px;" class="geo-math-header">
+            <div class="sort-col-title">Түбір</div>
+            <div class="sort-col-title">Жалғау</div>
+            <div class="sort-col-title">Атауыңды жаз</div>
+          </div>
+          <div id="geomath-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <button class="btn-check" onclick="checkGeoMath()">Тексеру</button>
+          <div class="task-result" id="geomath-result"></div>
+        </div>
+
+
+    <!-- ── ТАПСЫРМА 10:  ── -->
+    <div class="task-block" style="animation-delay:.50s">
+          <div class="task-header">
+            <span class="task-number">10</span>
+            <div class="task-title">«Артығын тап» — Топқа сәйкес келмейтін атауды көрсет</div>
+          </div>
+          <p style="font-size:.9rem;color:#888;margin-bottom:20px;">Әр қатардағы «артық» топонимді тап (мағынасы немесе түрі бойынша).</p>
+          <div id="odd-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+          <button class="btn-check" onclick="checkOdd()">Тексеру</button>
+          <div class="task-result" id="odd-result"></div>
+        </div>
+
+        <div class="task-block" style="animation-delay:.55s">
+          <div class="task-header">
+            <span class="task-number">11</span>
+            <div class="task-title">«Ауданды анықта» — Елді мекен қай ауданда орналасқан?</div>
+          </div>
+          <div class="choose-grid" id="district-grid"></div>
+          <button class="btn-check" onclick="checkDistrict()">Тексеру</button>
+          <div class="task-result" id="district-result"></div>
+        </div>
+
+
+  </div>
+</div><!-- /page-wrap -->
+
+<footer style="margin-top:0;">
+  <p>© 2026 Солтүстік Қазақстан топонимдері | Барлық құқықтар қорғалған</p>
+</footer>
+
+<button class="help-fab" id="helpFab" title="Сайт туралы анықтама" aria-label="Анықтама">?</button>
+
+<!-- Оверлей + Модал -->
+<div class="help-overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="help-modal">
+
+        <div class="help-modal-header">
+            <button class="help-close" id="helpClose" aria-label="Жабу">✕</button>
+            <h2 id="helpModalTitle">🌿 Сайтты пайдалану нұсқаулығы</h2>
+            <p>«Солтүстік Қазақстан топонимдері» порталына қош келдіңіз!</p>
+        </div>
+
+        <div class="help-modal-body">
+
+            <!-- БАСТАПҚЫ БЕТ -->
+            <div class="help-section">
+                <div class="help-section-title">🗺️ Сайт не туралы?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">📖</span>
+                        <div>Бұл сайт Солтүстік Қазақстан облысының <strong>жер-су атаулары (топонимдерін)</strong> зерттеуге арналған. Мұнда ауылдар, өзендер, көлдер, таулар атауларының шығу тегі мен мағынасы туралы мәліметтер жинақталған.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЖЫЛДАМ НАВИГАЦИЯ -->
+            <div class="help-section">
+                <div class="help-section-title">⚡ Жылдам өту</div>
+                <div class="help-section-body">
+                    <div class="help-nav-grid">
+                        <a href="/" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🏠</span>Басты бет
+                        </a>
+                        <a href="/category/oikonym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🏘️</span>Ойконимдер
+                        </a>
+                        <a href="/category/hydronym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🌊</span>Гидронимдер
+                        </a>
+                        <a href="/category/oronym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">⛰️</span>Оронимдер
+                        </a>
+                        <a href="/map" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🗺️</span>Карта
+                        </a>
+                        <a href="/facts" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">💡</span>Деректер
+                        </a>
+                        <a href="/tasks" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">✏️</span>Тапсырмалар
+                        </a>
+                        <a href="/games" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🎮</span>Ойындар
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СӨЗДІК -->
+            <div class="help-section">
+                <div class="help-section-title">📚 Сөздік — топонимдерді қалай іздеуге болады?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">1️⃣</span>
+                        <div><strong>Жоғарғы мәзірден «Сөздік» бөлімін тап</strong> Үш санат бар: Ойконимдер, Гидронимдер, Оронимдер.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🔍</span>
+                        <div><strong>Іздеу жолы арқылы топонимді тап</strong> Атауының алғашқы әріптерін теру жеткілікті — жүйе өздігінен сүзеді.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🔤</span>
+                        <div><strong>Алфавит жолағын пайдалан</strong> Белгілі бір әріптен басталатын барлық атауларды көргің келсе — жоғарғы алфавит жолағынан сол әріпті бас.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🖱️</span>
+                        <div><strong>Картаға өту үшін атауын бас</strong> Топоним карточкасын басқанда толық сипаттама мен Яндекс картасы ашылады.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- САНАТТАР -->
+            <div class="help-section">
+                <div class="help-section-title">📂 Санаттар не дегенді білдіреді?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">🏘️</span>
+                        <div><strong>Ойконимдер</strong> Елді мекендер атаулары — қалалар, ауылдар, кенттер. Мысалы: Петропавл, Тайынша, Явленка.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🌊</span>
+                        <div><strong>Гидронимдер</strong> Су нысандарының атаулары — өзендер, көлдер, бұлақтар. Мысалы: Есіл, Имантау, Шалқар.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">⛰️</span>
+                        <div><strong>Оронимдер</strong> Жер бедері атаулары — таулар, төбелер, жазықтар. Мысалы: Айыртау, Сырымбет, Дәуқара.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ДЕРЕКТЕР МЕН ТАПСЫРМАЛАР -->
+            <div class="help-section">
+                <div class="help-section-title">💡 Деректер, Тапсырмалар, Ойындар</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">💡</span>
+                        <div><strong>Деректер бөлімі</strong> Петропавлдың тарихы, табиғат кереметтері, ауылдар туралы қызықты фактілер жинақталған.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">✏️</span>
+                        <div><strong>Тапсырмалар бөлімі</strong> 11 интерактивті жаттығу бар: бос орынды толтыр, сәйкестендір, сұрыпта — білімді бекіт!</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🎮</span>
+                        <div><strong>Ойындар порталы</strong> 10 ойын бар — Викторина, Анаграмма, Stop the Bus, Сөзді тап және т.б. Ойнап үйрен!</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🗺️</span>
+                        <div><strong>Карта бөлімі</strong> Топонимдердің облыс бойынша орналасуын картадан, тілдік жіктелуін кестеден көре аласың.</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align:center;font-size:.8rem;color:#aaa;margin-top:8px;">
+                © 2026 Солтүстік Қазақстан топонимдері
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const fab     = document.getElementById('helpFab');
+    const overlay = document.getElementById('helpOverlay');
+    const closeBtn= document.getElementById('helpClose');
+
+    function openHelp()  { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeHelp() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+
+    // Делаем closeHelp глобальной (для ссылок внутри модала)
+    window.closeHelp = closeHelp;
+
+    fab.addEventListener('click', openHelp);
+    closeBtn.addEventListener('click', closeHelp);
+
+    // Клик вне модала — закрыть
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) closeHelp();
+    });
+
+    // ESC — закрыть
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeHelp();
+    });
+})();
+</script>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 1 — Бос орынды толтыр
+// ══════════════════════════════════════════════════════
+const fillData = [
+  { before:"«Есіл» атауының мағынасы — ", answer:"сабырлы", after:"." },
+  { before:"Петропавлдың қазақша аты — ", answer:"Қызылжар", after:", бұл «қызыл жарқабақ» дегенді білдіреді." },
+  { before:"Айыртау атауы ", answer:"айыр", after:" пішінді тауға байланысты қойылған." },
+  { before:"«Тал» ағашына байланысты аталған СҚО көлі — ", answer:"Талдыкөл", after:"." },
+  { before:"«Сор» сөзі топонимде ", answer:"тұзды жер", after:" дегенді білдіреді." },
+];
+
+(function buildFill() {
+  const el = document.getElementById('fill-sentences');
+  fillData.forEach((item, i) => {
+    const p = document.createElement('p');
+    p.style.marginBottom = '10px';
+    p.innerHTML = `${item.before}<input class="blank-input" id="fill-${i}" placeholder="..." autocomplete="off">${item.after}`;
+    el.appendChild(p);
+  });
+})();
+
+function checkFill() {
+  let ok = 0;
+  fillData.forEach((item, i) => {
+    const inp = document.getElementById('fill-' + i);
+    inp.classList.remove('correct','wrong');
+    const val = inp.value.trim().toLowerCase();
+    const ans = item.answer.toLowerCase();
+    if (val === ans || ans.includes(val) && val.length >= 3) {
+      inp.classList.add('correct'); inp.value = item.answer; ok++;
+    } else {
+      inp.classList.add('wrong');
+    }
+  });
+  const res = document.getElementById('fill-result');
+  if (ok === fillData.length) {
+    res.textContent = `✅ Керемет! Барлық ${ok} жауап дұрыс!`;
+    res.className = 'task-result ok';
+  } else {
+    res.textContent = `${ok} / ${fillData.length} дұрыс. Қызыл белгіленгендерді қайта байқап көр.`;
+    res.className = 'task-result err';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 2 — Категорияны анықта
+// ══════════════════════════════════════════════════════
+const chooseData = [
+  { name:"Есіл",      answer:"Гидроним",  opts:["Ойконим","Гидроним","Ороним"] },
+  { name:"Петропавл", answer:"Ойконим",   opts:["Ойконим","Гидроним","Ороним"] },
+  { name:"Айыртау",   answer:"Ороним",    opts:["Ойконим","Гидроним","Ороним"] },
+  { name:"Имантау",   answer:"Гидроним",  opts:["Ойконим","Гидроним","Ороним"] },
+  { name:"Мамлютка",  answer:"Ойконим",   opts:["Ойконим","Гидроним","Ороним"] },
+  { name:"Сырымбет",  answer:"Ороним",    opts:["Ойконим","Гидроним","Ороним"] },
+];
+
+(function buildChoose() {
+  const grid = document.getElementById('choose-grid');
+  chooseData.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'choose-row';
+    let btns = item.opts.map(opt =>
+      `<button class="choose-btn" id="cbtn-${i}-${opt}" onclick="selectChoose(${i},'${opt}')">${opt}</button>`
+    ).join('');
+    row.innerHTML = `<div class="choose-toponym">${item.name}</div><div class="choose-btn-group">${btns}</div>`;
+    grid.appendChild(row);
+  });
+})();
+
+function selectChoose(i, opt) {
+  chooseData[i].opts.forEach(o => {
+    const b = document.getElementById(`cbtn-${i}-${o}`);
+    b.classList.remove('selected-correct','selected-wrong','locked');
+  });
+  const btn = document.getElementById(`cbtn-${i}-${opt}`);
+  btn.classList.add(opt === chooseData[i].answer ? 'selected-correct' : 'selected-wrong');
+  chooseData[i].selected = opt;
+}
+
+function checkChoose() {
+  let ok = 0;
+  chooseData.forEach((item, i) => {
+    if (!item.selected) return;
+    item.opts.forEach(o => document.getElementById(`cbtn-${i}-${o}`).classList.add('locked'));
+    const correct = document.getElementById(`cbtn-${i}-${item.answer}`);
+    correct.classList.add('reveal');
+    if (item.selected === item.answer) ok++;
+  });
+  const res = document.getElementById('choose-result');
+  if (ok === chooseData.length) {
+    res.textContent = `✅ Барлық ${ok} жауап дұрыс!`; res.className = 'task-result ok';
+  } else {
+    res.textContent = `${ok} / ${chooseData.length} дұрыс. Жасыл — дұрыс жауаптар.`; res.className = 'task-result err';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 3 — Drag & Drop сұрыптау
+// ══════════════════════════════════════════════════════
+const sortData = [
+  { name:"Айыртау",      cat:"kaz" },
+  { name:"Донецкое",     cat:"slav" },
+  { name:"Талдыкөл",     cat:"kaz" },
+  { name:"Мироновка",    cat:"slav" },
+  { name:"Жыңғылдысор",  cat:"kaz" },
+  { name:"Краснокаменка",cat:"slav" },
+  { name:"Саумалкөл",    cat:"kaz" },
+  { name:"Кантемировка", cat:"slav" },
+];
+
+let draggedEl = null;
+
+(function buildSort() {
+  const src = document.getElementById('sort-source');
+  shuffle([...sortData]).forEach(item => {
+    src.appendChild(makeSortItem(item));
+  });
+  ['sort-source','sort-kaz','sort-slav'].forEach(id => {
+    const zone = document.getElementById(id);
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', ()=> zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault(); zone.classList.remove('drag-over');
+      if (draggedEl) zone.appendChild(draggedEl);
+    });
+  });
+})();
+
+function makeSortItem(item) {
+  const el = document.createElement('div');
+  el.className = 'sort-item';
+  el.textContent = item.name;
+  el.dataset.cat = item.cat;
+  el.draggable = true;
+
+  // мобильный tap-to-select
+  el.addEventListener('click', () => {
+    if (el.parentElement.id === 'sort-source') {
+      showSortModal(el);
+    }
+  });
+
+  el.addEventListener('dragstart', () => { draggedEl = el; el.classList.add('dragging'); });
+  el.addEventListener('dragend',   () => { draggedEl = null; el.classList.remove('dragging'); });
+  return el;
+}
+
+function showSortModal(el) {
+  // простой click-выбор для мобильных
+  const choice = window.confirm(`«${el.textContent}» — қазай шығу тегі:\nOK = Қазақша\nCancel = Славянша`);
+  const target = document.getElementById(choice ? 'sort-kaz' : 'sort-slav');
+  target.appendChild(el);
+}
+
+function checkSort() {
+  let ok = 0, total = 0;
+  ['sort-kaz','sort-slav'].forEach(id => {
+    const zone = document.getElementById(id);
+    [...zone.querySelectorAll('.sort-item')].forEach(el => {
+      total++;
+      const correct = (id === 'sort-kaz' && el.dataset.cat === 'kaz') ||
+                      (id === 'sort-slav' && el.dataset.cat === 'slav');
+      el.style.borderColor = correct ? '#2e7d32' : '#c62828';
+      el.style.background  = correct ? '#e8f5e9' : '#ffcdd2';
+      if (correct) ok++;
+    });
+  });
+  const res = document.getElementById('sort-result');
+  if (total === 0) { res.textContent = 'Алдымен атауларды сұрыпта!'; res.className='task-result err'; return; }
+  if (ok === sortData.length) {
+    res.textContent = `✅ Керемет! Барлық ${ok} атау дұрыс сұрыпталды!`; res.className='task-result ok';
+  } else {
+    res.textContent = `${ok} / ${total} дұрыс. Қызылдарды қайта орналастыр.`; res.className='task-result err';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 4 — Сипаттамадан тап
+// ══════════════════════════════════════════════════════
+const cluesData = [
+  { clue:"Жағасында тал ағаштары өседі", answer:"Талдыкөл" },
+  { clue:"«Қызыл» + «жарқабақ» мағынасындағы қала атауы", answer:"Қызылжар" },
+  { clue:"Шоқан Уәлихановтың балалық шағы өткен жер", answer:"Сырымбет" },
+  { clue:"Сүт тағамдарынан аталған емдік көл", answer:"Саумалкөл" },
+  { clue:"«Алып, үлкен қара жер» мағынасындағы ороним", answer:"Дәуқара" },
+  { clue:"СҚО-дағы ең үлкен жасанды су қоймасы", answer:"Сергеев" },
+];
+
+(function buildClues() {
+  const grid = document.getElementById('clues-grid');
+  cluesData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'clue-item';
+    div.innerHTML = `<div class="clue-q">${item.clue}</div>
+      <input class="clue-input" id="clue-${i}" placeholder="Жауабын жаз..." autocomplete="off">`;
+    grid.appendChild(div);
+  });
+})();
+
+function checkClues() {
+  let ok = 0;
+  cluesData.forEach((item, i) => {
+    const inp = document.getElementById('clue-' + i);
+    inp.classList.remove('correct','wrong');
+    const val = inp.value.trim().toLowerCase();
+    const ans = item.answer.toLowerCase();
+    if (val === ans || (val.length >= 4 && ans.includes(val))) {
+      inp.classList.add('correct'); inp.value = item.answer; ok++;
+    } else {
+      inp.classList.add('wrong');
+    }
+  });
+  const res = document.getElementById('clues-result');
+  if (ok === cluesData.length) {
+    res.textContent = `✅ Барлық ${ok} жауап дұрыс!`; res.className='task-result ok';
+  } else {
+    res.textContent = `${ok} / ${cluesData.length} дұрыс.`; res.className='task-result err';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 5 — Дұрыс / Бұрыс
+// ══════════════════════════════════════════════════════
+const tfData = [
+  { stmt:"Петропавл қаласы Есіл өзенінің бойында орналасқан.", answer:true },
+  { stmt:"«Айыртау» атауы «үш өркешті тауға» ұқсайтындықтан қойылған.", answer:false },
+  { stmt:"«Сор» сөзі топонимде тұзды жерді білдіреді.", answer:true },
+  { stmt:"Жаңажол ауылынан соғысқа кеткен 88 адамның барлығы оралған.", answer:false },
+  { stmt:"Краснокаменка ауылы 1948 жылы каучук алынатын өсімдік егіп белгілі болған.", answer:true },
+  { stmt:"«Талдыкөл» атауы «терең көл» деген мағынаны білдіреді.", answer:false },
+];
+
+(function buildTF() {
+  const list = document.getElementById('truefalse-list');
+  tfData.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f8fdf9;border-radius:12px;padding:14px 18px;';
+    row.innerHTML = `
+      <span style="flex:1;font-size:.95rem;font-weight:600;color:#1a2e1a;">${i+1}. ${item.stmt}</span>
+      <div style="display:flex;gap:8px;">
+        <button class="choose-btn" id="tf-${i}-true"  onclick="selectTF(${i},true)">✅ Дұрыс</button>
+        <button class="choose-btn" id="tf-${i}-false" onclick="selectTF(${i},false)">❌ Бұрыс</button>
+      </div>`;
+    list.appendChild(row);
+  });
+})();
+
+function selectTF(i, val) {
+  ['true','false'].forEach(k => document.getElementById(`tf-${i}-${k}`).classList.remove('selected-correct','selected-wrong','locked'));
+  const btn = document.getElementById(`tf-${i}-${val}`);
+  btn.classList.add(val === tfData[i].answer ? 'selected-correct' : 'selected-wrong');
+  tfData[i].selected = val;
+}
+
+function checkTF() {
+  let ok = 0;
+  tfData.forEach((item, i) => {
+    if (item.selected === undefined) return;
+    ['true','false'].forEach(k => document.getElementById(`tf-${i}-${k}`).classList.add('locked'));
+    const correctKey = item.answer ? 'true' : 'false';
+    document.getElementById(`tf-${i}-${correctKey}`).classList.add('reveal');
+    if (item.selected === item.answer) ok++;
+  });
+  const res = document.getElementById('tf-result');
+  if (ok === tfData.length) {
+    res.textContent = `✅ Керемет! Барлық ${ok} жауап дұрыс!`; res.className='task-result ok';
+  } else {
+    res.textContent = `${ok} / ${tfData.length} дұрыс. Жасыл — дұрыс жауаптар.`; res.className='task-result err';
+  }
+}
+
+// utils
+function shuffle(a) {
+  for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 6 — Жер-судың сырын аш (Matching)
+// ══════════════════════════════════════════════════════
+const matchData = [
+  { name:"Жыңғылдысор", key:"В", meaning:"Тұзды, тайыз, жағасында ерекше тікенек бұта өсетін жер." },
+  { name:"Талдыкөл",    key:"Ә", meaning:"Жағасында тал-шіліктері көп өскен су айдыны." },
+  { name:"Қалибек",     key:"Г", meaning:"Белгілі тарихи тұлғаның есімімен аталған тұзды көл." },
+  { name:"Бурылкөл",    key:"А", meaning:"Суы ақшыл, сұрғылт тартып, көбіктеніп тұратын көл." },
+  { name:"Қараңкөл",    key:"Б", meaning:"Суы өте терең немесе айналасы қарауытып көрінетін көл." },
+  { name:"Алакөл",      key:"Д", meaning:"Көлемі үлкен немесе түсі құбылып тұратын («ала») көл." },
+  { name:"Қайраң",      key:"Ғ", meaning:"Су деңгейі таяз, атпен не жаяу кешіп өтуге болатын жер." },
+];
+
+let matchSelected = null; // { side:'left'|'right', key, el }
+const matchPairs  = {};   // key → { leftEl, rightEl }
+
+(function buildMatch() {
+  const left  = document.getElementById('match-left');
+  const right = document.getElementById('match-right');
+
+  matchData.forEach(item => {
+    // левый чип (атауы)
+    const lEl = document.createElement('div');
+    lEl.className = 'sort-item';
+    lEl.textContent = item.name;
+    lEl.dataset.key = item.key;
+    lEl.onclick = () => handleMatchClick('left', item.key, lEl);
+    left.appendChild(lEl);
+
+    // правый чип (мағынасы)
+    const rEl = document.createElement('div');
+    rEl.className = 'sort-item';
+    rEl.style.cursor = 'pointer';
+    rEl.style.fontSize = '.85rem';
+    rEl.style.lineHeight = '1.5';
+    rEl.textContent = item.meaning;
+    rEl.dataset.key = item.key;
+    rEl.onclick = () => handleMatchClick('right', item.key, rEl);
+    right.appendChild(rEl);
+
+    matchPairs[item.key] = { leftEl: lEl, rightEl: rEl, paired: null };
+  });
+
+  // Перемешиваем правую колонку визуально
+  shuffle([...right.children]).forEach(c => right.appendChild(c));
+})();
+
+function handleMatchClick(side, key, el) {
+  if (el.classList.contains('locked')) return;
+
+  if (!matchSelected) {
+    // первый клик — выделяем
+    el.style.borderColor = '#26a69a';
+    el.style.background  = '#e0f2f1';
+    matchSelected = { side, key, el };
+    return;
+  }
+
+  // второй клик — проверяем пару
+  const prev = matchSelected;
+  matchSelected = null;
+
+  // сбрасываем подсветку
+  prev.el.style.borderColor = '';
+  prev.el.style.background  = '';
+
+  // нельзя кликнуть на ту же сторону
+  if (prev.side === side) {
+    el.style.borderColor = '#26a69a';
+    el.style.background  = '#e0f2f1';
+    matchSelected = { side, key, el };
+    return;
+  }
+
+  const leftKey  = prev.side === 'left'  ? prev.key : key;
+  const rightKey = prev.side === 'right' ? prev.key : key;
+
+  // пара выбрана — отмечаем визуально (пользователь узнает правильность при проверке)
+  const color = leftKey === rightKey ? '#00796b' : '#888';
+  [prev.el, el].forEach(e => {
+    e.style.borderColor = color;
+    e.style.background  = leftKey === rightKey ? '#e0f2f1' : '#f5f5f5';
+    e.dataset.pairedWith = leftKey === rightKey ? 'correct' : 'wrong';
+  });
+
+  // запоминаем выбор пользователя
+  matchPairs[leftKey].paired = rightKey;
+}
+
+function checkMatch() {
+  let ok = 0;
+  matchData.forEach(item => {
+    const p = matchPairs[item.key];
+    const correct = p.paired === item.key;
+    [p.leftEl, p.rightEl].forEach(e => {
+      e.style.borderColor = correct ? '#2e7d32' : '#c62828';
+      e.style.background  = correct ? '#e8f5e9' : '#ffcdd2';
+      e.classList.add('locked');
+    });
+    if (correct) ok++;
+  });
+  const res = document.getElementById('match-result');
+  if (ok === matchData.length) {
+    res.textContent = `✅ Керемет! Барлық ${ok} жұп дұрыс!`; res.className = 'task-result ok';
+  } else {
+    res.textContent = `${ok} / ${matchData.length} дұрыс жұп. Қызылдарды қайта байқа.`; res.className = 'task-result err';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 7 — Ауыл атаулары (Matching 2)
+// ══════════════════════════════════════════════════════
+const match2Data = [
+  { name:"Қарағаш",  key:"Б", meaning:"Қою орманды, ағашы көп мекен." },
+  { name:"Саумалкөл",key:"В", meaning:"Суы жұмсақ, дәмді көл жағасындағы ауыл." },
+  { name:"Ақсуат",   key:"А", meaning:"Таза суы бар, мал суаруға қолайлы жер." },
+  { name:"Қарасай",  key:"Ә", meaning:"Еліміздің қорғаны болған батырлардың есімі." },
+  { name:"Талшық",   key:"Г", meaning:"Жас талдар, өскіндер көп өсетін жер." },
+];
+
+let match2Selected = null;
+const match2Pairs  = {};
+
+(function buildMatch2() {
+  const left  = document.getElementById('match2-left');
+  const right = document.getElementById('match2-right');
+
+  match2Data.forEach(item => {
+    const lEl = document.createElement('div');
+    lEl.className = 'sort-item';
+    lEl.textContent = item.name;
+    lEl.dataset.key = item.key;
+    lEl.onclick = () => handleMatch2Click('left', item.key, lEl);
+    left.appendChild(lEl);
+
+    const rEl = document.createElement('div');
+    rEl.className = 'sort-item';
+    rEl.style.cssText = 'cursor:pointer;font-size:.85rem;line-height:1.5;';
+    rEl.textContent = item.meaning;
+    rEl.dataset.key = item.key;
+    rEl.onclick = () => handleMatch2Click('right', item.key, rEl);
+    right.appendChild(rEl);
+
+    match2Pairs[item.key] = { leftEl: lEl, rightEl: rEl, paired: null };
+  });
+
+  shuffle([...right.children]).forEach(c => right.appendChild(c));
+})();
+
+function handleMatch2Click(side, key, el) {
+  if (el.classList.contains('locked')) return;
+  if (!match2Selected) {
+    el.style.borderColor = '#26a69a'; el.style.background = '#e0f2f1';
+    match2Selected = { side, key, el }; return;
+  }
+  const prev = match2Selected; match2Selected = null;
+  prev.el.style.borderColor = ''; prev.el.style.background = '';
+  if (prev.side === side) {
+    el.style.borderColor = '#26a69a'; el.style.background = '#e0f2f1';
+    match2Selected = { side, key, el }; return;
+  }
+  const leftKey = prev.side === 'left' ? prev.key : key;
+  const rightKey = prev.side === 'right' ? prev.key : key;
+  const correct = leftKey === rightKey;
+  [prev.el, el].forEach(e => {
+    e.style.borderColor = correct ? '#00796b' : '#888';
+    e.style.background  = correct ? '#e0f2f1' : '#f5f5f5';
+  });
+  match2Pairs[leftKey].paired = rightKey;
+}
+
+function checkMatch2() {
+  let ok = 0;
+  match2Data.forEach(item => {
+    const p = match2Pairs[item.key];
+    const correct = p.paired === item.key;
+    [p.leftEl, p.rightEl].forEach(e => {
+      e.style.borderColor = correct ? '#2e7d32' : '#c62828';
+      e.style.background  = correct ? '#e8f5e9' : '#ffcdd2';
+      e.classList.add('locked');
+    });
+    if (correct) ok++;
+  });
+  const res = document.getElementById('match2-result');
+  if (ok === match2Data.length) {
+    res.textContent = `✅ Барлық ${ok} жұп дұрыс!`; res.className = 'task-result ok';
+  } else {
+    res.textContent = `${ok} / ${match2Data.length} дұрыс.`; res.className = 'task-result err';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 8 — Анаграмма
+// ══════════════════════════════════════════════════════
+const anagramData = [
+  { scrambled:"А-Т-У-А-Қ-С",   answer:"Ақсуат"  },
+  { scrambled:"Ы-Қ-Т-А-Л-Ш",   answer:"Талшық"  },
+  { scrambled:"Е-Б-К-Л-И-Қ-А", answer:"Қалибек" },
+  { scrambled:"А-Ш-А-Қ-Р-А-Г", answer:"Қарағаш" },
+  { scrambled:"А-Л-К-Ө-Л-А",   answer:"Алакөл"  },
+];
+
+(function buildAnagram() {
+  const list = document.getElementById('anagram-list');
+  anagramData.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f8fdf9;border-radius:12px;padding:14px 18px;';
+    row.innerHTML = `
+      <span style="font-size:1.05rem;font-weight:800;color:#00796b;letter-spacing:2px;min-width:200px;">${item.scrambled}</span>
+      <span style="color:#aaa;font-size:.85rem;">→</span>
+      <input class="blank-input" id="anagram-${i}" placeholder="жауабыңды жаз..." autocomplete="off" style="width:160px;">
+    `;
+    list.appendChild(row);
+  });
+})();
+
+function checkAnagram() {
+  let ok = 0;
+  anagramData.forEach((item, i) => {
+    const inp = document.getElementById('anagram-' + i);
+    inp.classList.remove('correct','wrong');
+    const val = inp.value.trim().toLowerCase();
+    const ans = item.answer.toLowerCase();
+    if (val === ans) {
+      inp.classList.add('correct'); inp.value = item.answer; ok++;
+    } else {
+      inp.classList.add('wrong');
+    }
+  });
+  const res = document.getElementById('anagram-result');
+  if (ok === anagramData.length) {
+    res.textContent = `✅ Барлық ${ok} анаграмма шешілді!`; res.className = 'task-result ok';
+  } else {
+    res.textContent = `${ok} / ${anagramData.length} дұрыс. Кілтті — әріптер санын санап шеш.`; res.className = 'task-result err';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 9 — Географиялық математика
+// ══════════════════════════════════════════════════════
+const geoMathData = [
+  { root:"Иман",   suffix:"тау",        answer:"Имантау"       },
+  { root:"Саумал", suffix:"көл",        answer:"Саумалкөл"     },
+  { root:"Иман",   suffix:"борлық",     answer:"Иманборлық"    },
+  { root:"Дәу",    suffix:"қара",       answer:"Дәуқара"       },
+  { root:"Айыр",   suffix:"тау",        answer:"Айыртау"       },
+  { root:"Ново",   suffix:"никольское", answer:"Новоникольское" },
+];
+
+(function buildGeoMath() {
+  const list = document.getElementById('geomath-list');
+  geoMathData.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center;';
+    row.innerHTML = `
+      <div style="background:#e0f2f1;border-radius:10px;padding:10px 14px;font-weight:700;color:#00796b;text-align:center;">${item.root}</div>
+      <div style="background:#e8f5e9;border-radius:10px;padding:10px 14px;font-weight:700;color:#2e7d32;text-align:center;">+ ${item.suffix}</div>
+      <input class="blank-input" id="geo-${i}" placeholder="= ?" autocomplete="off" style="width:100%;text-align:left;padding-left:8px;">
+    `;
+    list.appendChild(row);
+  });
+})();
+
+function checkGeoMath() {
+  let ok = 0;
+  geoMathData.forEach((item, i) => {
+    const inp = document.getElementById('geo-' + i);
+    inp.classList.remove('correct','wrong');
+    const val = inp.value.trim().toLowerCase();
+    const ans = item.answer.toLowerCase();
+    if (val === ans) {
+      inp.classList.add('correct'); inp.value = item.answer; ok++;
+    } else {
+      inp.classList.add('wrong');
+    }
+  });
+  const res = document.getElementById('geomath-result');
+  if (ok === geoMathData.length) {
+    res.textContent = `✅ Керемет! Барлық ${ok} атау дұрыс!`; res.className = 'task-result ok';
+  } else {
+    res.textContent = `${ok} / ${geoMathData.length} дұрыс.`; res.className = 'task-result err';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 10 — Артығын тап
+// ══════════════════════════════════════════════════════
+const oddData = [
+  { options: ["Есіл", "Иманбұрлық", "Аққанбұрлық", "Айыртау"], answer: "Айыртау", hint: "Қалғандары — гидронимдер." },
+  { options: ["Петропавл", "Тайынша", "Мамлютка", "Жамбыл"], answer: "Жамбыл", hint: "Жамбыл — аудан аты, қалғандары — қалалар." },
+  { options: ["Ақсуат", "Қарағаш", "Талшық", "Мироновка"], answer: "Мироновка", hint: "Бұл славян текті атау." },
+  { options: ["Сырымбет", "Дәуқара", "Жақсы Жалғызтау", "Теке"], answer: "Теке", hint: "Теке — көл (ең төменгі нүкте), қалғандары — таулар." }
+];
+
+(function buildOdd() {
+  const container = document.getElementById('odd-list');
+  oddData.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'choose-row';
+    row.style.background = '#f8fdf9';
+    row.style.padding = '10px';
+    row.style.borderRadius = '12px';
+
+    let btns = item.options.map(opt =>
+      `<button class="choose-btn" id="obtn-${i}-${opt}" onclick="selectOdd(${i},'${opt}')">${opt}</button>`
+    ).join('');
+
+    row.innerHTML = `<div class="choose-btn-group">${btns}</div>`;
+    container.appendChild(row);
+  });
+})();
+
+function selectOdd(i, opt) {
+  oddData[i].options.forEach(o => {
+    document.getElementById(`obtn-${i}-${o}`).classList.remove('selected-correct','selected-wrong');
+  });
+  const isCorrect = opt === oddData[i].answer;
+  document.getElementById(`obtn-${i}-${opt}`).classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
+  oddData[i].selected = opt;
+}
+
+function checkOdd() {
+  let ok = 0;
+  oddData.forEach((item, i) => {
+    if (item.selected === item.answer) ok++;
+    item.options.forEach(o => document.getElementById(`obtn-${i}-${o}`).classList.add('locked'));
+    document.getElementById(`obtn-${i}-${item.answer}`).classList.add('reveal');
+  });
+  const res = document.getElementById('odd-result');
+  res.textContent = ok === oddData.length ? `✅ Керемет! Барлығы дұрыс.` : `${ok} / ${oddData.length} дұрыс.`;
+  res.className = 'task-result ' + (ok === oddData.length ? 'ok' : 'err');
+}
+
+// ══════════════════════════════════════════════════════
+//  ТАПСЫРМА 11 — Ауданды тап
+// ══════════════════════════════════════════════════════
+const districtData = [
+  { name: "Саумалкөл", answer: "Айыртау", opts: ["Айыртау", "Есіл", "Тайынша"] },
+  { name: "Бескөл", answer: "Қызылжар", opts: ["Мамлют", "Қызылжар", "Аққайың"] },
+  { name: "Сергеевка", answer: "Шал ақын", opts: ["Шал ақын", "Ғ.Мүсірепов", "Тимирязев"] },
+  { name: "Кішкенекөл", answer: "Уәлиханов", opts: ["Ақжар", "Уәлиханов", "М.Жұмабаев"] }
+];
+
+(function buildDistrict() {
+  const grid = document.getElementById('district-grid');
+  districtData.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'choose-row';
+    let btns = item.opts.map(opt =>
+      `<button class="choose-btn" id="dbtn-${i}-${opt}" onclick="selectDistrict(${i},'${opt}')">${opt} ауданы</button>`
+    ).join('');
+    row.innerHTML = `<div class="choose-toponym" style="min-width:140px">${item.name}</div><div class="choose-btn-group">${btns}</div>`;
+    grid.appendChild(row);
+  });
+})();
+
+function selectDistrict(i, opt) {
+  districtData[i].opts.forEach(o => document.getElementById(`dbtn-${i}-${o}`).classList.remove('selected-correct','selected-wrong'));
+  const isCorrect = opt === districtData[i].answer;
+  document.getElementById(`dbtn-${i}-${opt}`).classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
+  districtData[i].selected = opt;
+}
+
+function checkDistrict() {
+  let ok = 0;
+  districtData.forEach((item, i) => {
+    if (item.selected === item.answer) ok++;
+    item.opts.forEach(o => document.getElementById(`dbtn-${i}-${o}`).classList.add('locked'));
+    document.getElementById(`dbtn-${i}-${item.answer}`).classList.add('reveal');
+  });
+  const res = document.getElementById('district-result');
+  res.textContent = `${ok} / ${districtData.length} дұрыс жауап.`;
+  res.className = 'task-result ' + (ok === districtData.length ? 'ok' : 'err');
+}
+
+(function() {
+    const fab     = document.getElementById('helpFab');
+    const overlay = document.getElementById('helpOverlay');
+    const closeBtn= document.getElementById('helpClose');
+
+    function openHelp()  { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeHelp() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+
+    // Делаем closeHelp глобальной (для ссылок внутри модала)
+    window.closeHelp = closeHelp;
+
+    fab.addEventListener('click', openHelp);
+    closeBtn.addEventListener('click', closeHelp);
+
+    // Клик вне модала — закрыть
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) closeHelp();
+    });
+
+    // ESC — закрыть
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeHelp();
+    });
+})();
+
+</script>
+</body>
+</html>

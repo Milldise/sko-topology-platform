@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Қызықты деректер | Солтүстік Қазақстан топонимдері</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #edf6f0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400'%3E%3Crect width='1440' height='400' fill='%23edf6f0'/%3E%3Cpath d='M0,282 C180,260 400,286 640,265 C860,244 1080,278 1280,258 C1370,248 1420,262 1440,258 L1440,400 L0,400Z' fill='%23a5d6a7' opacity='0.5'/%3E%3Cpath d='M0,312 C220,292 480,316 740,298 C980,280 1220,310 1440,295 L1440,400 L0,400Z' fill='%2381c784' opacity='0.4'/%3E%3Cpath d='M0,345 C300,330 680,348 1000,334 C1220,324 1380,340 1440,335 L1440,400 L0,400Z' fill='%2366bb6a' opacity='0.35'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: bottom center;
+      background-size: 100% auto;
+      background-attachment: fixed;
+      color: #1a2e1a;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden; margin-top: 70px;
+      background: linear-gradient(135deg, #004d40 0%, #00796b 55%, #26a69a 100%);
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0; opacity:.08;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position:relative; z-index:2; color:white; }
+    .hero h1 { font-family:'Montserrat', sans-serif; font-size:3rem; font-weight:900; text-shadow:0 2px 20px rgba(0,0,0,.3); margin-bottom:10px; }
+    .hero p { font-size:1.1rem; opacity:.9; }
+    .hero-wave { position:absolute; bottom:-2px; left:0; width:100%; overflow:hidden; line-height:0; }
+    .hero-wave svg { display:block; width:100%; height:60px; }
+
+    /* ── PAGE ── */
+    .page-wrap { max-width:1100px; margin:0 auto; padding:50px 24px 100px; }
+    .section-label {
+      display:inline-flex; align-items:center; gap:10px;
+      background: linear-gradient(135deg, #00796b, #26a69a);
+      color:white; border-radius:50px; padding:8px 22px;
+      font-size:.85rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:1px; margin-bottom:20px;
+    }
+    .section-title { font-family:'Montserrat', sans-serif; font-size:2rem; color:#1b4a3a; margin-bottom:8px; }
+    .section-sub { font-size:.97rem; color:#666; margin-bottom:36px; line-height:1.6; }
+    .section-block { margin-bottom: 64px; }
+
+    /* ── FACTS CARDS ── */
+    .facts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:24px; }
+    .fact-card {
+      background:white; border-radius:20px; padding:28px 26px 22px;
+      box-shadow:0 4px 22px rgba(0,0,0,.07);
+      transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+      opacity:0; transform:translateY(24px);
+      animation:fadeUp .5s ease forwards;
+      border-top:5px solid var(--fc, #26a69a);
+      position:relative; overflow:hidden;
+    }
+    .fact-card::before {
+      content:''; position:absolute; top:-30px; right:-30px;
+      width:100px; height:100px; border-radius:50%;
+      background:var(--fc, #26a69a); opacity:.06;
+    }
+    .fact-card:hover { transform:translateY(-6px); box-shadow:0 18px 45px rgba(0,0,0,.11); }
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+    .fact-card-tag {
+      display:inline-block; padding:3px 12px; border-radius:20px;
+      font-size:.75rem; font-weight:700; margin-bottom:12px;
+      background:var(--ft, #e0f2f1); color:var(--fc, #00796b);
+    }
+    .fact-card-title { font-family:'Montserrat', sans-serif; font-size:1.25rem; color:#1a2e1a; margin-bottom:10px; font-weight:700; }
+    .fact-card-body { font-size:.93rem; color:#555; line-height:1.7; }
+    .fact-card-body strong { color:#1a2e1a; }
+    .fact-card-img { width:100%; border-radius:12px; margin-top:16px; object-fit:cover; max-height:210px; display:block; }
+    .fact-card-wide { grid-column:1 / -1; }
+
+    /* ── MAP SECTION ── */
+    .sko-map-shell {
+      background: white;
+      border-radius: 24px;
+      padding: 20px 20px 22px;
+      box-shadow: 0 6px 30px rgba(0,0,0,.08);
+    }
+    .sko-legend {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #555;
+    }
+    .leg-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%; flex-shrink: 0;
+    }
+    .sko-map-body {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    #sko-leaflet-map {
+      flex: 0 0 60%;
+      width: 60%;
+      height: 500px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #e0f0e4;
+      z-index: 0;
+    }
+    #sko-leaflet-map .leaflet-control-attribution { font-size: .65rem; }
+
+    /* Tooltip */
+    .sko-tooltip {
+      background: rgba(0,60,40,.88) !important;
+      color: white !important;
+      border: none !important;
+      border-radius: 8px !important;
+      padding: 5px 12px !important;
+      font-family: 'Nunito', sans-serif !important;
+      font-size: .82rem !important;
+      font-weight: 700 !important;
+      box-shadow: 0 3px 12px rgba(0,0,0,.25) !important;
+      white-space: nowrap;
+    }
+    .sko-tooltip::before { display: none !important; }
+
+    /* Side panel */
+    .sko-panel {
+      flex: 1;
+      min-height: 500px;
+      border-radius: 16px;
+      border: 2px solid #e0f0e4;
+      background: #f5faf6;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .sko-panel-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 500px;
+      padding: 32px 20px;
+      text-align: center;
+      color: #aaa;
+      gap: 14px;
+    }
+    .sko-panel-icon { font-size: 3rem; opacity: .4; }
+    .sko-panel-empty p { font-size: .9rem; line-height: 1.6; max-width: 200px; }
+    .sko-panel-filled {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .sko-panel-head {
+      padding: 18px 18px 14px;
+      background: linear-gradient(135deg, #004d40, #00796b);
+      color: white;
+      flex-shrink: 0;
+    }
+    .sko-back-btn {
+      background: none; border: none;
+      color: rgba(255,255,255,.7);
+      font-size: .78rem; cursor: pointer;
+      padding: 0; margin-bottom: 8px;
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      transition: color .2s;
+    }
+    .sko-back-btn:hover { color: white; }
+    .sko-panel-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      line-height: 1.3; margin-bottom: 4px;
+    }
+    .sko-panel-meta { font-size: .78rem; opacity: .8; }
+    .sko-panel-scroll {
+      flex: 1; overflow-y: auto;
+      padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .sko-panel-scroll::-webkit-scrollbar { width: 4px; }
+    .sko-panel-scroll::-webkit-scrollbar-track { background: #f0f0f0; }
+    .sko-panel-scroll::-webkit-scrollbar-thumb { background: #b2dfdb; border-radius: 4px; }
+
+    .topo-row {
+      display: flex; align-items: center; gap: 9px;
+      padding: 7px 11px;
+      background: white; border: 1px solid #e8f5e9;
+      border-radius: 9px;
+      animation: topoIn .3s ease both;
+      transition: transform .2s, box-shadow .2s;
+      cursor: default;
+    }
+    .topo-row:hover { transform: translateX(3px); box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+    @keyframes topoIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+    .topo-badge {
+      flex-shrink: 0; font-size: .68rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 20px;
+      text-transform: uppercase; letter-spacing: .3px;
+    }
+    .tb-h { background: #e3f2fd; color: #1565c0; }
+    .tb-o { background: #e8f5e9; color: #2e7d32; }
+    .tb-r { background: #f3e5f5; color: #6a1b9a; }
+    .topo-name { font-size: .88rem; font-weight: 600; color: #1a2e1a; }
+    .sko-no-data { text-align:center; color:#bbb; font-size:.88rem; padding:40px 16px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:700px) {
+      .hero h1 { font-size:2rem; }
+      .fact-card-wide { grid-column:auto; }
+    }
+    @media (max-width:760px) {
+      .sko-map-body { flex-direction: column; }
+      #sko-leaflet-map { flex: none; width: 100%; height: 340px; }
+      .sko-panel { min-height: 300px; }
+      .sko-panel-empty { min-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="/"><img src="/images/logo.png" alt="Солтүстік Қазақстан топонимдері" class="logo-img"></a>
+    <nav class="nav">
+      <ul>
+        <li><a href="/">Басты бет</a></li>
+        <li class="dropdown">
+          <a href="#">Сөздік</a>
+          <ul class="dropdown-menu">
+            <li><a href="/category/oikonym">Ойконимдер</a></li>
+            <li><a href="/category/hydronym">Гидронимдер</a></li>
+            <li><a href="/category/oronym">Оронимдер</a></li>
+          </ul>
+        </li>
+        <li><a href="/map">Карта</a></li>
+        <li><a href="/facts" class="active">Деректер</a></li>
+        <li><a href="/tasks">Тапсырмалар</a></li>
+        <li><a href="/games">Ойындар</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Қызықты деректер</h1>
+    <p>Солтүстік Қазақстанның топонимикалық құпиялары мен тарихы</p>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#edf6f0"/>
+    </svg>
+  </div>
+</section>
+
+<div class="page-wrap">
+
+  <div class="section-block">
+    <div style="margin-bottom:16px; text-align:center;">
+      <span class="section-label">📖 Тарихи шежіре</span>
+      <h2 class="section-title">СҚО ауылдарының тарихынан</h2>
+      <p class="section-sub">Әр атаудың артында — үлкен тарих пен халықтың тағдыры жатыр.</p>
+    </div>
+    <div class="facts-grid">
+
+      <div class="fact-card" style="--fc:#c0392b;--ft:#ffebee; animation-delay:.1s">
+        <span class="fact-card-tag">Намыс топонимі</span>
+        <div class="fact-card-title">Балуан ауылы</div>
+        <p class="fact-card-body">Шал ақын ауданындағы <strong>«Балуан»</strong> атауы тек күш иесін білдірмейді. Бұл өңірде палуандық өнер рулық дәрежеге көтерілген. Көршілес ауылдардың адамдары «Балуанға бара жатырмын» дегенде, Бұл тек жер аты ғана емес — <strong>«нағыз ерлердің мекеніне барамын»</strong> деген мағынада айтылған.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#1565c0;--ft:#e3f2fd; animation-delay:.2s">
+        <span class="fact-card-tag">Сарбаздар салған ауыл</span>
+        <div class="fact-card-title">Кантемировское</div>
+        <p class="fact-card-body">Бұл ауылдың негізін <strong>Кантемиров дивизиясының 60 сарбазы</strong> мен офицер В.К. Виноградный қалаған. Алғашында совхозды «Тульский» деп атамақ болған, бірақ кейін өз дивизияларының құрметіне <strong>«Кантемировец»</strong> деп өзгерткен.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#2e7d32;--ft:#e8f5e9; animation-delay:.3s">
+        <span class="fact-card-tag">Әйелдер феномені</span>
+        <div class="fact-card-title">Жаңажол ауылы</div>
+        <p class="fact-card-body">Жаңажол ауылынан соғысқа <strong>88 адам</strong> аттанып, <strong>55-і оралмаған.</strong> Соған қарамастан, соғыстан кейін ауыл <strong>10-ақ жылда «миллионер шаруашылыққа»</strong> айналған — ерлер жоқта шаруаны дөңгелеткен әйелдер арқасында.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#6a1b9a;--ft:#f3e5f5; animation-delay:.4s">
+        <span class="fact-card-tag">Украин мәдениеті</span>
+        <div class="fact-card-title">Мироновка &amp; Донецк округі</div>
+        <p class="fact-card-body">Тайынша ауданындағы атаулардың басым бөлігі (Донецкое, Краснокиевка, Подольское) <strong>Украинаның географиясына</strong> негеделген. Мироновка — украин мәдениетінің ең жарқын сақталған орталықтарының бірі.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#e65100;--ft:#fff3e0; animation-delay:.5s">
+        <span class="fact-card-tag">Каучук тарихы</span>
+        <div class="fact-card-title">Краснокаменка ауылы</div>
+        <p class="fact-card-body">1948 жылы Краснокаменка ауылы тұрғындары <strong>көк-сағыз</strong> өсімдігін еккен. Бұл сирек өсімдіктен <strong>каучук пен резина</strong> алынған. Сол кездегі ауыл шаруашылығының мұндай ерекше бағыты ауылдың экономикалық дамуына үлес қосқан.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#00838f;--ft:#e0f7fa; animation-delay:.6s">
+        <span class="fact-card-tag">Халық жадысы</span>
+        <div class="fact-card-title">Жаңаталап ауылы</div>
+        <p class="fact-card-body">Жаңаталап ауылын ерекшелендіретін — <strong>Ақан мен Барақ</strong> сияқты тарихи тұлғалардың есімімен байланысты «бейресми» атының халық жадында <strong>әлі күнге дейін сақталып қалуы</strong>. Ресми атау мен халықтық атаудың қатар өмір сүруі — тірі тарих.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div style="margin-bottom:16px; text-align:center;">
+      <span class="section-label">💧 Табиғат сыры</span>
+      <h2 class="section-title">Солтүстік Қазақстанның кереметтері</h2>
+      <p class="section-sub">Мың жылдық тарих пен табиғат кереметі бір өңірде.</p>
+    </div>
+    <div class="facts-grid">
+
+      <div class="fact-card" style="--fc:#0277bd;--ft:#e1f5fe; animation-delay:.1s">
+        <span class="fact-card-tag">Тұзды көл</span>
+        <div class="fact-card-title">Шалкар көлі</div>
+        <p class="fact-card-body">Ағыны жоқ тұзды су көлі. Ғалымдар бойынша, <strong>судың құрамы Қара теңіздің суымен</strong> сәйкес келеді. Пляж демалысы, балық аулау және <strong>емдік балшықпен</strong> сауықтану үшін танымал.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#00695c;--ft:#e0f2f1; animation-delay:.2s">
+        <span class="fact-card-tag">Жүрек аралы</span>
+        <div class="fact-card-title">Имантау көлі</div>
+        <p class="fact-card-body">Ортасында аралы бар тұщы су көлі. Аралды <strong>«Казак аралы»</strong> деп атайды, пішіні <strong>жүректі</strong> еске салады. Айналасы тығыз қылқан жапырақты орманмен, маңы ерекше пішіндегі жартастармен безендірілген.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#4527a0;--ft:#ede7f6; animation-delay:.3s">
+        <span class="fact-card-tag">Өлі теңіздің інісі</span>
+        <div class="fact-card-title">Минкесер көлі</div>
+        <p class="fact-card-body">Ауданы <strong>33,6 шаршы шақырым</strong> — Тувалу, Науру мен Монако княздігінен үлкен! Ғалымдар бойынша, суыния құрамы <strong>Өлі теңізге</strong> жақын. Емдік балшығы тері, тіректік-қимыл және жүйке ауруларына пайдалы. Жағалауда <strong>юрта, кафе және демалыс аймағы</strong> бар.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#bf360c;--ft:#fbe9e7; animation-delay:.4s">
+        <span class="fact-card-tag">Дүниежүзілік сенсация</span>
+        <div class="fact-card-title">Ботай қонысы</div>
+        <p class="fact-card-body">Жер үстіндегі үйлердің <strong>ең ежелгі үлгілерінің бірі</strong>. Дүниежүзілік ғылыми қоғамдастық Ботайды сенсация деп таныды — дәл осы жерде <strong>жылқы алғаш рет қолға үйретілгені</strong> дәлелденді.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#558b2f;--ft:#f1f8e9; animation-delay:.5s">
+        <span class="fact-card-tag">Мамонт табылды!</span>
+        <div class="fact-card-title">Бескөл мамонты</div>
+        <p class="fact-card-body">2009 жылы Бесколь кентінде су құбырын жүргізу кезінде жұмысшылар <strong>3 метр тереңдікте алып сүйектерді</strong> тапты. Тарихшылардың талдауы: жасы <strong>кемінде 10 000 жыл</strong>. Мамонт сүйектері — бронза дәуірінде де осы жерде тіршілік болғанын дәлелдейді.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#00796b;--ft:#e0f2f1; animation-delay:.6s">
+        <span class="fact-card-tag">Мың көл өлкесі</span>
+        <div class="fact-card-title">Табиғат кереметі</div>
+        <p class="fact-card-body">Солтүстік Қазақстанда бір-бірінен небәрі <strong>20–30 шақырым</strong> қашықтықта ондаған үлкенді-кішілі көлдер бар. Оларды <strong>аласа таулар мен тығыз ормандар</strong> қоршайды. Кейбір жағалаулар әлі де <strong>табиғи күйінде</strong> сақталған.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div style="margin-bottom:16px; text-align:center;">
+      <span class="section-label">🏛️ Петропавл хроникасы</span>
+      <h2 class="section-title">Қаламыздың «бірінші» деректері</h2>
+      <p class="section-sub">Петропавлдың тарихындағы жарқын беттер — «алғашқылардың» шежіресі.</p>
+    </div>
+    <div class="facts-grid">
+
+      <div class="fact-card" style="--fc:#5d4037;--ft:#efebe9; animation-delay:.1s">
+        <span class="fact-card-tag">Fact №1 · Тапшылық</span>
+        <div class="fact-card-title">Алғашқы терезе шынысы</div>
+        <p class="fact-card-body">Петропавлда <strong>XIX ғасырға дейін</strong> терезе шынысы тапшылық болды — Ирбит жәрмеңкесінен арнайы алдырылып отырды. Ерекше қиын болғаны — <strong>шырақ шынысын табу</strong>. Жай терезе де сирек дүние болса, шырақ шынысы тіпті асыл зат саналды.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#1565c0;--ft:#e3f2fd; animation-delay:.2s">
+        <span class="fact-card-tag">Fact №2 · Тазалық тарихы</span>
+        <div class="fact-card-title">Сабынның пайда болуы</div>
+        <p class="fact-card-body">Қазақстанға сабын кеш жетті — шаруашылық, туалет, техникалық түрлерімен. Алғашында Еуропадан жеткізілді. XIX ғасырда <strong>Борки орманы</strong> маңында үш жеке сабынхана жұмыс істеді — тіпті <strong>«Ландышевое»</strong> сорты да шығарылды!</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#c62828;--ft:#ffebee; animation-delay:.3s">
+        <span class="fact-card-tag">Fact №3 · Уақыт өлшеуіші</span>
+        <div class="fact-card-title">Алғашқы сағат — 1753 жыл</div>
+        <p class="fact-card-body">Петропавлда алғашқы сағат <strong>1753 жылы Әулие Петр бекінісінің штабына</strong> орнатылды. Механикалық сағат Петербургтен жеткізілді, сағаттшы рөлін <strong>неміс фельдфебелі</strong> атқарды. Пошта ғимаратындағы үлкен сағат <strong>1930 жылы ғана</strong> орнатылды. Сол кезден бастап қалада кавалерлердин қыздарды <strong>«галошта үлкен сағаттың астына»</strong> шақыру сәні пайда болды.</p>
+        <img class="fact-card-img" src="https://qz-media.kz/wp-content/uploads/2025/07/3nk8bltuhbdfl7xw3w-300x193.jpg" alt="Петропавлдың алғашқы сағаты" loading="lazy">
+      </div>
+
+      <div class="fact-card" style="--fc:#f57f17;--ft:#fff9c4; animation-delay:.4s">
+        <span class="fact-card-tag">Fact №4 · Жарық дәуірі</span>
+        <div class="fact-card-title">Электрдин келуі — 1908 жыл</div>
+        <p class="fact-card-body">Петропавл тұрғындары алғашқы электр шамын <strong>1908 жылы кинематограф ашылуымен</strong> бірге көрді. 1912 жылдың соңында <strong>қалалық электр станциясы</strong> іске қосылды. <strong>1915 жылға дейін</strong> Бұл Солтүстік және Орталық Қазақстандағы жалғыз электр станциясы болды.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#1565c0;--ft:#e3f2fd; animation-delay:.5s">
+        <span class="fact-card-tag">Fact №5 · Аспанды жаулау</span>
+        <div class="fact-card-title">Алғашқы ұшақ — 1912 жыл</div>
+        <p class="fact-card-body"><strong>1912 жылы 12 шілдеде</strong> авиатор А.А. Кузьминский қала үстінен бірнеше рет ұшып өтті. Ұшу-қону алаңы ретінде <strong>ипподром алаңы</strong> пайдаланылды. Авиамашина <strong>поездпен жеткізілді</strong>. Авиатор ұшу аппаратын <strong>су мұнарасы мен собор мұнарасынан биік</strong> көтергенде тамашашылар тамсанып қалды.</p>
+        <img class="fact-card-img" src="https://qz-media.kz/wp-content/uploads/2025/07/uwi1si8dgyxai7hhjw-300x217.jpg" alt="Петропавлдағы алғашқы ұшақ" loading="lazy">
+      </div>
+
+      <div class="fact-card" style="--fc:#2e7d32;--ft:#e8f5e9; animation-delay:.6s">
+        <span class="fact-card-tag">Fact №6 · Дүниежүзілік даңқ</span>
+        <div class="fact-card-title">Гумбольдт Петропавлда</div>
+        <p class="fact-card-body">Атақты неміс ғалымы <strong>Александр Гумбольдт 1829 жылы</strong> қазақ даласына барып, Петропавлда тоқтады. Ол қаламызды <strong>«Еуропаға іс жүзінде белгісіз мекен»</strong> деп атады. Бірақ <strong>1779 жылы</strong> ғалым И.Г. Георги оны одан да бұрын жазбаларында атаған болатын.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#4a148c;--ft:#f3e5f5; animation-delay:.7s">
+        <span class="fact-card-tag">Fact №7 · Тарихи жер</span>
+        <div class="fact-card-title">Алғашқы қала зираты</div>
+        <p class="fact-card-body">Алғашқы қалалық зират <strong>бекініс салынған жылы-ақ</strong> пайда болды. Алғашқы жерленгендер — <strong>Ширван полкінің сарбаздары</strong>. Зират <strong>шамамен 100 жыл</strong> жұмыс істеді. Бүгінгі күні оның орнында <strong>СҚУ ғимараттары және тұрғын үйлер</strong> тұр. Зираттың солтүстік жақ шекарасы қазіргі <strong>Абай көшесімен</strong> тұспа-тұс өткен.</p>
+        <img class="fact-card-img" src="https://qz-media.kz/wp-content/uploads/2025/07/fypibg55dh8buio2n4-300x227.jpg" alt="Петропавлдың алғашқы зираты" loading="lazy">
+      </div>
+
+      <div class="fact-card" style="--fc:#00838f;--ft:#e0f7fa; animation-delay:.8s">
+        <span class="fact-card-tag">Fact №8 · Қаржы тарихы</span>
+        <div class="fact-card-title">Алғашқы ломбард — 1845 жыл</div>
+        <p class="fact-card-body">Петропавлда <strong>1845 жылы 28 қаңтарда</strong> қалалық ломбард салтанатты түрде ашылды. Ашылу рәсімі <strong>қала басқармасы өкілдерінің</strong> қатысуымен молебенмен бірге өтті. Бұл — қалада несиелік қаржы қызметінің алғашқы ресми мекемесі.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#e65100;--ft:#fff3e0; animation-delay:.9s">
+        <span class="fact-card-tag">Fact №9 · Зиялылар өмірі</span>
+        <div class="fact-card-title">Зиялылардың карт ойыны</div>
+        <p class="fact-card-body">XX ғасырдың басында Петропавл зиялылары — саудагерлер мен шенеуніктер <strong>«шмен-де-фер»</strong> деп аталатын карт ойынына беріліп кетті. Бұл ақшалы ойын жиі <strong>тотығуға, борыш түрмесіне</strong> және жекпе-жекпен аяқталды. Ойынның аты французша — «темір жол» деген мағынаны береді.</p>
+      </div>
+
+      <div class="fact-card" style="--fc:#c62828;--ft:#ffebee; animation-delay:1s">
+        <span class="fact-card-tag">Fact №10 · Ұлы батыр</span>
+        <div class="fact-card-title">Хажы-Мұқан Петропавлда</div>
+        <p class="fact-card-body"><strong>1904 жылы көктемде</strong> болашақ аңыз балуан <strong>Хажы-Мұқан</strong> Петропавлға спорт жарысына келді — мұнда оның мансабы басталды. <strong>1909 жылы</strong> ол француз күресі бойынша <strong>дүниежүзі чемпионы</strong> атанды. Кеңестік дәуірде Қазақстандағы <strong>алғашқы гастрольдік цирктің</strong> негізін қалады.</p>
+      </div>
+
+      <div class="fact-card fact-card-wide" style="--fc:#1a237e;--ft:#e8eaf6; animation-delay:1.1s">
+        <span class="fact-card-tag">Бонус · Атақты тұлғалар</span>
+        <div class="fact-card-title">СҚО — ұлы тұлғалардың отаны</div>
+        <p class="fact-card-body">
+          Солтүстік Қазақстан — <strong>екі ғарышкердің туған жері</strong>: Владимир Шаталов және Александр Викторенко. Ғарыш бөлімінде Викторенконың жаттығу костюмі мен ғарышкерлер тамағын көруге болады.<br><br>
+          Сондай-ақ СҚО-да дүниеге келген <strong>Александр Винокуров</strong> — 2012 жылғы Олимпиада чемпионы, велошабандоз.<br><br>
+          Және де аз адам білетін факт: Солтүстік Қазақстан облысында туылған <strong>Раиса Рязанова</strong> — «Москва слезам не верит» фильміндегі <em>барлығының сүйікті Тосясы</em>.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-block" id="map-section">
+    <div style="margin-bottom:16px; text-align:center;">
+      <span class="section-label">🗺️ Интерактивті карта</span>
+      <h2 class="section-title">СҚО аудандары бойынша «Біртүрлі атаулар»</h2>
+      <p class="section-sub">Картадан ауданды таңда — сол аудандағы барлық ерекше атаулар тізімі шығады.</p>
+    </div>
+
+    <div class="sko-map-shell">
+      <div class="sko-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#1565c0"></span>Гидроним</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#2e7d32"></span>Ойконим</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#6a1b9a"></span>Ороним</span>
+      </div>
+
+      <div class="sko-map-body">
+        <div id="sko-leaflet-map"></div>
+
+        <div class="sko-panel">
+          <div class="sko-panel-empty" id="skoPanelEmpty">
+            <div class="sko-panel-icon">🗺️</div>
+            <p>Картадан кез келген ауданды таңдаңыз</p>
+          </div>
+          <div class="sko-panel-filled" id="skoPanelFilled" style="display:none">
+            <div class="sko-panel-head">
+              <button class="sko-back-btn" id="skoBackBtn">← Артқа</button>
+              <div class="sko-panel-title" id="skoPanelTitle"></div>
+              <div class="sko-panel-meta"  id="skoPanelMeta"></div>
+            </div>
+            <div class="sko-panel-scroll" id="skoPanelScroll"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer style="margin-top:0;">
+  <p>© 2026 Солтүстік Қазақстан топонимдері | Барлық құқықтар қорғалған</p>
+</footer>
+
+<button class="help-fab" id="helpFab" title="Сайт туралы анықтама" aria-label="Анықтама">?</button>
+
+<div class="help-overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+  <div class="help-modal">
+    <div class="help-modal-header">
+      <button class="help-close" id="helpClose" aria-label="Жабу">✕</button>
+      <h2 id="helpModalTitle">🌿 Сайтты пайдалану нұсқаулығы</h2>
+      <p>«Солтүстік Қазақстан топонимдері» порталына қош келдіңіз!</p>
+    </div>
+    <div class="help-modal-body">
+      <div class="help-section">
+        <div class="help-section-title">🗺️ Сайт не туралы?</div>
+        <div class="help-section-body">
+          <div class="help-item">
+            <span class="help-item-icon">📖</span>
+            <div>Бұл сайт Солтүстік Қазақстан облысының <strong>жер-су атаулары (топонимдерін)</strong> зерттеуге арналған.</div>
+          </div>
+        </div>
+      </div>
+      <div class="help-section">
+        <div class="help-section-title">⚡ Жылдам өту</div>
+        <div class="help-section-body">
+          <div class="help-nav-grid">
+            <a href="/" class="help-nav-btn" onclick="closeHelp()"><span class="hnb-icon">🏠</span>Басты бет</a>
+            <a href="/category/oikonym" class="help-nav-btn" onclick="closeHelp()"><span class="hnb-icon">🏘️</span>Ойконимдер</a>
+            <a href="/category/hydronym" class="help-nav-btn" onclick="closeHelp()"><span class="hnb-icon">🌊</span>Гидронимдер</a>
+            <a href="/category/oronym" class="help-nav-btn" onclick="closeHelp()"><span class="hnb-icon">⛰️</span>Оронимдер</a>
+            <a href="/map" class="help-nav-btn" onclick="closeHelp()"><span class="hnb-icon">🗺️</span>Карта</a>
+            <a href="/facts" class="help-nav-btn" onclick="closeHelp()"><span class="hnb-icon">💡</span>Деректер</a>
+            <a href="/tasks" class="help-nav-btn" onclick="closeHelp()"><span class="hnb-icon">✏️</span>Тапсырмалар</a>
+            <a href="/games" class="help-nav-btn" onclick="closeHelp()"><span class="hnb-icon">🎮</span>Ойындар</a>
+          </div>
+        </div>
+      </div>
+      <div class="help-section">
+        <div class="help-section-title">📂 Санаттар не дегенді білдіреді?</div>
+        <div class="help-section-body">
+          <div class="help-item"><span class="help-item-icon">🏘️</span><div><strong>Ойконимдер</strong> — елді мекендер атаулары.</div></div>
+          <div class="help-item"><span class="help-item-icon">🌊</span><div><strong>Гидронимдер</strong> — су нысандарының атаулары.</div></div>
+          <div class="help-item"><span class="help-item-icon">⛰️</span><div><strong>Оронимдер</strong> — жер бедері атаулары.</div></div>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:.8rem;color:#aaa;margin-top:8px;">© 2026 Солтүстік Қазақстан топонимдері</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+/* ─── HELP MODAL ─── */
+(function () {
+  const fab      = document.getElementById('helpFab');
+  const overlay  = document.getElementById('helpOverlay');
+  const closeBtn = document.getElementById('helpClose');
+  function openHelp()  { overlay.classList.add('open');    document.body.style.overflow = 'hidden'; }
+  function closeHelp() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+  window.closeHelp = closeHelp;
+  fab.addEventListener('click', openHelp);
+  closeBtn.addEventListener('click', closeHelp);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeHelp(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeHelp(); });
+})();
+
+/* ─── LEAFLET MAP ─── */
+(function () {
+
+  /* ── Данные топонимов ── */
+  const TOPONYMS = {
+    magzhan:    { name: 'Мағжан Жұмабаев ауданы', color: '#2196F3',
+      list: [{ n:'Винное', t:'h' }]
+    },
+    shalakyn:   { name: 'Шал ақын ауданы', color: '#43a047',
+      list: [
+        {n:'Коноваловка',t:'o'},{n:'Кривощёково',t:'o'},{n:'Меней',t:'o'},
+        {n:'Құртай',t:'o'},{n:'Неждановка',t:'o'},{n:'Ступинки',t:'o'},
+        {n:'Казота',t:'h'},{n:'Калужское',t:'h'},{n:'Курья',t:'h'},{n:'Линёво',t:'h'}
+      ]
+    },
+    aiyrtau:    { name: 'Айыртау ауданы', color: '#00897b',
+      list: [{n:'Ложок',t:'h'},{n:'Лисмакурга',t:'r'}]
+    },
+    akzhar:     { name: 'Ақжар ауданы', color: '#26a69a',
+      list: []
+    },
+    kyzylzhar:  { name: 'Қызылжар ауданы', color: '#388e3c',
+      list: [
+        {n:'Большая Пузыриха',t:'h'},{n:'Жабағыит',t:'h'},{n:'Калачик',t:'h'},
+        {n:'Калачики',t:'h'},{n:'Кисельное',t:'h'},{n:'Курейное',t:'h'},
+        {n:'Убиенное',t:'h'},{n:'Харчевое',t:'h'},{n:'Чайное',t:'h'},{n:'Ямка',t:'h'}
+      ]
+    },
+    mamlyut:    { name: 'Мамлют ауданы', color: '#1e88e5',
+      list: [
+        {n:'Қатанай',t:'o'},{n:'Пробуждение',t:'h'},{n:'Пчелино',t:'h'},
+        {n:'Алыпқаш',t:'h'},{n:'Арықбалық',t:'h'},{n:'Бармақ',t:'h'},
+        {n:'Бозой',t:'h'},{n:'Большой Кабан',t:'h'},{n:'Большой Пеган',t:'h'},
+        {n:'Глистоватое',t:'h'},{n:'Головастик',t:'h'},{n:'Голышонок',t:'h'},
+        {n:'Горелое',t:'h'},{n:'Грязное',t:'h'},{n:'Заднее',t:'h'},
+        {n:'Золотое',t:'h'},{n:'Канава',t:'h'},{n:'Качалки',t:'h'},
+        {n:'Карьер',t:'h'},{n:'Козявочное',t:'h'},{n:'Конопляное',t:'h'},
+        {n:'Косматое',t:'h'},{n:'Қабан',t:'h'},{n:'Қалдыаман',t:'h'},
+        {n:'Қиыната',t:'h'},{n:'Мохнатое',t:'h'},{n:'Плавущее',t:'h'},
+        {n:'Поганник',t:'h'},{n:'Подушка',t:'h'},{n:'Рубашное',t:'h'},
+        {n:'Свиное',t:'h'},{n:'Торфяное',t:'h'},{n:'Шашмұрын',t:'h'}
+      ]
+    },
+    zhambyl:    { name: 'Жамбыл ауданы', color: '#7b1fa2',
+      list: [
+        {n:'Бородавкино',t:'h'},{n:'Головастое',t:'h'},{n:'Коврово',t:'h'},
+        {n:'Козявочное',t:'h'},{n:'Коновязкино',t:'h'},{n:'Лобзоватое',t:'h'},
+        {n:'Лопатковое',t:'h'},{n:'Масакөл',t:'h'},{n:'Мұжық',t:'h'},
+        {n:'Палочное',t:'h'},{n:'Пьяное',t:'h'},{n:'Умывальное',t:'h'},
+        {n:'Собачье',t:'h'},{n:'Вонючее',t:'h'},{n:'Сандырақ',t:'h'},
+        {n:'Қымызды',t:'h'},{n:'Угловое',t:'h'},{n:'Кемпір',t:'h'},
+        {n:'Қойтікен',t:'h'},{n:'Гнилое',t:'h'},{n:'Горькое',t:'h'},
+        {n:'Поганое',t:'h'},{n:'Долбилово',t:'h'}
+      ]
+    },
+    akkayyn:    { name: 'Аққайың ауданы', color: '#f57f17',
+      list: [{n:'Бебекөл',t:'h'},{n:'Мысли',t:'h'},{n:'Конеферма',t:'h'}]
+    },
+    esil:       { name: 'Есіл ауданы', color: '#c62828',
+      list: [{n:'Сумки',t:'h'},{n:'Штаны',t:'h'}]
+    },
+    timiryazev: { name: 'Тимирязев ауданы', color: '#00838f',
+      list: []
+    },
+    taynshin:   { name: 'Тайынша ауданы', color: '#4527a0',
+      list: [
+        {n:'Большой Изюм',t:'o'},{n:'Шұңқыркөл',t:'o'},{n:'Калачик',t:'o'},
+        {n:'Виноградов',t:'o'},{n:'Зеленый Гай',t:'o'},{n:'Золотрунное',t:'o'},
+        {n:'Чермошнянка',t:'o'},{n:'Лиственное',t:'h'},{n:'Добаво',t:'r'},{n:'Тачерган',t:'r'}
+      ]
+    },
+    musrepov:   { name: 'Ғабит Мүсірепов ауданы', color: '#558b2f',
+      list: [{n:'Қыземшек',t:'r'}]
+    },
+    ualikhanov: { name: 'Уәлиханов ауданы', color: '#e65100',
+      list: [
+        {n:'Mортық',t:'o'},{n:'Жолан',t:'h'},{n:'Қадиман',t:'h'},
+        {n:'Шашай',t:'h'},{n:'Өгiзкөл',t:'h'},{n:'Золотая Нива',t:'r'},
+        {n:'61 Клетка',t:'r'},{n:'21 Клетка',t:'r'},{n:'10 Клетка',t:'r'},
+        {n:'Развалины',t:'r'},{n:'Одиссей',t:'r'},{n:'Красный Коваль',t:'r'}
+      ]
+    }
+  };
+
+  /* ── Инициализация карты ── */
+  const map = L.map('sko-leaflet-map', {
+    center: [54.5, 69.5], // Отцентровано идеально под границы области
+    zoom: 7,
+    zoomControl: true,
+    scrollWheelZoom: false
+  });
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 12
+  }).addTo(map);
+
+  setTimeout(() => {
+    map.invalidateSize();
+  }, 100);
+
+  /* ── Стили ── */
+  const styleDefault = (id) => ({
+    fillColor: TOPONYMS[id]?.color || '#26a69a',
+    fillOpacity: 0.35,
+    color: '#004d40',
+    weight: 1.5
+  });
+  const styleHover = (id) => ({
+    fillColor: TOPONYMS[id]?.color || '#26a69a',
+    fillOpacity: 0.6,
+    color: '#004d40',
+    weight: 2.5
+  });
+  const styleActive = (id) => ({
+    fillColor: TOPONYMS[id]?.color || '#26a69a',
+    fillOpacity: 0.75,
+    color: '#000',
+    weight: 3
+  });
+
+  /* ── Панель бокового списка ── */
+  const panelEmpty  = document.getElementById('skoPanelEmpty');
+  const panelFilled = document.getElementById('skoPanelFilled');
+  const panelTitle  = document.getElementById('skoPanelTitle');
+  const panelMeta   = document.getElementById('skoPanelMeta');
+  const panelScroll = document.getElementById('skoPanelScroll');
+
+  function showPanel(id) {
+    const d = TOPONYMS[id];
+    if (!d) return;
+    panelEmpty.style.display  = 'none';
+    panelFilled.style.display = 'flex';
+    panelTitle.textContent = d.name;
+    panelMeta.textContent  = d.list.length ? d.list.length + ' атау' : 'Деректер жоқ';
+    panelScroll.innerHTML  = '';
+    if (!d.list.length) {
+      panelScroll.innerHTML = '<div class="sko-no-data">Бұл аудан бойынша деректер жоқ</div>';
+      return;
+    }
+    d.list.forEach(function (item, i) {
+      var el  = document.createElement('div');
+      el.className = 'topo-row';
+      el.style.animationDelay = (i * 20) + 'ms';
+      var cls = item.t === 'h' ? 'tb-h' : item.t === 'o' ? 'tb-o' : 'tb-r';
+      var lbl = item.t === 'h' ? 'Гидроним' : item.t === 'o' ? 'Ойконим' : 'Ороним';
+      el.innerHTML = '<span class="topo-badge ' + cls + '">' + lbl + '</span>'
+                   + '<span class="topo-name">' + item.n + '</span>';
+      panelScroll.appendChild(el);
+    });
+  }
+
+  function hidePanel() {
+    panelEmpty.style.display  = 'flex';
+    panelFilled.style.display = 'none';
+  }
+
+  /* ── ДИНАМИЧЕСКАЯ ЗАГРУЗКА РЕАЛЬНЫХ ГРАНИЦ ИЗ ФАЙЛА ── */
+  var activeLayer = null;
+
+  fetch('/js/sko.geojson')
+    .then(response => {
+      if (!response.ok) throw new Error('sko.geojson файлы табылмады');
+      return response.json();
+    })
+    .then(geojsonData => {
+      L.geoJSON(geojsonData, {
+        style: function (f) { return styleDefault(f.properties.id); },
+        onEachFeature: function (f, layer) {
+          var id = f.properties.id;
+          var d  = TOPONYMS[id];
+          if (!d) return;
+
+          layer.bindTooltip(d.name, {
+            className: 'sko-tooltip',
+            sticky: true,
+            direction: 'top',
+            offset: [0, -6]
+          });
+
+          layer.on('mouseover', function () {
+            if (activeLayer !== layer) layer.setStyle(styleHover(id));
+            layer.bringToFront();
+          });
+          layer.on('mouseout', function () {
+            if (activeLayer !== layer) layer.setStyle(styleDefault(id));
+          });
+          layer.on('click', function () {
+            if (activeLayer && activeLayer !== layer) {
+              activeLayer.setStyle(styleDefault(activeLayer.feature.properties.id));
+            }
+            if (activeLayer === layer) {
+              layer.setStyle(styleDefault(id));
+              activeLayer = null;
+              hidePanel();
+            } else {
+              layer.setStyle(styleActive(id));
+              activeLayer = layer;
+              showPanel(id);
+            }
+          });
+        }
+      }).addTo(map);
+    })
+    .catch(err => console.error('Картаны жүктеу қатесі:', err));
+
+  /* ── Маркер Петропавла ── */
+  L.marker([54.87, 69.15], {
+    icon: L.divIcon({
+      className: '',
+      html: '<div style="width:10px;height:10px;background:#fff;border:2.5px solid #004d40;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.4)"></div>',
+      iconAnchor: [5, 5]
+    })
+  }).addTo(map).bindTooltip('Petropavl ★', {
+    className: 'sko-tooltip',
+    direction: 'top',
+    offset: [0, -8]
+  });
+
+  /* ── Кнопка «Артқа» ── */
+  document.getElementById('skoBackBtn').addEventListener('click', function () {
+    if (activeLayer) {
+      activeLayer.setStyle(styleDefault(activeLayer.feature.properties.id));
+      activeLayer = null;
+    }
+    hidePanel();
+  });
+
+  /* ── Scroll-zoom только при фокусе на карте ── */
+  map.getContainer().addEventListener('mouseenter', function () { map.scrollWheelZoom.enable(); });
+  map.getContainer().addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
+
+})();
+</script>
+
+</body>
+</html>

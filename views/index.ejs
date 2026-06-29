@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Басты бет | Солтүстік Қазақстан топонимдері</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Nunito', sans-serif; background-color: #f0f4f0; color: #1a2e1a; overflow-x: hidden; }
+
+        /* ═══════ HERO ═══════ */
+        .main-hero {
+            position: relative;
+            min-height: 600px; /* Немного увеличим высоту для красоты */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 70px;
+
+            /* Указываем фоновое фото */
+            background-image: url('/images/ishim12.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll; /* Эффект параллакса (фото замирает при скролле) */
+        }
+        .main-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(13, 31, 13, 0.8), rgba(21, 101, 192, 0.4));
+            z-index: 1;
+        }
+        .hero-particles, .hero-pattern, .hero-inner, .hero-wave {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-particles span {
+            position: absolute;
+            display: block;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            animation: drift linear infinite;
+        }
+        @keyframes drift {
+            0%   { transform: translateY(120%) scale(0.5); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(-120%) scale(1.2); opacity: 0; }
+        }
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.07;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-wave {
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 100%; overflow: hidden; line-height: 0;
+        }
+        .hero-wave svg { display: block; width: 100%; height: 80px; }
+        .hero-inner {
+            position: relative; z-index: 3;
+            max-width: 1200px; width: 100%;
+            margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 40px; color: white;
+            padding: 60px 30px 100px;
+        }
+        .hero-text-content { flex: 1; text-align: left; }
+        .hero-emblem-container {
+            flex: 0 0 320px;
+            animation: fadeInRight 1s ease-out;
+        }
+        .hero-emblem-img {
+            width: 100%; max-width: 320px; height: auto;
+            /* КРИТИЧНО: эта строка уберет черный фон картинки */
+            mix-blend-mode: screen;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.2));
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 50px;
+            padding: 8px 22px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.6rem;
+            font-weight: 900;
+            line-height: 1.1;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+            margin-bottom: 16px;
+        }
+        .hero-sub {
+            font-size: 1.1rem;
+            opacity: 0.88;
+            max-width: 560px;
+            /* ИЗМЕНЕНО: убрали auto, поставили 0 слева */
+            margin: 0 0 36px 0;
+            line-height: 1.7;
+            text-align: left; /* На всякий случай фиксируем выравнивание слева */
+        }
+        .hero-cta {
+            display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+        }
+        .btn-primary {
+            padding: 14px 32px;
+            background: white;
+            color: #1b5e20;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.3); }
+        .btn-outline {
+            padding: 14px 32px;
+            border: 2px solid rgba(255,255,255,0.6);
+            color: white;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            backdrop-filter: blur(6px);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.15); transform: translateY(-3px); }
+
+        /* ═══════ STATS RIBBON ═══════ */
+        .stats-ribbon {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            background: white;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        .stat-cell {
+            padding: 28px 48px;
+            text-align: center;
+            border-right: 1px solid #f0f0f0;
+            flex: 1; min-width: 160px;
+        }
+        .stat-cell:last-child { border-right: none; }
+        .stat-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #2e7d32;
+            display: block;
+        }
+        .stat-lbl { font-size: 0.82rem; color: #777; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; }
+
+        /* ═══════ ABOUT SECTION ═══════ */
+        .section { max-width: 1200px; margin: 0 auto; padding: 80px 30px; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 2px; color: #2e7d32; margin-bottom: 12px;
+        }
+        .section-label::before {
+            content: ''; display: block;
+            width: 28px; height: 2px; background: #2e7d32;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem; font-weight: 900;
+            color: #1a2e1a; margin-bottom: 20px; line-height: 1.2;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text p {
+            font-size: 0.97rem;
+            color: #444;
+            line-height: 1.85;
+            margin-bottom: 16px;
+        }
+        .about-text p:last-child { margin-bottom: 0; }
+        .about-facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .fact-card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-left: 4px solid #2e7d32;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .fact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.12); }
+        .fact-icon { font-size: 1.8rem; margin-bottom: 8px; }
+        .fact-val { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: #1b5e20; }
+        .fact-desc { font-size: 0.8rem; color: #666; margin-top: 4px; line-height: 1.4; }
+
+        /* ═══════ CATEGORY CARDS ═══════ */
+        .cats-section { background: linear-gradient(180deg, #f0f4f0 0%, #e8f5e9 100%); }
+        .cats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 48px;
+        }
+        .cat-card {
+            border-radius: 24px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+            background: white;
+            display: flex; flex-direction: column;
+        }
+        .cat-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 24px 60px rgba(0,0,0,0.18); }
+        .cat-card-top {
+            height: 180px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .cat-card-icon {
+            font-size: 4rem;
+            position: relative; z-index: 2;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+            transition: transform 0.3s;
+        }
+        .cat-card:hover .cat-card-icon { transform: scale(1.2) rotate(-5deg); }
+        .cat-card-deco {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+        }
+        .cat-card-body { padding: 28px 28px 20px; flex: 1; }
+        .cat-card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem; font-weight: 700;
+            margin-bottom: 10px; color: #1a2e1a;
+        }
+        .cat-card-desc {
+            font-size: 0.9rem; color: #555; line-height: 1.7;
+        }
+        .cat-card-footer {
+            padding: 16px 28px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .cat-count {
+            font-size: 0.8rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .cat-arrow {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; color: white;
+            transition: transform 0.3s;
+        }
+        .cat-card:hover .cat-arrow { transform: translateX(5px); }
+
+        /* ═══════ CAROUSEL ═══════ */
+        .carousel-section {
+            background: #1a2e1a;
+            color: white;
+            padding: 60px 0;
+        }
+        .carousel-inner { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+        .carousel-inner .section-label { color: #81c784; }
+        .carousel-inner .section-label::before { background: #81c784; }
+        .carousel-inner .section-title { color: white; }
+        .carousel-container { position: relative; overflow: hidden; border-radius: 20px; margin-top: 36px; }
+        .carousel-track { display: flex; transition: transform 0.5s cubic-bezier(0.77,0,0.18,1); }
+
+
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 50px; height: 50px; border-radius: 50%;
+            border: none; cursor: pointer;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            color: white; font-size: 1.2rem;
+            transition: background 0.2s, transform 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .carousel-btn:hover { background: rgba(255,255,255,0.3); }
+        .prev-btn { left: 18px; }
+        .next-btn { right: 18px; }
+        .carousel-dots { display: flex; gap: 8px; justify-content: center; margin-top: 20px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: background 0.2s, transform 0.2s; }
+        .dot.active { background: #81c784; transform: scale(1.4); }
+
+        /* ═══════ TOPO INFO TABS ═══════ */
+        .topo-section { background: white; }
+        .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 40px; }
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid #e0ece0;
+            background: white;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.92rem; font-weight: 700;
+            cursor: pointer; color: #555;
+            transition: all 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover { background: #2e7d32; border-color: #2e7d32; color: white; }
+        .tab-panel { display: none; animation: fadeIn 0.35s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .topo-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+        .topo-text p { font-size: 0.96rem; color: #444; line-height: 1.85; margin-bottom: 16px; text-align: justify;       /* ДОБАВИТЬ ЭТУ СТРОКУ */
+                                                                                                    text-justify: inter-word;}
+        .topo-text p:last-child { margin-bottom: 0; }
+        .topo-examples { background: #f6faf6; border-radius: 18px; padding: 28px; }
+        .topo-examples h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #1a2e1a; margin-bottom: 18px; }
+        .example-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #e8f0e8;
+            display: flex; gap: 14px; align-items: flex-start;
+        }
+        .example-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .ex-name { font-weight: 700; color: #2e7d32; font-size: 0.97rem; min-width: 120px; }
+        .ex-meaning { font-size: 0.88rem; color: #555; line-height: 1.5; }
+
+        /* ═══════ FOOTER ═══════ */
+        footer { background: #0d1f0d; color: rgba(255,255,255,0.5); text-align: center; padding: 30px; font-size: 0.88rem; }
+
+        /* ═══════ RESPONSIVE ═══════ */
+        @media (max-width: 900px) {
+            .hero-title { font-size: 2.4rem; }
+            .about-grid, .topo-content { grid-template-columns: 1fr; gap: 30px; }
+            .cats-grid { grid-template-columns: 1fr; }
+            .about-facts { grid-template-columns: 1fr 1fr; }
+            .stat-cell { padding: 20px 24px; }
+            .section { padding: 60px 18px; }
+            .hero-inner { flex-direction: column-reverse; text-align: center; }
+            .hero-text-content { text-align: center; }
+            .hero-emblem-container { flex: 0 0 200px; margin-bottom: 20px; }
+            .hero-emblem-img { max-width: 200px; }
+        }
+        @media (max-width: 600px) {
+            .hero-title { font-size: 1.9rem; }
+            .about-facts { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <a href="/"><img src="/images/logo.png" alt="Солтүстік Қазақстан топонимдері" class="logo-img"></a>
+        <nav class="nav">
+            <ul>
+                <li><a href="/" class="active">Басты бет</a></li>
+                <li class="dropdown">
+                    <a href="#">Сөздік</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/category/oikonym">Ойконимдер</a></li>
+                        <li><a href="/category/hydronym">Гидронимдер</a></li>
+                        <li><a href="/category/oronym">Оронимдер</a></li>
+                    </ul>
+                </li>
+                <li><a href="/map">Карта</a></li>
+                <li><a href="/facts">Деректер</a></li>
+                <li><a href="/tasks">Тапсырмалар</a></li>
+                <li><a href="/games">Ойындар</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="main-hero">
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-pattern"></div>
+
+    <div class="hero-inner">
+        <div class="hero-text-content">
+            <div class="hero-badge">🌿 Топонимика әлеміне қош келдіңіз</div>
+            <h1 class="hero-title">Солтүстік Қазақстан<br>облысының топонимдері</h1>
+            <p class="hero-sub">Жер атауларының тарихы мен этимологиясы арқылы өлкемізді танып біліңіз</p>
+            <div class="hero-cta">
+                <a href="/category/oikonym" class="btn-primary">Сөздікті ашу →</a>
+                <a href="/map" class="btn-outline">🗺 Картада қарау</a>
+            </div>
+        </div>
+
+        <div class="hero-emblem-container">
+            <img src="/images/sko-gerb.png" alt="СҚО Гербі" class="hero-emblem-img">
+        </div>
+    </div>
+
+    <div class="hero-wave">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f0f4f0"/>
+        </svg>
+    </div>
+</section>
+
+<!-- ═══════ STATS ═══════ -->
+<div class="stats-ribbon">
+    <div class="stat-cell"><span class="stat-num">97,99</span><span class="stat-lbl">мың км² аудан</span></div>
+    <div class="stat-cell"><span class="stat-num">13</span><span class="stat-lbl">әкімшілік аудан</span></div>
+    <div class="stat-cell"><span class="stat-num">644</span><span class="stat-lbl">комоним (ауыл)</span></div>
+    <div class="stat-cell"><span class="stat-num">5</span><span class="stat-lbl">астионим (қала)</span></div>
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="section">
+    <div class="about-grid">
+        <div class="about-text">
+            <div class="section-label">Облыс туралы</div>
+            <h2 class="section-title">Солтүстік Қазақстан облысы</h2>
+            <p>Облыс 1936 жылдың 29 шілдесінде құрылды, бүгінгі шекарасы 1999 жылдың 8 сәуірінде бекітілді. Облыстың ауданы 97,99 мың шаршы км-ге тең және республика аумағының 3,6% құрайды.</p>
+            <p>Солтүстік Қазақстан облысының әкімшілік орталығы — <strong>Петропавл қаласы</strong>, 1752 жылы негізі қаланды. Облыста 5 қала — Петропавл, Булаев, Мамлют, Тайынша, Сергеев; 4 қала типтес кенттер — Смирново, Талшық, Еңбек, Кішкенекөл бар.</p>
+            <p>Облыс аумағы Батыс Сібір жазығының оңтүстік шетін және Қазақтың ұсақ шоқысының бір бөлігін алып жатыр. Ең биік нүктесі — Жақсы Жалғызтау (748 м), ең төменгі нүктесі — Теке көлі (28 м).</p>
+        </div>
+        <div class="about-facts">
+            <div class="fact-card">
+                <div class="fact-icon">📅</div>
+                <div class="fact-val">1936</div>
+                <div class="fact-desc">Облыс құрылған жыл</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🏙️</div>
+                <div class="fact-val">1752</div>
+                <div class="fact-desc">Петропавл қаласының негізі</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">⛰️</div>
+                <div class="fact-val">748 м</div>
+                <div class="fact-desc">Жақсы Жалғызтау — ең биік нүкте</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🌊</div>
+                <div class="fact-val">28 м</div>
+                <div class="fact-desc">Теке көлі — ең төменгі нүкте</div>
+            </div>
+            <div class="fact-card" style="border-left-color:#1565c0;">
+                <div class="fact-icon">🗺️</div>
+                <div class="fact-val">375 км</div>
+                <div class="fact-desc">Солтүстіктен оңтүстікке дейін</div>
+            </div>
+            <div class="fact-card" style="border-left-color:#6d4c41;">
+                <div class="fact-icon">↔️</div>
+                <div class="fact-val">602 км</div>
+                <div class="fact-desc">Батыстан шығысқа дейін</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ CATEGORY CARDS ═══════ -->
+<section class="cats-section">
+    <div class="section">
+        <div class="section-label">Топонимдер сөздігі</div>
+        <h2 class="section-title">Атаулар санаттары</h2>
+
+        <div class="cats-grid">
+            <!-- ОЙКОНИМДЕР -->
+            <a href="/category/oikonym" class="cat-card">
+                <div class="cat-card-top" style="background: linear-gradient(135deg,#1b5e20,#43a047);">
+                    <div class="cat-card-deco" style="width:150px;height:150px;top:-50px;right:-40px;"></div>
+                    <div class="cat-card-deco" style="width:80px;height:80px;bottom:-20px;left:20px;"></div>
+                    <span class="cat-card-icon">🏘️</span>
+                </div>
+                <div class="cat-card-body">
+                    <div class="cat-card-name">Ойконимдер</div>
+                    <p class="cat-card-desc">Елді мекендер атаулары. Олар астионимдер (қала атаулары) және комонимдер (ауылдық елді мекен атаулары) деп бөлінеді. Облыста 5 астионим және 644 комоним бар; ең көп саны Қызылжар ауданында — 86.</p>
+                </div>
+                <div class="cat-card-footer">
+                    <span class="cat-count" style="color:#2e7d32;">649+ нысан</span>
+                    <div class="cat-arrow" style="background:#2e7d32;">→</div>
+                </div>
+            </a>
+
+            <!-- ГИДРОНИМДЕР -->
+            <a href="/category/hydronym" class="cat-card">
+                <div class="cat-card-top" style="background: linear-gradient(135deg,#01579b,#039be5);">
+                    <div class="cat-card-deco" style="width:150px;height:150px;top:-50px;right:-40px;"></div>
+                    <div class="cat-card-deco" style="width:80px;height:80px;bottom:-20px;left:20px;"></div>
+                    <span class="cat-card-icon">🌊</span>
+                </div>
+                <div class="cat-card-body">
+                    <div class="cat-card-name">Гидронимдер</div>
+                    <p class="cat-card-desc">Су нысандарының атаулары — өзендер, көлдер, бұлақтар. Лимнонимдер (көл атаулары) мен потамонимдер (өзен атаулары) кіреді. Атауларда судың түсі, дәмі, ағыс ерекшеліктері бейнеленеді.</p>
+                </div>
+                <div class="cat-card-footer">
+                    <span class="cat-count" style="color:#0277bd;">Өзен & Көл</span>
+                    <div class="cat-arrow" style="background:#0277bd;">→</div>
+                </div>
+            </a>
+
+            <!-- ОРОНИМДЕР -->
+            <a href="/category/oronym" class="cat-card">
+                <div class="cat-card-top" style="background: linear-gradient(135deg,#4e342e,#8d6e63);">
+                    <div class="cat-card-deco" style="width:150px;height:150px;top:-50px;right:-40px;"></div>
+                    <div class="cat-card-deco" style="width:80px;height:80px;bottom:-20px;left:20px;"></div>
+                    <span class="cat-card-icon">⛰️</span>
+                </div>
+                <div class="cat-card-body">
+                    <div class="cat-card-name">Оронимдер</div>
+                    <p class="cat-card-desc">Жер бедері атаулары — тау, төбе, жазық, сай. Облыс Батыс Сібір жазығының оңтүстігінде және Сарыарқа аясында орналасқан. Жақсы Жалғызтау, Сырымбет, Бүркітті — негізгі биіктіктер.</p>
+                </div>
+                <div class="cat-card-footer">
+                    <span class="cat-count" style="color:#6d4c41;">Тау & Жазық</span>
+                    <div class="cat-arrow" style="background:#6d4c41;">→</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ TOPO INFO TABS ═══════ -->
+<section class="topo-section">
+    <div class="section">
+        <div class="section-label">Этимология</div>
+        <h2 class="section-title">Топонимдер туралы</h2>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="hydronym">🌊 Гидронимдер</button>
+            <button class="tab-btn" data-tab="oronym">⛰️ Оронимдер</button>
+            <button class="tab-btn" data-tab="oikonym">🏘️ Ойконимдер</button>
+        </div>
+
+        <!-- HYDRONYM TAB -->
+       <div class="tab-panel active" id="tab-hydronym">
+           <div class="topo-content">
+               <div class="topo-text">
+                   <p>Солтүстік Қазақстан облысы жер үсті суларына салыстырмалы түрде бай. Су нысандарының әртүрлі физикалық-географиялық ерекшеліктері, әсіресе көлдер мен өзендердің сипаттары олардың атауларында көрініс тапқан. Топонимдерде өзен ағысының ерекшеліктері, су деңгейінің режимі, судың түсі, дәмі мен иісі, топырақ ерекшеліктері, өсімдіктер мен жануарлар дүниесінің болуы және т.б. ашып көрсетіледі.</p>
+
+                   <h4 style="margin-top: 20px; color: #2e7d32; font-family: 'Montserrat', sans-serif;">Көлдер (лимнонимдер)</h4>
+                   <p>Солтүстік Қазақстан облысындағы көл атауларында ең кең таралған номенклатуралық терминдер – «күл», «көл». Қазақстан аумағында әртүрлі көлдер бар: кең және терең, тұйық және ағынды, тұщы, тұзды, минералданған және т.б. Көптеген көл атаулары олардың белгілі бір түріне жататындығына байланысты қойылған.</p>
+                   <p>В.Н. Попова көлдердің түрлерін сипаттайтын бірқатар терминдерді келтіреді: «күл», «көл» – жалпы көл; «сор» – батпақты түбі бар тұзды көл, сортаң; «лай»; «қопа» – батпақты жер; «томар» – жер асты сулары шығып жататын төмпешікті батпақты жер; «тұз» – тұзды көл және т.б.</p>
+
+
+
+                   <h4 style="margin-top: 20px; color: #2e7d32; font-family: 'Montserrat', sans-serif;">Өзендер (потамонимдер)</h4>
+                   <p>Ағын суларды білдіретін негізгі терминдер – «су» (жалпы су, ағын су), «өзен» – өзен. Облыс аумағын меридиан бағытында дерлік Есіл өзенінің аңғары (оның салалары Иманбұрлық пен Аққанбұрлықпен бірге) кесіп өтеді.</p>
+                   <p>• <strong>Есіл (орысша Есиль)</strong> – «есіл» сөзі көне түркі тіліндегі «йешиль» (көк, көгілдір) сөзінен шыққан.<br>
+                      • <strong>Иманбұрлық</strong> – қазақ тілінен аударғанда «бұрылыстары бар Иман өзені» дегенді білдіреді.<br>
+                      • <strong>Аққанбұрлық</strong> – «Аққанбұрлық», яғни Жоғарғы Бұрлық.</p>
+
+                   <h4 style="margin-top: 20px; color: #2e7d32; font-family: 'Montserrat', sans-serif;">Геоморфологиялық құрылымы</h4>
+                   <p>Облыстың жазық бөлігі геоморфологиялық аудандалуы жағынан Тобыл мен Ертіс өзендері аңғарлары арасындағы үлкен кеңістікті алып жатқан Батыс Сібірдің көне көлдік неогенді үстіртіне жатады. Облыстың жазық келген жер беті теңіз деңгейінен 125-200 м биіктікте. Ең аз шамадағы белгілер облыстың оңтүстік-шығыс жағындағы ірі тұзды көлдердің: <strong>Қалыбек, Үлкен Қараой, Теке, Сілетітеңіз</strong> шұңқырларына ұштасқан. Көлдердің өзі таяз болғанымен, қазаншұңқырлардың тереңдігі 40-60 м.</p>
+                   <p>Облыстың оң жағалауында бірқалыпты жазық бар, ол Қамыстысай (Камышлов) ойпатын басып өтеді. Қамыстысай — 19-ғасырдың ортасында құрып кеткен Қамысты өзенінің аңғары. Сондай-ақ, Преснов аңғарының солтүстігінде ірі көлдер: Семилов, Филатов, Қолтық, Суер және т.б. орналасқан. Ескі Емца аңғарының құрыған учаскелері Медвежье, Горькое, Кабанье, Ақкөл көлдер тізбегімен айқын білінеді.</p>
+               </div>
+
+               <div class="topo-examples">
+                   <h4>Атаулар мысалдары</h4>
+                   <div class="example-item">
+                       <span class="ex-name">Есіл (Есиль)</span>
+                       <span class="ex-meaning">Көне түркі тіліндегі «йешиль» — көк, көгілдір сөзінен шыққан.</span>
+                   </div>
+                   <div class="example-item">
+                       <span class="ex-name">Аралкөл</span>
+                       <span class="ex-meaning">«Арал» + «көл» — аралдағы көл.</span>
+                   </div>
+                   <div class="example-item">
+                       <span class="ex-name">Тұзкөл</span>
+                       <span class="ex-meaning">«Тұз» + «көл» — тұзды көл.</span>
+                   </div>
+                   <div class="example-item">
+                       <span class="ex-name">Жантайсор</span>
+                       <span class="ex-meaning">«Жантай» (сүйену) + «сор» (сортаң).</span>
+                   </div>
+                   <div class="example-item">
+                       <span class="ex-name">Иманбұрлық</span>
+                       <span class="ex-meaning">«Бұрылыстары бар Иман өзені» дегенді білдіреді.</span>
+                   </div>
+                   <div class="example-item">
+                       <span class="ex-name">Кішкенекопа</span>
+                       <span class="ex-meaning">«Кішкене» + «қопа» (қамыс пен қоға өскен жер).</span>
+                   </div>
+               </div>
+           </div>
+       </div>
+
+        <!-- ORONYM TAB -->
+        <div class="tab-panel" id="tab-oronym">
+            <div class="topo-content">
+                <div class="topo-text">
+                    <p>Солтүстік Қазақстан облысының жер бедері жазық және таулы рельефтен тұрады. Осы және басқа да орографиялық пішіндер мен элементтердің атаулары географиялық атаулардың ерекше бір тобын құрайды – оронимдер. Көп жағдайда әдебиетте «ороним» термині тек таулар мен төбелердің атауларына қатысты қолданылады.</p>
+
+                    <h4 style="margin-top: 20px; color: #2e7d32; font-family: 'Montserrat', sans-serif;">Батыс Сібір жазығы</h4>
+                    <p>Жазықтың оңтүстік шеті Қазақстанның солтүстік аумақтарының едәуір бөлігін алып жатыр. Атаудың бірінші сөзі жазықтың дүниенің төрт тарабына қатысты географиялық орнын сипаттайды. <strong>«Сібір»</strong> топонимінің шығу тегі туралы бірнеше болжам бар:</p>
+                    <ul style="list-style: none; padding-left: 15px; margin: 10px 0; font-size: 0.95rem; line-height: 1.6; border-left: 2px solid #e8ece8;">
+                        <li>• <strong>Татар тілінен:</strong> «бир» – бірінші, басты немесе «сибирмак» – тазарту етістігінен.</li>
+                        <li>• <strong>Этнотопоним:</strong> С. К. Пактаков бойынша, Ертіс бойында өмір сүрген «сывыр» немесе «сыбыр» халқының атынан.</li>
+                        <li>• <strong>Орыс тілінен:</strong> «север» (солтүстік) сөзінің бұрмаланған түрі.</li>
+                        <li>• <strong>Моңғол тілінен:</strong> Г. Н. Потанин бойынша, солтүстік елдерді білдіретін «Сюбур» немесе «Сумбыр» аңыз-тауларынан.</li>
+                    </ul>
+
+                    <h4 style="margin-top: 20px; color: #2e7d32; font-family: 'Montserrat', sans-serif;">Сарыарқа (Қазақтың ұсақ шоқысы)</h4>
+                    <p>Облыстың оңтүстік бөлігінде ішінара Қазақтың ұсақ шоқысы орналасқан. Атау «қазақ» этнонимінен (еркін, азат адам) және жер бедерінің ерекшелігінен шыққан. <strong>Сарыарқа</strong> атауының мағынасы: «сары» – кең, ұлан-ғайыр, ал «арқа» – жота, яғни «кең жота».</p>
+
+                    <p style="background: #f8f9f8; padding: 10px; border-radius: 8px; font-size: 0.9rem;">
+                        • <strong>Ақтөбе</strong> – «ақ» және «төбе» (биіктік).<br>
+                        • <strong>Кескентөбе</strong> – «кесу» (кесілген) және «төбе».<br>
+                        • <strong>Жуантөбе</strong> – «жуан» (қалың) және «төбе».<br>
+                        • <strong>Бестау</strong> – «бес» және «тау».
+                    </p>
+
+                    <h4 style="margin-top: 20px; color: #2e7d32; font-family: 'Montserrat', sans-serif;">Рельефтің сатылы құрылымы</h4>
+                    <p>Облыс жер бедері үш негізгі қатпардан тұрады:</p>
+                    <ol style="padding-left: 20px; font-size: 0.95rem; line-height: 1.7;">
+                        <li><strong>Төменгі қатпар:</strong> Солтүстік аралдық таулар — Сырымбет (Жаманшоқы) және Бүркітті таулары. Сырымбет теңіз деңгейінен 372 м биіктікте орналасқан.</li>
+                        <li><strong>Ортаңғы қатпар:</strong> 230-300 м биіктіктегі сатылы Көкшетау қыраты.</li>
+                        <li><strong>Жоғарғы қатпар:</strong> Көкшетау үстірті. Мұнда облыстың ең биік нүктесі — <strong>Жақсы Жалғызтау</strong> (731-748 м) орналасқан. Ол 370 м биік тік жарқабақтанып, өзімен аттас көл жағалауына тіреледі.</li>
+                    </ol>
+                    <p>Көкшетаудың аласа тауларын түзетін гранитті жыныстар денудация әсерінен мұнара тәрізді таңқаларлық мүсіндер мен қатпарлы жер бедерін түзеді.</p>
+                </div>
+
+                <div class="topo-examples">
+                    <h4>Атаулар мысалдары</h4>
+                    <div class="example-item">
+                        <span class="ex-name">Сарыарқа</span>
+                        <span class="ex-meaning">«Сары» (кең) + «арқа» (жота) — кең жота.</span>
+                    </div>
+                    <div class="example-item">
+                        <span class="ex-name">Ақтөбе</span>
+                        <span class="ex-meaning">«Ақ» (ақ) + «төбе» (биіктік, төбешік).</span>
+                    </div>
+                    <div class="example-item">
+                        <span class="ex-name">Кескентөбе</span>
+                        <span class="ex-meaning">«Кесілген» мағынасындағы «кесу» + «төбе».</span>
+                    </div>
+                    <div class="example-item">
+                        <span class="ex-name">Жуантөбе</span>
+                        <span class="ex-meaning">«Жуан» (қалың) + «төбе».</span>
+                    </div>
+                    <div class="example-item">
+                        <span class="ex-name">Бестау</span>
+                        <span class="ex-meaning">«Бес» + «тау» — бес тау.</span>
+                    </div>
+                    <div class="example-item">
+                        <span class="ex-name">Жақсы Жалғызтау</span>
+                        <span class="ex-meaning">«Жақсы» (жақсы) + «жалғыз» + «тау» — жалғыз жақсы тау.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OIKONYM TAB -->
+       <div class="tab-panel" id="tab-oikonym">
+           <div class="topo-content">
+               <div class="topo-text">
+                   <p>Ойконимдер — елді мекендердің атаулары. Олар екі түрге бөлінеді: <strong>астионимдер</strong> (қала атаулары) және <strong>комонимдер</strong> (ауылдық елді мекен атаулары).</p>
+
+                   <h4 style="margin-top: 20px; color: #2e7d32; font-family: 'Montserrat', sans-serif;">Өңірдегі статистика</h4>
+                   <p>Солтүстік Қазақстан облысында 5 астионим бар: <strong>Петропавл, Булаево, Мамлютка, Сергеевка, Тайынша</strong>. Комонимдер саны — 644. Елді мекендердің орналасу тығыздығы бойынша Қызылжар ауданы көш бастап тұр (86 нысан), ал ең азы Ақжар ауданында (24 нысан).</p>
+                   <p>Ойконимдердің шығу тегі бойынша жіктелуі:</p>
+                   <ul style="list-style: none; padding-left: 15px; margin: 10px 0; font-size: 0.95rem; line-height: 1.6; border-left: 2px solid #e8ece8;">
+                       <li>• <strong>Славяндық тип:</strong> 458 атау</li>
+                       <li>• <strong>Түркілік тип:</strong> 250 атау</li>
+                   </ul>
+
+                   <h4 style="margin-top: 20px; color: #2e7d32; font-family: 'Montserrat', sans-serif;">Петропавл қаласы және тарихи өзгерістер</h4>
+                   <p>СҚО-ның ең негізгі ойконимі әрі облыс орталығы — <strong>Петропавл қаласы</strong>. ХХ ғасырдың басында Ресейдегі патша өкіметінің отаршылдық және орыстандыру саясаты ерекше қарқын алды. «Петропавл» атауы халықтың басым көпшілігінің санасында христиан дінінің апостолдары Петр мен Павел есімдерімен тығыз байланысты болды. Бұл түсініктің қалыптасуына ресми үкіметтік баспасөз құралдары, шіркеулер мен білім беру мекемелері үлкен ықпал етті.</p>
+
+                   <h4 style="margin-top: 20px; color: #2e7d32; font-family: 'Montserrat', sans-serif;">Кеңес дәуірі және «Қызылжар» атауы</h4>
+                   <p>1917 жылы билікке большевиктердің келуімен халықтың сана-сезімін өзгерту мақсатында елді мекен атауларын жаппай өзгерту науқаны басталды. Бұған дейін өлкеміздегі елді мекендер негізінен патшалардың, шенеуніктердің немесе діни тұлғалардың есімдерімен аталып келген болатын.</p>
+                   <p><strong>«Қызылжар»</strong> атауы ресми түрде 1925 жылдан бастап ел арасында тез таралып, қолданыла бастады. Бұған 1925 жылдың жазында Ақмола губерниялық атқару комитетінің қала атауын өзгерту туралы қабылдаған шешімі басты түрткі болды.</p>
+               </div>
+
+               <div class="topo-examples">
+                   <h4>Негізгі ойконимдер</h4>
+                   <div class="example-item">
+                       <span class="ex-name">Петропавл</span>
+                       <span class="ex-meaning">Христиан апостолдары Петр мен Павел есімдерінен. 1752 жылы негізі қаланды.</span>
+                   </div>
+                   <div class="example-item">
+                       <span class="ex-name">Қызылжар</span>
+                       <span class="ex-meaning">Қазақша атауы; 1925 жылдан ресми қолданысқа енді.</span>
+                   </div>
+                   <div class="example-item">
+                       <span class="ex-name">Тайынша</span>
+                       <span class="ex-meaning">Қазақ тіліндегі «тайынша» — жас бұқа, тай сөзінен шыққан.</span>
+                   </div>
+                   <div class="example-item">
+                       <span class="ex-name">Мамлют</span>
+                       <span class="ex-meaning">Шығыс тілдерінен ауысқан жер атауы.</span>
+                   </div>
+                   <div class="example-item">
+                       <span class="ex-name">Кішкенекөл</span>
+                       <span class="ex-meaning">«Кішкене» + «көл» — кіші көл жанындағы кент.</span>
+                   </div>
+               </div>
+           </div>
+       </div>
+    </div>
+</section>
+
+<!-- ═══════ CAROUSEL ═══════ -->
+<section class="carousel-section">
+    <div class="carousel-inner">
+        <div class="section-label">Галерея</div>
+        <h2 class="section-title">Солтүстік Қазақстан көріністері</h2>
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <div class="carousel-slide">
+                    <img src="/images/slide1.jpeg" alt="Петропавл">
+                    <div class="slide-caption">Социал, Шал ақын ауданы</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="/images/slide2.jpeg" alt="Есіл өзені">
+                    <div class="slide-caption">Лебяжье көлі</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="/images/slide3.jpeg" alt="Имантау">
+                    <div class="slide-caption">Сергеев су қоймасы</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="/images/orlin.jpeg" alt="Орлинная тауы">
+                    <div class="slide-caption">Орлинная тауы</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="/images/baiterek.jpeg" alt="Бәйтерек ауылы">
+                    <div class="slide-caption">Бәйтерек ауылы, Мағжан Жұмабаев ауданы</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="/images/baiterek2.jpeg" alt="Бәйтерек ауылы">
+                    <div class="slide-caption">Бәйтерек ауылы, Мағжан Жұмабаев ауданы</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="/images/daum.jpeg" alt="Дауымбай">
+                    <div class="slide-caption">Дауымбай</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="/images/kusti.jpeg" alt="СҚО табиғаты - Бұталар">
+                </div>
+                <div class="carousel-slide">
+                    <img src="/images/lebya.jpeg" alt="Лебяжье көлінің табиғаты">
+                </div>
+                <div class="carousel-slide">
+                    <img src="/images/ozerosun.jpeg" alt="Көл және күн батуы">
+                </div>
+                <div class="carousel-slide">
+                    <img src="/images/gora.jpeg" alt="СҚО табиғаты - Тау көрінісі">
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="/images/1ph.jpeg" alt="Жаман-сопка">
+                    <div class="slide-caption">Жаман-сопка (Гора Орлиная), Есіл ауданы</div>
+                    <div class="slide-source">География СКО, 2016 · фото Д. Кедич</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="/images/2ph.jpeg" alt="Алпашский лог">
+                    <div class="slide-caption">Алпашский лог, Тимирязев ауданы</div>
+                    <div class="slide-source">География СКО, 2016</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="/images/3ph.jpeg" alt="Үлкен Таранғыл көлі">
+                    <div class="slide-caption">Үлкен Таранғыл көлі, Есіл ауданы</div>
+                    <div class="slide-source">География СКО, 2016 · фото Д. Кедич</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="/images/4ph.jpeg" alt="Мальцевский бор">
+                    <div class="slide-caption">Мальцевский бор, Есіл ауданы </div>
+                    <div class="slide-source">География СКО, 2016</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="/images/5ph.jpeg" alt="Екі бауыр сопкасы">
+                    <div class="slide-caption">«Екі бауыр» сопкасы, Айыртау ауданы</div>
+                    <div class="slide-source">Белецкая, Пашков · фото С. Дмитриенко</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="/images/6ph.jpeg" alt="Обозрение сопкасы">
+                    <div class="slide-caption">«Бақылау» сопкасы, Айыртау ауданы</div>
+                    <div class="slide-source">Белецкая, Пашков · фото С. Дмитриенко</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="/images/ph7.jpeg" alt="petr">
+                    <div class="slide-caption">Есіл өзені (Петропавл қ.)</div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="/images/ph8.jpeg" alt="imant">
+                    <div class="slide-caption">Имантау көлі</div>
+                </div>
+
+            </div>
+            <button class="carousel-btn prev-btn">&#10094;</button>
+            <button class="carousel-btn next-btn">&#10095;</button>
+        </div>
+
+        <div class="carousel-dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Солтүстік Қазақстан топонимдері | Барлық құқықтар қорғалған</p>
+</footer>
+
+<button class="help-fab" id="helpFab" title="Сайт туралы анықтама" aria-label="Анықтама">?</button>
+
+<!-- Оверлей + Модал -->
+<div class="help-overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="help-modal">
+
+        <div class="help-modal-header">
+            <button class="help-close" id="helpClose" aria-label="Жабу">✕</button>
+            <h2 id="helpModalTitle">🌿 Сайтты пайдалану нұсқаулығы</h2>
+            <p>«Солтүстік Қазақстан топонимдері» порталына қош келдіңіз!</p>
+        </div>
+
+        <div class="help-modal-body">
+
+            <!-- БАСТАПҚЫ БЕТ -->
+            <div class="help-section">
+                <div class="help-section-title">🗺️ Сайт не туралы?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">📖</span>
+                        <div>Бұл сайт Солтүстік Қазақстан облысының <strong>жер-су атаулары (топонимдерін)</strong> зерттеуге арналған. Мұнда ауылдар, өзендер, көлдер, таулар атауларының шығу тегі мен мағынасы туралы мәліметтер жинақталған.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЖЫЛДАМ НАВИГАЦИЯ -->
+            <div class="help-section">
+                <div class="help-section-title">⚡ Жылдам өту</div>
+                <div class="help-section-body">
+                    <div class="help-nav-grid">
+                        <a href="/" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🏠</span>Басты бет
+                        </a>
+                        <a href="/category/oikonym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🏘️</span>Ойконимдер
+                        </a>
+                        <a href="/category/hydronym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🌊</span>Гидронимдер
+                        </a>
+                        <a href="/category/oronym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">⛰️</span>Оронимдер
+                        </a>
+                        <a href="/map" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🗺️</span>Карта
+                        </a>
+                        <a href="/facts" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">💡</span>Деректер
+                        </a>
+                        <a href="/tasks" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">✏️</span>Тапсырмалар
+                        </a>
+                        <a href="/games" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🎮</span>Ойындар
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СӨЗДІК -->
+            <div class="help-section">
+                <div class="help-section-title">📚 Сөздік — топонимдерді қалай іздеуге болады?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">1️⃣</span>
+                        <div><strong>Жоғарғы мәзірден «Сөздік» бөлімін тап</strong> Үш санат бар: Ойконимдер, Гидронимдер, Оронимдер.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🔍</span>
+                        <div><strong>Іздеу жолы арқылы топонимді тап</strong> Атауының алғашқы әріптерін теру жеткілікті — жүйе өздігінен сүзеді.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🔤</span>
+                        <div><strong>Алфавит жолағын пайдалан</strong> Белгілі бір әріптен басталатын барлық атауларды көргің келсе — жоғарғы алфавит жолағынан сол әріпті бас.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🖱️</span>
+                        <div><strong>Картаға өту үшін атауын бас</strong> Топоним карточкасын басқанда толық сипаттама мен Яндекс картасы ашылады.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- САНАТТАР -->
+            <div class="help-section">
+                <div class="help-section-title">📂 Санаттар не дегенді білдіреді?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">🏘️</span>
+                        <div><strong>Ойконимдер</strong> Елді мекендер атаулары — қалалар, ауылдар, кенттер. Мысалы: Петропавл, Тайынша, Явленка.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🌊</span>
+                        <div><strong>Гидронимдер</strong> Су нысандарының атаулары — өзендер, көлдер, бұлақтар. Мысалы: Есіл, Имантау, Шалқар.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">⛰️</span>
+                        <div><strong>Оронимдер</strong> Жер бедері атаулары — таулар, төбелер, жазықтар. Мысалы: Айыртау, Сырымбет, Дәуқара.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ДЕРЕКТЕР МЕН ТАПСЫРМАЛАР -->
+            <div class="help-section">
+                <div class="help-section-title">💡 Деректер, Тапсырмалар, Ойындар</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">💡</span>
+                        <div><strong>Деректер бөлімі</strong> Петропавлдың тарихы, табиғат кереметтері, ауылдар туралы қызықты фактілер жинақталған.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">✏️</span>
+                        <div><strong>Тапсырмалар бөлімі</strong> 11 интерактивті жаттығу бар: бос орынды толтыр, сәйкестендір, сұрыпта — білімді бекіт!</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🎮</span>
+                        <div><strong>Ойындар порталы</strong> 10 ойын бар — Викторина, Анаграмма, Stop the Bus, Сөзді тап және т.б. Ойнап үйрен!</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🗺️</span>
+                        <div><strong>Карта бөлімі</strong> Топонимдердің облыс бойынша орналасуын картадан, тілдік жіктелуін кестеден көре аласың.</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align:center;font-size:.8rem;color:#aaa;margin-top:8px;">
+                © 2026 Солтүстік Қазақстан топонимдері
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ─── HERO PARTICLES ─── */
+    const container = document.getElementById('heroParticles');
+    for (let i = 0; i < 18; i++) {
+        const s = document.createElement('span');
+        const size = Math.random() * 80 + 20;
+        s.style.cssText = `
+            width:${size}px; height:${size}px;
+            left:${Math.random()*100}%;
+            animation-duration:${Math.random()*12+8}s;
+            animation-delay:${Math.random()*-14}s;
+        `;
+        container.appendChild(s);
+    }
+
+    /* ─── CAROUSEL ─── */
+    const track = document.querySelector('.carousel-track');
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots   = document.querySelectorAll('.dot');
+    let current  = 0;
+
+    function goTo(n) {
+        current = (n + slides.length) % slides.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    document.querySelector('.next-btn').addEventListener('click', () => goTo(current + 1));
+    document.querySelector('.prev-btn').addEventListener('click', () => goTo(current - 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+    //setInterval(() => goTo(current + 1), 5000);
+
+    /* ─── TABS ─── */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        });
+    });
+
+    (function() {
+        const fab     = document.getElementById('helpFab');
+        const overlay = document.getElementById('helpOverlay');
+        const closeBtn= document.getElementById('helpClose');
+
+        function openHelp()  { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function closeHelp() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+
+        // Делаем closeHelp глобальной (для ссылок внутри модала)
+        window.closeHelp = closeHelp;
+
+        fab.addEventListener('click', openHelp);
+        closeBtn.addEventListener('click', closeHelp);
+
+        // Клик вне модала — закрыть
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) closeHelp();
+        });
+
+        // ESC — закрыть
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeHelp();
+        });
+    })();
+</script>
+</body>
+</html>

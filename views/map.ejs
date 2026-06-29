@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карта | Солтүстік Қазақстан топонимдері</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      /* Базовый цвет фона */
+      background-color: #fdfdfd;
+
+      /* ДОБАВЛЕНЫ SVG ИЗОГИПСЫ НА ФОН */
+      /* Плавные пастельные градиенты создают цвет, SVG - текстуру карты */
+      background-image:
+        /* SVG рисунок: топографические линии (изогипсы), очень бледные */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M-1 25.4a22.3 22.3 0 0 1 31.7 4.1L45 42.6a19 19 0 0 0 26.6 0l22.5-22.5a19 19 0 0 1 26.6 0l22.5 22.5a19 19 0 0 0 26.6 0L201 10.1M-1 75.4a22.3 22.3 0 0 1 31.7 4.1L45 92.6a19 19 0 0 0 26.6 0l22.5-22.5a19 19 0 0 1 26.6 0l22.5 22.5a19 19 0 0 0 26.6 0L201 60.1M-1 125.4a22.3 22.3 0 0 1 31.7 4.1L45 142.6a19 19 0 0 0 26.6 0l22.5-22.5a19 19 0 0 1 26.6 0l22.5 22.5a19 19 0 0 0 26.6 0L201 110.1M-1 175.4a22.3 22.3 0 0 1 31.7 4.1L45 192.6a19 19 0 0 0 26.6 0l22.5-22.5a19 19 0 0 1 26.6 0l22.5 22.5a19 19 0 0 0 26.6 0L201 160.1' stroke='%23ced4da' stroke-width='0.5' fill='none' fill-opacity='0.2'/%3E%3C/svg%3E"),
+        /* Старые радиальные градиенты */
+        radial-gradient(at 10% 20%, rgba(165, 214, 167, 0.15) 0px, transparent 50%), /* Мягкий зеленый */
+        radial-gradient(at 90% 10%, rgba(178, 223, 219, 0.2) 0px, transparent 50%), /* Бирюзовый */
+        radial-gradient(at 50% 90%, rgba(253, 250, 245, 0.5) 0px, transparent 50%), /* Бежевый */
+        radial-gradient(at 100% 100%, rgba(224, 242, 241, 0.15) 0px, transparent 50%); /* Совсем светлый бирюзовый */
+
+      background-attachment: fixed;
+      /* Первая величина для SVG, остальные для градиентов */
+      background-size: 200px 200px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      /* SVG повторяется, градиенты нет */
+      background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+      color: #2c3e50;
+      overflow-x: hidden;
+    }
+
+    /* ══════════════════ HERO (ВОЗВРАЩЕН СИНИЙ) ══════════════════ */
+    .map-hero {
+      position: relative;
+      height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden; margin-top: 70px;
+      background: linear-gradient(135deg, #1a2a6c 0%, #243b55 55%, #141e30 100%);
+    }
+    .map-hero::before {
+      content:''; position:absolute; inset:0; opacity:.1;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0H0v40h40V0zM1 39V1h38v38H1z' fill='%23ffffff' fill-opacity='1'/%3E%3C/svg%3E");
+    }
+    .map-hero-content { position:relative; z-index:2; color:white; }
+    .map-hero h1 {
+      font-family:'Playfair Display',serif; font-size:3rem; font-weight:900;
+      text-shadow: 0 4px 15px rgba(0,0,0,.4); margin-bottom:10px;
+    }
+    .map-hero p { font-size:1.1rem; opacity:.85; letter-spacing: 0.5px; }
+
+    .map-hero-wave { position:absolute; bottom:-1px; left:0; width:100%; overflow:hidden; line-height:0; }
+    .map-hero-wave svg { display:block; width:100%; height:60px; }
+    .map-hero-wave path { fill: #fdfdfd; } /* Должен совпадать с фоном body */
+
+    /* ══════════════════ WRAPPER ══════════════════ */
+    .page-wrap { max-width:1100px; margin:0 auto; padding:50px 24px 100px; }
+
+    /* ══════════════════ SECTION TITLES ══════════════════ */
+    .section-label {
+      display:inline-flex; align-items:center; gap:10px;
+      background: #34495e;
+      color:white; border-radius:50px; padding:8px 22px;
+      font-size:.85rem; font-weight:700; text-transform:uppercase;
+      letter-spacing:1px; margin-bottom:20px;
+      box-shadow: 0 4px 10px rgba(52, 73, 94, 0.2);
+    }
+    .section-title {
+      font-family:'Playfair Display',serif; font-size:2rem;
+      color:#2c3e50; margin-bottom:8px;
+    }
+    .section-sub { font-size:.97rem; color:#666; margin-bottom:36px; line-height:1.6; }
+
+    /* ══════════════════ MAP CARDS ══════════════════ */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .map-card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 0.6s ease forwards;
+      border-top: 6px solid #243b55;
+    }
+
+    .map-container {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      margin-top: 20px;
+      background: #fff;
+      padding: 5px;
+    }
+
+    .map-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+      border-radius: 12px;
+    }
+
+    .map-img:hover { transform: scale(1.01); }
+
+    .map-info {
+        margin-top: 15px;
+        font-size: 0.95rem;
+        color: #5a6c7d;
+        line-height: 1.6;
+        border-left: 3px solid #cbd5e0;
+        padding-left: 15px;
+    }
+
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+    /* ══════════════════ RESPONSIVE ══════════════════ */
+    @media (max-width:700px) {
+      .map-hero h1 { font-size:2rem; }
+      .map-card { padding: 20px; }
+    }
+
+    /* Лупа при наведении на карту */
+    /* Лупа при наведении на карту */
+        .map-img {
+          cursor: zoom-in;
+          transition: transform 0.3s ease;
+        }
+
+        /* Темный фон (оверлей) */
+        #mapOverlayDim {
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.85); /* Степень затемнения */
+          z-index: 9998;
+          display: none; /* Скрыт по умолчанию */
+          align-items: center;
+          justify-content: center;
+          cursor: zoom-out;
+          backdrop-filter: blur(5px);
+        }
+
+        /* Когда оверлей активен, включаем flex для центрирования */
+        #mapOverlayDim.active {
+          display: flex;
+        }
+
+        /* Сама увеличенная картинка поверх фона */
+        #enlargedMap {
+          max-width: 95vw;
+          max-height: 95vh;
+          border-radius: 12px;
+          box-shadow: 0 0 50px rgba(0,0,0,0.6);
+          animation: zoomInPopup 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes zoomInPopup {
+          from { transform: scale(0.8); opacity: 0; }
+          to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Блокировка скролла */
+        body.no-scroll {
+          overflow: hidden;
+        }
+  </style>
+</head>
+<body>
+
+<div id="mapOverlayDim">
+    <img id="enlargedMap" src="" alt="Увеличенная карта">
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="/"><img src="/images/logo.png" alt="Солтүстік Қазақстан топонимдері" class="logo-img"></a>
+    <nav class="nav">
+      <ul>
+        <li><a href="/">Басты бет</a></li>
+        <li class="dropdown">
+          <a href="#">Сөздік</a>
+          <ul class="dropdown-menu">
+            <li><a href="/category/oikonym">Ойконимдер</a></li>
+            <li><a href="/category/hydronym">Гидронимдер</a></li>
+            <li><a href="/category/oronym">Оронимдер</a></li>
+          </ul>
+        </li>
+        <li><a href="/map" class="active">Карта</a></li>
+        <li><a href="/facts">Деректер</a></li>
+        <li><a href="/tasks">Тапсырмалар</a></li>
+        <li><a href="/games">Ойындар</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="map-hero">
+  <div class="map-hero-content">
+    <h1>Өңір карталары</h1>
+    <p>Солтүстік Қазақстан облысының топонимикалық көрсеткіштері</p>
+  </div>
+  <div class="map-hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" />
+    </svg>
+  </div>
+</section>
+
+<div class="page-wrap">
+
+  <div style="text-align: center;">
+    <span class="section-label">🗺️ Картография</span>
+    <h2 class="section-title">Топонимдердің орналасуы</h2>
+    <p class="section-sub">Төменде облыс аумағындағы топонимдердің жиілігі мен түрлері бойынша статистикалық карталар берілген.</p>
+  </div>
+
+  <div class="map-grid">
+
+    <div class="map-card" style="animation-delay: 0.1s; border-top-color: #1a2a6c;">
+      <h3 class="section-title" style="font-size: 1.5rem;">📍 Топонимдердің тығыздығы</h3>
+      <p class="map-info">Облыс аудандары бойынша географиялық нысандардың жалпы орналасу жиілігі.</p>
+      <div class="map-container">
+        <img src="/images/скотоп.jpeg" alt="Тығыздық картасы" class="map-img">
+      </div>
+    </div>
+
+<!-- Новые статистические карты плотности -->
+    <div class="map-card" style="animation-delay: 0.15s; border-top-color: #ff9800;">
+      <h3 class="section-title" style="font-size: 1.5rem;">📊 Ойконимдердің тығыздығы</h3>
+      <p class="map-info">Елді мекендердің орналасу жиілігін көрсететін детальды статистикалық карта.</p>
+      <div class="map-container">
+        <img src="/images/plot_oik.jpeg" alt="Ойконимдер тығыздығы" class="map-img">
+      </div>
+    </div>
+
+    <div class="map-card" style="animation-delay: 0.25s; border-top-color: #0288d1;">
+      <h3 class="section-title" style="font-size: 1.5rem;">📊 Гидронимдердің тығыздығы</h3>
+      <p class="map-info">Су нысандарының шоғырлануын көрсететін детальды статистикалық карта.</p>
+      <div class="map-container">
+        <img src="/images/plot_gidr.jpeg" alt="Гидронимдер тығыздығы" class="map-img">
+      </div>
+    </div>
+
+    <div class="map-card" style="animation-delay: 0.35s; border-top-color: #f44336;">
+      <h3 class="section-title" style="font-size: 1.5rem;">📊 Оронимдердің тығыздығы</h3>
+      <p class="map-info">Жер бедері нысандарының тығыздығын көрсететін детальды статистикалық карта.</p>
+      <div class="map-container">
+        <img src="/images/plot_oro.jpeg" alt="Оронимдер тығыздығы" class="map-img">
+      </div>
+    </div>
+
+    <div class="map-card" style="animation-delay: 0.2s; border-top-color: #2c3e50;">
+      <h3 class="section-title" style="font-size: 1.5rem;">🏠 Ойконимдер картасы</h3>
+      <p class="map-info">Елді мекендер атауларының облыс картасындағы көрінісі.</p>
+      <div class="map-container">
+        <img src="/images/ойк.jpeg" alt="Ойконимдер" class="map-img">
+      </div>
+    </div>
+
+    <div class="map-card" style="animation-delay: 0.3s; border-top-color: #2980b9;">
+      <h3 class="section-title" style="font-size: 1.5rem;">💧 Гидронимдер картасы</h3>
+      <p class="map-info">Су нысандарының (өзендер, көлдер) облыс аумағындағы таралуы.</p>
+      <div class="map-container">
+        <img src="/images/гидр1.jpeg" alt="Гидронимдер" class="map-img">
+      </div>
+    </div>
+
+    <div class="map-card" style="animation-delay: 0.4s; border-top-color: #d35400;">
+      <h3 class="section-title" style="font-size: 1.5rem;">⛰️ Оронимдер картасы</h3>
+      <p class="map-info">Жер бедері нысандарының (таулар, төбелер, жазықтар) орналасуы.</p>
+      <div class="map-container">
+        <img src="/images/оронимы.jpeg" alt="Оронимдер" class="map-img">
+      </div>
+    </div>
+
+    <div class="map-card" style="animation-delay: 0.5s; border-top-color: #27ae60;">
+          <h3 class="section-title" style="font-size: 1.5rem;">🌍 Тілдік жіктелу картасы</h3>
+          <p class="map-info">Облыс топонимдерінің тілдік топтар (алтай, үнді-еуропалық және т.б.) бойынша таралуы.</p>
+          <div class="map-container">
+            <img src="/images/тілдік жіктелуі.jpeg" alt="Тілдік жіктелуі" class="map-img">
+          </div>
+        </div>
+
+        <div class="map-card" style="animation-delay: 0.6s; border-top-color: #8e44ad;">
+          <h3 class="section-title" style="font-size: 1.5rem;">👤 Антропотопонимдер картасы</h3>
+          <p class="map-info">Кісі есімдерінен қалыптасқан жер-су атауларының аудандар бойынша көрсеткіші.</p>
+          <div class="map-container">
+            <img src="/images/atropo.jpeg" alt="Антропотопонимдер" class="map-img">
+          </div>
+        </div>
+
+<!-- Новые карты: Типтік және түстер бойынша таралуы -->
+
+
+    <div class="map-card" style="animation-delay: 0.8s; border-top-color: #009688;">
+      <h3 class="section-title" style="font-size: 1.5rem;">📊 Топонимдердің типтік жіктелуі</h3>
+      <p class="map-info">Географиялық нысандардың типтері бойынша аудандарға қатысты статистикалық көрсеткіштері.</p>
+      <div class="map-container">
+        <img src="/images/tiptik.jpeg" alt="Типтік жіктелуі" class="map-img">
+      </div>
+    </div>
+
+
+
+    <div class="map-card" style="animation-delay: 1.0s; border-top-color: #673ab7;">
+          <h3 class="section-title" style="font-size: 1.5rem;">📊 Түстердің таралуы</h3>
+          <p class="map-info">Топонимдердегі түс компоненттерінің (ақ, қара, сары, көк, қызыл) аудандар бойынша таралуының егжей-тегжейлі көрсеткіші.</p>
+          <div class="map-container">
+            <img src="/images/cvet.jpeg" alt="Түстердің таралуы статистикасы" class="map-img">
+          </div>
+        </div>
+
+  </div>
+</div>
+
+
+
+<footer style="margin-top:0;">
+  <p>© 2026 Солтүстік Қазақстан топонимдері | Барлық құқықтар қоргaлған</p>
+</footer>
+
+<button class="help-fab" id="helpFab" title="Сайт туралы анықтама" aria-label="Анықтама">?</button>
+
+<!-- Оверлей + Модал -->
+<div class="help-overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="help-modal">
+
+        <div class="help-modal-header">
+            <button class="help-close" id="helpClose" aria-label="Жабу">✕</button>
+            <h2 id="helpModalTitle">🌿 Сайтты пайдалану нұсқаулығы</h2>
+            <p>«Солтүстік Қазақстан топонимдері» порталына қош келдіңіз!</p>
+        </div>
+
+        <div class="help-modal-body">
+
+            <!-- БАСТАПҚЫ БЕТ -->
+            <div class="help-section">
+                <div class="help-section-title">🗺️ Сайт не туралы?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">📖</span>
+                        <div>Бұл сайт Солтүстік Қазақстан облысының <strong>жер-су атаулары (топонимдерін)</strong> зерттеуге арналған. Мұнда ауылдар, өзендер, көлдер, таулар атауларының шығу тегі мен мағынасы туралы мәліметтер жинақталған.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЖЫЛДАМ НАВИГАЦИЯ -->
+            <div class="help-section">
+                <div class="help-section-title">⚡ Жылдам өту</div>
+                <div class="help-section-body">
+                    <div class="help-nav-grid">
+                        <a href="/" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🏠</span>Басты бет
+                        </a>
+                        <a href="/category/oikonym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🏘️</span>Ойконимдер
+                        </a>
+                        <a href="/category/hydronym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🌊</span>Гидронимдер
+                        </a>
+                        <a href="/category/oronym" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">⛰️</span>Оронимдер
+                        </a>
+                        <a href="/map" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🗺️</span>Карта
+                        </a>
+                        <a href="/facts" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">💡</span>Деректер
+                        </a>
+                        <a href="/tasks" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">✏️</span>Тапсырмалар
+                        </a>
+                        <a href="/games" class="help-nav-btn" onclick="closeHelp()">
+                            <span class="hnb-icon">🎮</span>Ойындар
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СӨЗДІК -->
+            <div class="help-section">
+                <div class="help-section-title">📚 Сөздік — топонимдерді қалай іздеуге болады?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">1️⃣</span>
+                        <div><strong>Жоғарғы мәзірден «Сөздік» бөлімін тап</strong> Үш санат бар: Ойконимдер, Гидронимдер, Оронимдер.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🔍</span>
+                        <div><strong>Іздеу жолы арқылы топонимді тап</strong> Атауының алғашқы әріптерін теру жеткілікті — жүйе өздігінен сүзеді.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🔤</span>
+                        <div><strong>Алфавит жолағын пайдалан</strong> Белгілі бір әріптен басталатын барлық атауларды көргің келсе — жоғарғы алфавит жолағынан сол әріпті бас.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🖱️</span>
+                        <div><strong>Картаға өту үшін атауын бас</strong> Топоним карточкасын басқанда толық сипаттама мен Яндекс картасы ашылады.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- САНАТТАР -->
+            <div class="help-section">
+                <div class="help-section-title">📂 Санаттар не дегенді білдіреді?</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">🏘️</span>
+                        <div><strong>Ойконимдер</strong> Елді мекендер атаулары — қалалар, ауылдар, кенттер. Мысалы: Петропавл, Тайынша, Явленка.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🌊</span>
+                        <div><strong>Гидронимдер</strong> Су нысандарының атаулары — өзендер, көлдер, бұлақтар. Мысалы: Есіл, Имантау, Шалқар.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">⛰️</span>
+                        <div><strong>Оронимдер</strong> Жер бедері атаулары — таулар, төбелер, жазықтар. Мысалы: Айыртау, Сырымбет, Дәуқара.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ДЕРЕКТЕР МЕН ТАПСЫРМАЛАР -->
+            <div class="help-section">
+                <div class="help-section-title">💡 Деректер, Тапсырмалар, Ойындар</div>
+                <div class="help-section-body">
+                    <div class="help-item">
+                        <span class="help-item-icon">💡</span>
+                        <div><strong>Деректер бөлімі</strong> Петропавлдың тарихы, табиғат кереметтері, ауылдар туралы қызықты фактілер жинақталған.</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">✏️</span>
+                        <div><strong>Тапсырмалар бөлімі</strong> 11 интерактивті жаттығу бар: бос орынды толтыр, сәйкестендір, сұрыпта — білімді бекіт!</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🎮</span>
+                        <div><strong>Ойындар порталы</strong> 10 ойын бар — Викторина, Анаграмма, Stop the Bus, Сөзді тап және т.б. Ойнап үйрен!</div>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-item-icon">🗺️</span>
+                        <div><strong>Карта бөлімі</strong> Топонимдердің облыс бойынша орналасуын картадан, тілдік жіктелуін кестеден көре аласың.</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align:center;font-size:.8rem;color:#aaa;margin-top:8px;">
+                © 2026 Солтүстік Қазақстан топонимдері
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const fab     = document.getElementById('helpFab');
+    const overlay = document.getElementById('helpOverlay');
+    const closeBtn= document.getElementById('helpClose');
+
+    function openHelp()  { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeHelp() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+
+    // Делаем closeHelp глобальной (для ссылок внутри модала)
+    window.closeHelp = closeHelp;
+
+    fab.addEventListener('click', openHelp);
+    closeBtn.addEventListener('click', closeHelp);
+
+    // Клик вне модала — закрыть
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) closeHelp();
+    });
+
+    // ESC — закрыть
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeHelp();
+    });
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+    const maps = document.querySelectorAll('.map-img');
+    const overlay = document.getElementById('mapOverlayDim');
+    const enlargedImg = document.getElementById('enlargedMap');
+
+    maps.forEach(map => {
+        map.addEventListener('click', () => {
+            // Берем ссылку на картинку, по которой кликнули, и передаем ее в центральное фото
+            enlargedImg.src = map.src;
+            overlay.classList.add('active'); // Показываем фон
+            document.body.classList.add('no-scroll'); // Отключаем скролл
+        });
+    });
+
+    // Функция закрытия
+    function closeMap() {
+        overlay.classList.remove('active');
+        document.body.classList.remove('no-scroll');
+        // Очищаем источник, чтобы при следующем открытии не мелькал старый кадр
+        setTimeout(() => enlargedImg.src = '', 300);
+    }
+
+    // Закрываем при клике куда угодно на темном фоне
+    overlay.addEventListener('click', closeMap);
+
+    // Закрываем по кнопке Esc
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMap();
+    });
+});
+</script>
+
+</body>
+</html>

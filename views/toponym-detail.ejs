@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= toponym.name %> | Солтүстік Қазақстан топонимдері</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+    <style>
+        body {
+            background-color: #f0f4f4; /* Ақ терезе анық көрінуі үшін артқы фон */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Негізгі ақ терезе */
+        .white-card {
+            background: #ffffff;
+            /* Шеттерінен қашықтық сақтау (шамамен 5 см) */
+            margin: 50px 5cm;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            /* Мазмұн аз болса да терезенің өлшемі өзгермейді */
+            min-height: 900px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Планшет пен телефондар үшін шеттерін реттеу (бейімделу) */
+        @media (max-width: 1400px) {
+            .white-card { margin: 30px 2cm; padding: 30px; }
+        }
+        @media (max-width: 768px) {
+            .white-card { margin: 15px 10px; padding: 20px; min-height: auto; }
+        }
+
+        .etymology-box {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 6px solid #26a69a;
+            min-height: 220px; /* Тұрақты биіктік */
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-right: 10px;
+            text-transform: uppercase;
+        }
+        .tag-type { background: #e0f2f1; color: #00796b; }
+        .tag-origin { background: #fff3e0; color: #e65100; }
+        .tag-subtype { background: #e3f2fd; color: #0d47a1; }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: #f0f0f0;
+            margin-top: auto; /* Картаны төменге қарай итереді */
+        }
+
+        h1.toponym-title {
+            color: #00796b;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a href="/">
+                    <img src="/images/logo.png" alt="Солтүстік Қазақстан топонимдері" class="logo-img">
+                </a>
+        <nav class="nav">
+            <ul>
+                <li><a href="/">Басты бет</a></li>
+                <li class="dropdown">
+                    <a href="#">Сөздік</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/category/oikonym">Ойконимдер</a></li>
+                        <li><a href="/category/hydronym">Гидронимдер</a></li>
+                        <li><a href="/category/oronym">Оронимдер</a></li>
+                    </ul>
+                </li>
+                <li><a href="/map">Карта</a></li>
+                <li><a href="/facts">Деректер</a></li> <li><a href="/tasks">Тапсырмалар</a></li>
+                <li><a href="/games">Ойындар</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- <main> -->
+<!--     <div class="white-card fade-in"> -->
+<!--         <nav style="margin-bottom: 30px; text-align: center;"> -->
+<!--             <a href="javascript:history.back()" style="text-decoration: none; color: #00796b; font-weight: bold;">← Артқа қайту</a> -->
+<!--         </nav> -->
+
+<!--         <div style="text-align: center;"> -->
+<!--             <h1 class="toponym-title"><%= toponym.name %></h1> -->
+
+<!--             <div style="margin-bottom: 25px;"> -->
+<!--                 <span class="tag tag-type"> -->
+<!--                     <%= toponym.type === 'oikonym' ? 'Ойконим' : (toponym.type === 'hydronym' ? 'Гидроним' : 'Ороним') %> -->
+<!--                 </span> -->
+
+<!--                 <% if (toponym.origin) { %> -->
+<!--                     <span class="tag tag-origin"> -->
+<!--                         <%= toponym.origin === 'қаз' ? 'Қазақша' : 'Славянша' %> -->
+<!--                     </span> -->
+<!--                 <% } %> -->
+
+<!--                 <% if (toponym.subtype) { %> -->
+<!--                     <span class="tag tag-subtype"> -->
+<!--                         <%= toponym.subtype === 'өзен' ? 'Өзен' : 'Көл' %> -->
+<!--                     </span> -->
+<!--                 <% } %> -->
+<!--             </div> -->
+<!--         </div> -->
+
+<!--          -->
+
+<!--         <div class="etymology-box"> -->
+<!--             <p style="text-align: center; margin-bottom: 15px;"><strong>Ауданы:</strong> <%= toponym.district || 'АЙЫРТАУ' %></p> -->
+<!--             <h3 style="margin-top: 10px; color: #00796b; text-align: center; margin-bottom: 15px;">Географиялық нысанның этимологиясы:</h3> -->
+<!--             <p style="font-size: 1.15rem; line-height: 1.7; text-align: center;"> -->
+<!--                 <%= toponym.description %> -->
+<!--             </p> -->
+<!--         </div> -->
+
+<!--         <h3 style="margin: 40px 0 20px; text-align: center;">Картадағы көрінісі:</h3> -->
+<!--         <% if (toponym.lat && toponym.lon) { %> -->
+<!--             <div id="map" class="map-container"></div> -->
+<!--         <% } else { %> -->
+<!--             <div class="map-container" style="display: flex; align-items: center; justify-content: center;"> -->
+<!--                 <p>Бұл нысан үшін карта мәліметтері әзірге қолжетімсіз.</p> -->
+<!--             </div> -->
+<!--         <% } %> -->
+<!--     </div> -->
+<!-- </main> -->
+<main>
+    <div class="white-card fade-in">
+        <nav style="margin-bottom: 30px; text-align: center;">
+            <a href="javascript:history.back()" style="text-decoration: none; color: #00796b; font-weight: bold;">← Артқа қайту</a>
+        </nav>
+
+        <div style="text-align: center;">
+            <h1 class="toponym-title"><%= toponym.name %></h1>
+
+            <div style="margin-bottom: 25px;">
+                <span class="tag tag-type">
+                    <%= toponym.type === 'oikonym' ? 'Ойконим' : (toponym.type === 'hydronym' ? 'Гидроним' : 'Ороним') %>
+                </span>
+
+                <% if (toponym.origin) { %>
+                    <span class="tag tag-origin">
+                        <%= toponym.origin === 'қаз' ? 'Қазақша' : 'Славянша' %>
+                    </span>
+                <% } %>
+
+                <% if (toponym.subtype && toponym.type === 'hydronym') { %>
+                    <span class="tag tag-subtype">
+                        <%= toponym.subtype === 'өзен' ? 'Өзен' : 'Көл' %>
+                    </span>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="etymology-box">
+            <p style="text-align: center; margin-bottom: 15px;"><strong>Ауданы:</strong> <%= toponym.district || 'АЙЫРТАУ' %></p>
+            <h3 style="margin-top: 10px; color: #00796b; text-align: center; margin-bottom: 15px;">Географиялық нысанның этимологиясы:</h3>
+            <p style="font-size: 1.15rem; line-height: 1.7; text-align: center;">
+                <%= toponym.description %>
+            </p>
+        </div>
+
+        <h3 style="margin: 40px 0 20px; text-align: center;">Картадағы көрінісі:</h3>
+        <% if (toponym.lat && toponym.lon) { %>
+            <div id="map" class="map-container"></div>
+        <% } else { %>
+            <div class="map-container" style="display: flex; align-items: center; justify-content: center;">
+                <p>Бұл нысан үшін карта мәліметтері әзірге қолжетімсіз.</p>
+            </div>
+        <% } %>
+    </div>
+</main>
+<script type="text/javascript">
+    <% if (toponym.lat && toponym.lon) { %>
+    ymaps.ready(init);
+    function init() {
+        var coords = [<%= toponym.lat %>, <%= toponym.lon %>];
+        var myMap = new ymaps.Map("map", {
+            center: coords,
+            zoom: 11,
+            controls: ['zoomControl', 'typeSelector', 'fullscreenControl']
+        });
+
+        var myPlacemark = new ymaps.Placemark(coords, {
+            balloonContent: `
+                <strong><%= toponym.name %></strong><br>
+                <%= toponym.district %><br>
+                <%= toponym.subtype ? (toponym.subtype === 'өзен' ? 'Өзен' : 'Көл') : '' %>
+            `
+        });
+
+        myMap.geoObjects.add(myPlacemark);
+    }
+    <% } %>
+</script>
+
+
+<footer style="margin-top: 30px;">
+    <p>© 2026 Солтүстік Қазақстан топонимдері | Барлық құқықтар қоргсалған</p>
+</footer>
+</body>
+</html>

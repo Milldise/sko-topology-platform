@@ -1,0 +1,662 @@
+:root {
+    --primary: #00796b;
+    --accent: #26a69a;
+    --sand: #f8f3e7;
+    --text-dark: #1a1a1a;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    color: var(--text-dark);
+    scroll-behavior: smooth;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    overflow-x: hidden;
+}
+
+/* === HEADER === */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.7rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* === NAVIGATION === */
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: 0.3s;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* === DROPDOWN === */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 10px 0;
+    min-width: 180px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 2000;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--text-dark);
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.dropdown-menu li a:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* показать меню при наведении */
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* === HERO === */
+.hero {
+    height: 100vh;
+    background: url('images/ishim12.jpeg') center center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    color: white;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    padding: 0 20px;
+}
+
+.hero h2 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    opacity: 0.95;
+}
+
+/* === MAIN / SECTION FIX === */
+main {
+    padding-top: 100px; /* чтобы контент не лез под фиксированный header */
+}
+
+.section {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 50px 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+}
+
+.section h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+/* === FOOTER === */
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 1rem;
+    margin-top: 100px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 700px) {
+    .hero h2 {
+        font-size: 2rem;
+    }
+    .nav ul {
+        gap: 15px;
+    }
+    .section {
+        margin: 40px 15px;
+        padding: 35px 20px;
+    }
+}
+
+
+/* === PAGE HERO (для внутренних страниц) === */
+.page-hero {
+    height: 45vh;
+    background: linear-gradient(180deg, rgba(0,121,107,0.75), rgba(0,121,107,0.3)),
+    url('images/hero-bg.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    border-bottom: 3px solid var(--accent);
+}
+
+.page-hero h2 {
+    font-size: 2.5rem;
+    z-index: 2;
+}
+
+.page-hero p {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Чтобы секции не прилипали к верху */
+main {
+    padding-top: 90px;
+}
+
+/* Для плавного появления */
+.fade-in {
+    animation: fadeIn 1s ease forwards;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* === HERO IMAGE ENHANCEMENT (обновлённое) === */
+.hero {
+    position: relative;
+    height: 100vh;
+    background: url('images/ishim12.jpeg') center center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    filter: contrast(1.05) brightness(1.1) saturate(1.1);
+}
+
+/* легкое затемнение, теперь фото лучше видно */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25); /* раньше было 0.45 */
+    z-index: 1;
+}
+
+/* тонкая серая сетка */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+            linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* контент поверх */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 700px;
+    padding: 0 20px;
+    animation: fadeInHero 1.2s ease-out;
+}
+
+/* эффект при наведении */
+.hero:hover {
+    transform: scale(1.01);
+    filter: contrast(1.05) brightness(0.95);
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* анимация появления текста */
+@keyframes fadeInHero {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/* === СЕКЦИЯ СЛАЙДЕРА === */
+.media-preview {
+    display: block; /* Важно: элементы идут сверху вниз */
+    padding: 60px 20px;
+    background: #f4f8f9;
+    text-align: center; /* Центрируем заголовок и слайдер */
+    overflow: hidden; /* На всякий случай скрываем лишнее на странице */
+}
+
+/* Заголовок над каруселью */
+.media-preview h2 {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 40px; /* Отступ от текста до фото */
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* === САМА КАРУСЕЛЬ (ОКНО) === */
+.carousel-container {
+    position: relative;
+    max-width: 450px;
+    height: 700px;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    background: transparent; /* ИЗМЕНИЛИ: теперь нет черного фона */
+    border: 4px solid white;
+}
+
+/* Лента, которая двигается */
+.carousel-track {
+    display: flex; /* Выстраиваем слайды в ряд */
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out; /* Плавность прокрутки */
+}
+
+/* Один слайд */
+.carousel-slide {
+    /* ГЛАВНЫЙ ФИКС: Слайд не может быть меньше ширины контейнера */
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Картинка внутри слайда */
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    min-height: 100%; /* Добавили, чтобы точно дотягивалось до низа */
+    display: block;
+    object-fit: cover;
+    object-position: center; /* Центрируем фото внутри рамки */
+}
+
+/* Текст на фото */
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 20px 25px; /* Немного поджали снизу */
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); /* Сделали чуть прозрачнее */
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 500;
+    text-align: center;
+    pointer-events: none; /* Чтобы текст не мешал кликать по кнопкам */
+}
+
+/* Кнопки управления */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    color: white;
+    border: none;
+    font-size: 1.8rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn:hover {
+    background: white;
+    color: var(--primary);
+}
+
+.prev-btn { left: 15px; }
+.next-btn { right: 15px; }
+
+/* Адаптив для мобильных телефонов */
+@media (max-width: 500px) {
+    .carousel-container {
+        height: 550px; /* Чуть ниже на маленьких экранах */
+    }
+}
+
+.logo-img {
+    height: 55px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+
+
+.help-fab {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 9000;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00897b, #039f3a);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.8rem;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(0, 137, 123, 0.6);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease;
+    animation: helpPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: 0.8s;
+}
+@keyframes helpPop {
+    from { opacity: 0; transform: scale(0); }
+    to   { opacity: 1; transform: scale(1); }
+}
+.help-fab:hover {
+    transform: scale(1.12) rotate(10deg);
+    box-shadow: 0 8px 32px rgba(0, 121, 107, 0.55);
+}
+.help-fab:active { transform: scale(0.96); }
+
+/* Пульсирующий ореол при первом посещении */
+.help-fab::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(38, 166, 154, 0.5);
+    animation: helpPulse 2.5s ease-out infinite;
+}
+@keyframes helpPulse {
+    0%   { transform: scale(1); opacity: 0.8; }
+    70%  { transform: scale(1.5); opacity: 0; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Оверлей */
+.help-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9001;
+    background: rgba(10, 30, 20, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.help-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Модальное окно */
+.help-modal {
+    background: #ffffff;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 620px;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+    transform: translateY(30px) scale(0.96);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+.help-overlay.open .help-modal {
+    transform: translateY(0) scale(1);
+}
+
+/* Scrollbar */
+.help-modal::-webkit-scrollbar { width: 6px; }
+.help-modal::-webkit-scrollbar-track { background: #f0f4f0; }
+.help-modal::-webkit-scrollbar-thumb { background: #b2dfdb; border-radius: 10px; }
+
+.help-modal-header {
+    background: linear-gradient(135deg, #00796b, #26a69a);
+    color: white;
+    padding: 28px 32px 22px;
+    border-radius: 24px 24px 0 0;
+    position: relative;
+}
+.help-modal-header h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+.help-modal-header p {
+    font-size: 0.88rem;
+    opacity: 0.88;
+}
+.help-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+.help-close:hover { background: rgba(255,255,255,0.35); }
+
+.help-modal-body {
+    padding: 28px 32px 32px;
+}
+
+/* Секция */
+.help-section {
+    margin-bottom: 22px;
+    border-radius: 14px;
+    border: 1.5px solid #e8f0e8;
+    overflow: hidden;
+}
+.help-section-title {
+    background: #f4faf6;
+    padding: 13px 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #1b4a3a;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-bottom: 1.5px solid #e8f0e8;
+}
+.help-section-body {
+    padding: 14px 18px;
+}
+.help-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f4f0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #444;
+}
+.help-item:last-child { border-bottom: none; padding-bottom: 0; }
+.help-item-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+.help-item strong { color: #1b4a3a; display: block; font-size: 0.9rem; margin-bottom: 2px; }
+
+/* Навигация быстрых ссылок */
+.help-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-top: 4px;
+}
+.help-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 8px;
+    background: #f4faf6;
+    border: 1.5px solid #c8e6c9;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #1b4a3a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+    text-align: center;
+}
+.help-nav-btn:hover {
+    background: #e0f2f1;
+    border-color: #26a69a;
+    transform: translateY(-2px);
+}
+.help-nav-btn .hnb-icon { font-size: 1.4rem; }
+
+@media (max-width: 500px) {
+    .help-modal-header,
+    .help-modal-body { padding: 20px 18px; }
+    .help-nav-grid { grid-template-columns: repeat(2, 1fr); }
+    .help-fab { bottom: 20px; right: 20px; }
+}
+
+/* === АТРИБУЦИЯ ФОТО === */
+.slide-source {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    z-index: 5;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+.slide-source::before {
+    content: '📷';
+    font-size: 0.6rem;
+}

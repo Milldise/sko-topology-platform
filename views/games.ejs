@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ойын Порталы | СҚО Топонимдері</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #f2ede4;
+      --bg2:     #e8e0d0;
+      --paper:   #faf7f0;
+      --card:    #ffffff;
+      --green:   #2c6e49;
+      --green2:  #40a870;
+      --gold:    #b5831a;
+      --gold2:   #d4a030;
+      --teal:    #1a7a70;
+      --teal2:   #2aa090;
+      --red:     #c0392b;
+      --purple:  #7b3fa0;
+      --text:    #1e2a20;
+      --text2:   #6b7a6e;
+      --border:  rgba(44,110,73,0.18);
+      --shadow:  0 4px 24px rgba(44,110,73,0.10);
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html,body { height:100%; font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+    /* ════ LOADING SCREEN ════ */
+    #loading-screen {
+      position:fixed; inset:0; z-index:9999;
+      background:var(--paper);
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:0;
+    }
+    .load-deco { font-size:3.5rem; margin-bottom:18px; animation:loadFloat 2s ease-in-out infinite; }
+    @keyframes loadFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .load-logo { font-family:'Cinzel',serif; font-size:clamp(1.4rem,4vw,2rem); font-weight:900; letter-spacing:4px; color:var(--green); margin-bottom:6px; }
+    .load-subtitle { font-size:.8rem; color:var(--text2); letter-spacing:2px; text-transform:uppercase; margin-bottom:44px; }
+    .load-bar-wrap { width:min(420px,80vw); background:rgba(44,110,73,0.1); border:1px solid rgba(44,110,73,0.2); border-radius:6px; height:10px; overflow:hidden; margin-bottom:12px; }
+    .load-bar-fill { height:100%; width:0%; border-radius:6px; background:linear-gradient(90deg,var(--teal),var(--green2)); transition:width .08s linear; box-shadow:0 0 10px rgba(44,110,73,0.3); }
+    .load-label { font-family:'Cinzel',serif; font-size:.86rem; color:var(--gold); letter-spacing:2px; margin-bottom:28px; }
+    .load-file  { font-size:.7rem; color:var(--text2); letter-spacing:.8px; font-family:monospace; min-height:16px; opacity:.6; }
+    #loading-screen.fade-out { animation:fadeOutLoad .5s ease forwards; }
+    @keyframes fadeOutLoad { to { opacity:0; pointer-events:none; } }
+
+    /* ════ BACKGROUND PATTERN ════ */
+    body::before {
+      content:''; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='300'%3E%3Cpath d='M0,60 C120,40 260,75 420,52 C560,32 680,65 800,55' stroke='%232c6e49' stroke-width='1.2' fill='none' opacity='0.18'/%3E%3Cpath d='M0,110 C100,128 250,98 400,115 C540,130 680,105 800,112' stroke='%232c6e49' stroke-width='0.8' fill='none' opacity='0.12'/%3E%3Cpath d='M0,165 C130,148 280,170 440,155 C590,140 710,168 800,162' stroke='%232c6e49' stroke-width='1.6' fill='none' opacity='0.22'/%3E%3Cpath d='M0,218 C110,235 260,210 420,226 C570,242 700,215 800,220' stroke='%232c6e49' stroke-width='0.9' fill='none' opacity='0.14'/%3E%3Cpath d='M0,270 C140,254 300,276 460,260 C600,246 720,270 800,264' stroke='%232c6e49' stroke-width='1.3' fill='none' opacity='0.16'/%3E%3C/svg%3E");
+      background-size:800px 300px; background-attachment:fixed;
+    }
+
+    /* ════ PORTAL BAR ════ */
+    .portal-bar {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 28px;
+      background:var(--bg2);  backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(44,110,73,0.14);
+      box-shadow:0 2px 16px rgba(44,110,73,0.08);
+    }
+    .portal-logo { font-family:'Cinzel',serif; font-size:1rem; font-weight:900; color:var(--green); text-decoration:none; letter-spacing:2px; }
+    .portal-back { display:flex; align-items:center; gap:7px; background:rgba(44,110,73,0.08); border:1px solid rgba(44,110,73,0.25); border-radius:50px; padding:7px 16px; color:var(--green); font-size:.83rem; font-weight:700; text-decoration:none; transition:.2s; }
+    .portal-back:hover { background:rgba(44,110,73,0.16); }
+
+    /* ════ SCREENS ════ */
+    .screen { display:none; min-height:100vh; position:relative; z-index:1; }
+    .screen.active { display:flex; flex-direction:column; }
+
+    /* ════ LOBBY ════ */
+    #screen-lobby { align-items:center; justify-content:flex-start; padding:88px 24px 60px; }
+    .lobby-header { text-align:center; margin-bottom:44px; width:100%; }
+    .lobby-header h1 { font-family:'Cinzel',serif; font-size:clamp(1.8rem,4.5vw,3rem); font-weight:900; color:var(--green); letter-spacing:4px; margin-bottom:8px; }
+    .lobby-divider { width:160px; height:2px; margin:12px auto; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .lobby-header p { color:var(--text2); font-size:.95rem; letter-spacing:.8px; }
+
+    .game-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; max-width:1100px; width:100%; }
+    .game-card {
+      background:var(--card); border:1px solid var(--border); border-radius:18px;
+      padding:26px 22px; cursor:pointer; box-shadow:var(--shadow);
+      transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, border-color .3s;
+      position:relative; overflow:hidden;
+      opacity:0; transform:translateY(24px); animation:fadeUp .5s ease forwards;
+      border-top:4px solid transparent;
+    }
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+    .game-card::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% -10%, var(--gct,rgba(44,110,73,0.05)) 0%, transparent 65%); pointer-events:none; }
+    .game-card:hover { transform:translateY(-7px) scale(1.02); box-shadow:0 16px 50px rgba(44,110,73,0.18); border-color:var(--gcb,rgba(44,110,73,0.3)); }
+
+    .game-card[data-game="quiz"]       { border-top-color:#2c6e49; --gcb:rgba(44,110,73,0.4);  --gct:rgba(44,110,73,0.06); }
+    .game-card[data-game="match"]      { border-top-color:#1a7a70; --gcb:rgba(26,122,112,0.4); --gct:rgba(26,122,112,0.06); }
+    .game-card[data-game="anagram"]    { border-top-color:#7b3fa0; --gcb:rgba(123,63,160,0.4); --gct:rgba(123,63,160,0.05); }
+    .game-card[data-game="guess"]      { border-top-color:#b5831a; --gcb:rgba(181,131,26,0.4); --gct:rgba(181,131,26,0.05); }
+    .game-card[data-game="stopbus"]    { border-top-color:#c0392b; --gcb:rgba(192,57,43,0.4);  --gct:rgba(192,57,43,0.05); }
+    .game-card[data-game="wordsearch"] { border-top-color:#0e6faa; --gcb:rgba(14,111,170,0.4); --gct:rgba(14,111,170,0.05); }
+    .game-card[data-game="truefalse"]  { border-top-color:#e67e22; --gcb:rgba(230,126,34,0.4); --gct:rgba(230,126,34,0.05); }
+    .game-card[data-game="chain"]      { border-top-color:#40a870; --gcb:rgba(64,168,112,0.4); --gct:rgba(64,168,112,0.05); }
+    .game-card[data-game="sortgame"]   { border-top-color:#2aa090; --gcb:rgba(42,160,144,0.4); --gct:rgba(42,160,144,0.05); }
+    .game-card[data-game="memory"]     { border-top-color:#7b3fa0; --gcb:rgba(123,63,160,0.4); --gct:rgba(123,63,160,0.05); }
+
+    .gc-num { position:absolute; top:14px; right:18px; font-family:'Cinzel',serif; font-size:1.6rem; font-weight:900; color:var(--gold); user-select:none; }
+    .gc-icon { font-size:2.4rem; margin-bottom:12px; display:block; }
+    .gc-title { font-family:'Cinzel',serif; font-size:1.05rem; font-weight:700; color:var(--green); margin-bottom:7px; }
+    .gc-desc { font-size:.84rem; color:var(--text2); line-height:1.6; }
+    .gc-badge { display:inline-block; margin-top:12px; padding:3px 11px; border-radius:20px; font-size:.73rem; font-weight:700; background:rgba(44,110,73,0.1); color:var(--green); border:1px solid rgba(44,110,73,0.18); }
+
+    /* ════ GAME WRAPPER ════ */
+    .game-screen { display:none; min-height:100vh; flex-direction:column; align-items:center; justify-content:flex-start; padding:84px 20px 60px; position:relative; z-index:1; }
+    .game-screen.active { display:flex; }
+    .gbox { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:36px 34px; width:100%; max-width:820px; box-shadow:var(--shadow); }
+    .ghead { display:flex; align-items:center; gap:14px; margin-bottom:26px; padding-bottom:18px; border-bottom:1px solid var(--border); }
+    .ghead-icon { font-size:1.9rem; }
+    .ghead-title { font-family:'Cinzel',serif; font-size:1.4rem; color:var(--green); }
+    .ghead-sub   { font-size:.8rem; color:var(--text2); margin-top:2px; }
+    .btn-back { margin-left:auto; background:none; border:1px solid rgba(44,110,73,0.3); border-radius:50px; padding:7px 16px; color:var(--green); font-size:.8rem; font-family:'Nunito',sans-serif; font-weight:700; cursor:pointer; transition:.2s; }
+    .btn-back:hover { background:rgba(44,110,73,0.08); }
+    .prog-wrap { background:rgba(44,110,73,0.1); border-radius:10px; height:6px; margin-bottom:22px; overflow:hidden; }
+    .prog-fill  { height:100%; background:linear-gradient(90deg,var(--teal),var(--green2)); border-radius:10px; transition:width .4s; }
+    .score-b { display:inline-block; background:rgba(44,110,73,0.08); color:var(--green); border:1px solid rgba(44,110,73,0.25); border-radius:50px; padding:9px 24px; font-weight:800; font-size:1.02rem; margin:14px 0; }
+    .btn-p { background:linear-gradient(135deg,var(--green),var(--green2)); color:white; border:none; padding:12px 26px; border-radius:50px; font-family:'Nunito',sans-serif; font-size:.95rem; font-weight:700; cursor:pointer; transition:transform .2s, box-shadow .2s; box-shadow:0 4px 14px rgba(44,110,73,0.3); }
+    .btn-p:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(44,110,73,0.38); }
+    .btn-s { background:rgba(44,110,73,0.06); color:var(--text2); border:1px solid rgba(44,110,73,0.18); padding:11px 22px; border-radius:50px; font-family:'Nunito',sans-serif; font-size:.9rem; font-weight:600; cursor:pointer; transition:.2s; }
+    .btn-s:hover { border-color:var(--teal); color:var(--teal); }
+    .btn-row { display:flex; gap:11px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+    .gfb { min-height:34px; font-size:.93rem; font-weight:700; text-align:center; padding:7px; border-radius:10px; transition:.3s; }
+    .gfb.ok  { background:rgba(44,110,73,0.1); color:var(--green); }
+    .gfb.err { background:rgba(192,57,43,0.08); color:var(--red); }
+    .phaselabel { text-align:center; font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--text2); margin-bottom:5px; }
+
+    /* ── QUIZ ── */
+    .qquestion { font-size:1.15rem; font-weight:600; color:var(--text); line-height:1.65; margin-bottom:22px; min-height:52px; }
+    .qopts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; }
+    .qopt { background:var(--paper); border:1.5px solid rgba(44,110,73,0.18); border-radius:12px; padding:12px 15px; font-family:'Nunito',sans-serif; font-size:.9rem; font-weight:600; cursor:pointer; text-align:left; color:var(--text); transition:border-color .2s, background .2s, transform .15s; }
+    .qopt:hover:not(:disabled) { border-color:var(--green); background:rgba(44,110,73,0.06); transform:translateX(3px); }
+    .qopt.correct { background:rgba(44,110,73,0.12)!important; border-color:var(--green)!important; color:var(--green); }
+    .qopt.wrong   { background:rgba(192,57,43,0.1)!important;  border-color:var(--red)!important;   color:var(--red); }
+    .qopt:disabled { cursor:default; }
+    .wrong-list { margin-top:16px; }
+    .wrong-card { background:rgba(192,57,43,0.05); border-left:3px solid var(--red); border-radius:10px; padding:11px 14px; margin-bottom:9px; font-size:.86rem; }
+    .wrong-card strong { display:block; margin-bottom:4px; color:var(--text); }
+    .wrong-card .wa { color:var(--red); font-weight:700; }
+    .wrong-card .ca { color:var(--green); font-weight:700; }
+
+    /* ── MATCH ── */
+    .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-bottom:18px; }
+    .mcol-title { font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--teal); margin-bottom:7px; }
+    .mitem { background:rgba(26,122,112,0.05); border:1.5px solid rgba(26,122,112,0.2); border-radius:10px; padding:9px 13px; font-size:.86rem; font-weight:600; cursor:pointer; transition:.2s; color:var(--text); user-select:none; }
+    .mitem:hover  { border-color:var(--teal); background:rgba(26,122,112,0.1); }
+    .mitem.selected { border-color:var(--teal); background:rgba(26,122,112,0.15); }
+    .mitem.matched  { border-color:var(--green); background:rgba(44,110,73,0.1); color:var(--green); cursor:default; }
+    .mitem.error    { border-color:var(--red); background:rgba(192,57,43,0.08); animation:shake .4s; }
+
+    /* ── ANAGRAM ── */
+    .atiles { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:16px 0; }
+    .ltile { width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg,var(--bg2),var(--bg)); border:1.5px solid rgba(44,110,73,0.3); display:flex; align-items:center; justify-content:center; font-size:1.25rem; font-weight:800; color:var(--green); cursor:pointer; transition:transform .15s, opacity .2s; box-shadow:0 2px 8px rgba(44,110,73,0.12); }
+    .ltile:hover  { transform:scale(1.12); }
+    .ltile.used   { opacity:.2; cursor:default; }
+    .arow { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; min-height:50px; padding:8px; background:var(--paper); border-radius:12px; border:1.5px dashed rgba(44,110,73,0.25); margin:10px 0 16px; }
+    .atile { width:42px; height:42px; border-radius:10px; background:rgba(44,110,73,0.08); border:1.5px solid var(--green); display:flex; align-items:center; justify-content:center; font-size:1.25rem; font-weight:800; color:var(--green); cursor:pointer; transition:transform .15s; }
+    .atile:hover { transform:scale(1.08); }
+    .ahint { font-size:.82rem; color:var(--text2); text-align:center; margin-bottom:11px; }
+    .aprog { font-size:.84rem; color:var(--text2); text-align:right; margin-bottom:7px; }
+
+    /* ── GUESS ── */
+    .gclue { background:linear-gradient(135deg,rgba(181,131,26,0.07),rgba(44,110,73,0.05)); border-left:4px solid var(--gold2); border-radius:14px; padding:18px 20px; font-size:1.02rem; font-style:italic; line-height:1.7; color:var(--text); margin-bottom:20px; }
+    .ginput-row { display:flex; gap:10px; margin-bottom:11px; }
+    .ginput { flex:1; padding:12px 16px; border-radius:50px; border:1.5px solid rgba(44,110,73,0.25); background:var(--paper); color:var(--text); font-family:'Nunito',sans-serif; font-size:.95rem; font-weight:600; outline:none; transition:border-color .2s; }
+    .ginput:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(44,110,73,0.1); }
+    .gskip { background:none; border:none; color:var(--text2); font-size:.82rem; cursor:pointer; text-decoration:underline; font-family:'Nunito',sans-serif; }
+    .gskip:hover { color:var(--gold); }
+
+    /* ── STOP THE BUS ── */
+    .sb-letter { font-family:'Cinzel',serif; font-size:5rem; font-weight:900; color:var(--green); text-align:center; line-height:1; margin:12px 0; text-shadow:0 2px 16px rgba(44,110,73,0.2); }
+    .sb-letter.spin { animation:lspin .5s ease; }
+    @keyframes lspin { 0%{transform:rotateY(0)} 50%{transform:rotateY(90deg);opacity:0} 51%{transform:rotateY(-90deg);opacity:0} 100%{transform:rotateY(0);opacity:1} }
+    .sb-timer { font-size:2.2rem; font-weight:800; color:var(--teal); text-align:center; margin:8px 0 16px; }
+    .sb-timer.danger { color:var(--red); animation:pulse .5s infinite alternate; }
+    .sb-input { width:100%; padding:12px 16px; border-radius:12px; border:1.5px solid rgba(44,110,73,0.25); background:var(--paper); color:var(--text); font-family:'Nunito',sans-serif; font-size:.95rem; font-weight:600; outline:none; margin-bottom:9px; transition:border-color .2s; }
+    .sb-input:focus { border-color:var(--green); }
+    .sb-tags { display:flex; flex-wrap:wrap; gap:6px; min-height:40px; padding:8px; background:var(--paper); border-radius:10px; border:1px solid rgba(44,110,73,0.15); margin-bottom:16px; }
+    .sbtag { background:rgba(44,110,73,0.1); color:var(--green); border-radius:20px; padding:4px 12px; font-size:.84rem; font-weight:700; }
+
+    /* ── WORD SEARCH ── */
+    .ws-info { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
+    .ws-timer-box { background:rgba(181,131,26,0.1); border:1px solid rgba(181,131,26,0.3); border-radius:50px; padding:7px 18px; font-size:1.05rem; font-weight:800; color:var(--gold); }
+    .ws-timer-box.danger { color:var(--red); border-color:rgba(192,57,43,0.35); animation:pulse .5s infinite alternate; }
+    .ws-found-count { font-size:.88rem; color:var(--text2); }
+    .ws-words-strip { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
+    .ws-word-chip { padding:4px 12px; border-radius:20px; font-size:.8rem; font-weight:700; background:rgba(44,110,73,0.08); color:var(--green); border:1px solid rgba(44,110,73,0.2); transition:.3s; }
+    .ws-word-chip.found { background:rgba(44,110,73,0.14); color:var(--teal); border-color:var(--teal); text-decoration:line-through; opacity:.6; }
+    .ws-grid-wrap { display:flex; justify-content:center; overflow-x:auto; padding:4px; }
+    .ws-grid { display:grid; gap:3px; user-select:none; }
+    .ws-cell { width:34px; height:34px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:.88rem; font-weight:700; cursor:pointer; background:var(--paper); border:1px solid rgba(44,110,73,0.1); color:var(--text); transition:background .12s, transform .1s; -webkit-tap-highlight-color:transparent; }
+    .ws-cell:hover { background:rgba(44,110,73,0.1); }
+    .ws-cell.selecting { background:rgba(181,131,26,0.2); border-color:var(--gold); transform:scale(1.08); }
+    .ws-cell.found-0 { background:rgba(44,110,73,0.18);  border-color:var(--green); color:var(--green); }
+    .ws-cell.found-1 { background:rgba(181,131,26,0.2);  border-color:var(--gold);  color:var(--gold); }
+    .ws-cell.found-2 { background:rgba(123,63,160,0.16); border-color:var(--purple);color:var(--purple); }
+    .ws-cell.found-3 { background:rgba(192,57,43,0.14);  border-color:var(--red);   color:var(--red); }
+    .ws-cell.found-4 { background:rgba(26,122,112,0.18); border-color:var(--teal);  color:var(--teal); }
+    .ws-cell.found-5 { background:rgba(14,111,170,0.16); border-color:#0e6faa;      color:#0e6faa; }
+    .ws-cell.found-6 { background:rgba(64,168,112,0.18); border-color:var(--green2);color:var(--green2); }
+    .ws-cell.found-7 { background:rgba(192,100,20,0.16); border-color:#c06414;      color:#c06414; }
+
+    /* ── TRUE/FALSE ── */
+    .tf-statement { background:var(--paper); border:1.5px solid var(--border); border-radius:14px; padding:22px 24px; font-size:1.1rem; font-weight:600; color:var(--text); line-height:1.6; margin-bottom:22px; min-height:80px; text-align:center; }
+    .tf-btns { display:flex; gap:16px; justify-content:center; margin-bottom:14px; }
+    .tf-btn { flex:1; max-width:180px; padding:16px; border-radius:14px; border:2px solid transparent; font-family:'Nunito',sans-serif; font-size:1.1rem; font-weight:800; cursor:pointer; transition:.2s; }
+    .tf-btn.true-btn  { background:rgba(44,110,73,0.1);  color:var(--green); border-color:rgba(44,110,73,0.25); }
+    .tf-btn.false-btn { background:rgba(192,57,43,0.08); color:var(--red);   border-color:rgba(192,57,43,0.2); }
+    .tf-btn.true-btn:hover  { background:rgba(44,110,73,0.18); border-color:var(--green); }
+    .tf-btn.false-btn:hover { background:rgba(192,57,43,0.15); border-color:var(--red); }
+    .tf-btn:disabled { cursor:default; opacity:.7; }
+    .tf-timer-bar { background:rgba(44,110,73,0.1); border-radius:6px; height:8px; margin-bottom:20px; overflow:hidden; }
+    .tf-timer-fill { height:100%; background:linear-gradient(90deg,var(--red),var(--gold2)); border-radius:6px; transition:width .1s linear; }
+
+    /* ── CHAIN GAME ── */
+    .chain-history { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; min-height:40px; padding:8px; background:var(--paper); border-radius:10px; border:1px solid var(--border); }
+    .chain-tag { background:rgba(64,168,112,0.12); color:var(--green); border-radius:20px; padding:4px 12px; font-size:.84rem; font-weight:700; border:1px solid rgba(64,168,112,0.25); }
+    .chain-tag.highlight { background:rgba(44,110,73,0.2); border-color:var(--green); }
+    .chain-letter-hint { text-align:center; font-family:'Cinzel',serif; font-size:3rem; font-weight:900; color:var(--green); margin:10px 0; text-shadow:0 2px 12px rgba(44,110,73,0.2); }
+    .chain-score-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
+    .chain-score-box { background:rgba(44,110,73,0.08); border:1px solid rgba(44,110,73,0.2); border-radius:50px; padding:6px 16px; font-weight:800; font-size:1rem; color:var(--green); }
+    .chain-timer { font-size:1.4rem; font-weight:800; color:var(--teal); }
+    .chain-timer.danger { color:var(--red); animation:pulse .5s infinite alternate; }
+
+    /* ── SORT GAME ── */
+    .sort-word-display { text-align:center; font-family:'Cinzel',serif; font-size:2.5rem; font-weight:900; color:var(--text); margin:16px 0 8px; background:var(--paper); border-radius:14px; padding:18px; border:1px solid var(--border); }
+    .sort-hint { text-align:center; font-size:.88rem; color:var(--text2); margin-bottom:20px; font-style:italic; }
+    .sort-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:18px; }
+    .sort-btn { flex:1; max-width:200px; padding:14px 18px; border-radius:14px; border:2px solid transparent; font-family:'Nunito',sans-serif; font-size:.95rem; font-weight:700; cursor:pointer; transition:.2s; }
+    .sort-btn[data-cat="oikonym"]  { background:rgba(44,110,73,0.1);  color:var(--green);  border-color:rgba(44,110,73,0.25); }
+    .sort-btn[data-cat="hydronym"] { background:rgba(14,111,170,0.1); color:#0e6faa;       border-color:rgba(14,111,170,0.25); }
+    .sort-btn[data-cat="oronym"]   { background:rgba(123,63,160,0.1); color:var(--purple); border-color:rgba(123,63,160,0.25); }
+    .sort-btn:hover:not(:disabled) { filter:brightness(1.1); transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,0.1); }
+    .sort-btn:disabled { cursor:default; opacity:.5; }
+
+    /* ── MEMORY GAME ── */
+    .memory-info { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    .memory-moves { font-size:.9rem; color:var(--text2); }
+    .memory-grid { display:grid; gap:10px; margin-bottom:16px; }
+    .mem-card {
+      background:linear-gradient(135deg,var(--green),var(--green2));
+      border-radius:12px; cursor:pointer; aspect-ratio:2/1;
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Nunito',sans-serif; font-weight:700;
+      color:white; font-size:.82rem; text-align:center; padding:8px;
+      transition:transform .3s ease, box-shadow .2s;
+      box-shadow:0 3px 12px rgba(44,110,73,0.2);
+      user-select:none; line-height:1.3;
+    }
+    .mem-card:hover:not(.flipped):not(.matched) { transform:scale(1.04); box-shadow:0 6px 20px rgba(44,110,73,0.28); }
+    .mem-card-back { font-size:1.6rem; pointer-events:none; }
+    .mem-card.flipped { background:var(--paper); color:var(--text); border:1.5px solid var(--border); box-shadow:0 4px 16px rgba(44,110,73,0.12); }
+    .mem-card.matched { background:rgba(44,110,73,0.1); color:var(--green); border:1.5px solid rgba(44,110,73,0.3); cursor:default; }
+    .mem-card.shake   { animation:shake .4s; }
+
+    @keyframes pulse { to{transform:scale(1.06)} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+    @media(max-width:640px) {
+      .qopts { grid-template-columns:1fr; }
+      .match-grid { grid-template-columns:1fr; }
+      .gbox { padding:22px 14px; }
+      .sb-letter { font-size:3.5rem; }
+      .ws-cell { width:26px; height:26px; font-size:.74rem; border-radius:4px; }
+      .tf-btns { flex-direction:column; align-items:center; }
+      .sort-btns { flex-direction:column; align-items:center; }
+    }
+    .hidden { display:none!important; }
+  </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="load-deco">🗺️</div>
+  <div class="load-logo">СҚО ТОПОНИМДЕРІ</div>
+  <div class="load-subtitle">Ойын Порталы</div>
+  <div class="load-bar-wrap"><div class="load-bar-fill" id="load-bar"></div></div>
+  <div class="load-label" id="load-label">Жүктелуде: 0%</div>
+  <div class="load-file"  id="load-file"></div>
+</div>
+
+<!-- PORTAL BAR -->
+<nav class="portal-bar">
+  <a href="/" class="portal-logo">СҚО ТОПОНИМДЕРІ</a>
+  <a href="/" class="portal-back">← Сайтқа оралу</a>
+</nav>
+
+<!-- ═══ LOBBY ═══ -->
+<section class="screen active" id="screen-lobby">
+  <div class="lobby-header">
+    <h1>ОЙЫН ПОРТАЛЫ</h1>
+    <div class="lobby-divider"></div>
+    <p>Солтүстік Қазақстан топонимдері бойынша 10 ойын</p>
+  </div>
+  <div class="game-grid">
+    <div class="game-card" data-game="quiz"       style="animation-delay:.04s" onclick="startGame('quiz')">
+      <span class="gc-num">01</span><span class="gc-icon">🏆</span>
+      <div class="gc-title">Викторина</div>
+      <p class="gc-desc">СҚО топонимдері бойынша тест. 5 сұрақ, 4 жауап нұсқасы!</p>
+      <span class="gc-badge">30 сұрақ базасы</span>
+    </div>
+    <div class="game-card" data-game="match"      style="animation-delay:.08s" onclick="startGame('match')">
+      <span class="gc-num">02</span><span class="gc-icon">🔗</span>
+      <div class="gc-title">Жер-судың сырын аш</div>
+      <p class="gc-desc">Топоним мен оның этимологиясын сәйкестендір!</p>
+      <span class="gc-badge">Сәйкестендіру</span>
+    </div>
+    <div class="game-card" data-game="anagram"    style="animation-delay:.12s" onclick="startGame('anagram')">
+      <span class="gc-num">03</span><span class="gc-icon">🔤</span>
+      <div class="gc-title">Топонимдерді жина</div>
+      <p class="gc-desc">Шашылған әріптерден жер-су атауын құрастыр!</p>
+      <span class="gc-badge">Анаграмма</span>
+    </div>
+    <div class="game-card" data-game="guess"      style="animation-delay:.16s" onclick="startGame('guess')">
+      <span class="gc-num">04</span><span class="gc-icon">💡</span>
+      <div class="gc-title">Мағынасын тап</div>
+      <p class="gc-desc">Сипаттаманы оқып, топонимнің атауын тап!</p>
+      <span class="gc-badge">Болжа</span>
+    </div>
+    <div class="game-card" data-game="stopbus"    style="animation-delay:.20s" onclick="startGame('stopbus')">
+      <span class="gc-num">05</span><span class="gc-icon">🚌</span>
+      <div class="gc-title">Stop the Bus!</div>
+      <p class="gc-desc">Берілген әріпке топонимдерді 60 секундта жаз!</p>
+      <span class="gc-badge">Жылдамдық</span>
+    </div>
+    <div class="game-card" data-game="wordsearch" style="animation-delay:.24s" onclick="startGame('wordsearch')">
+      <span class="gc-num">06</span><span class="gc-icon">🔍</span>
+      <div class="gc-title">Сөзді тап</div>
+      <p class="gc-desc">Торда жасырылған топонимдерді тап! 3 минут уақыт.</p>
+      <span class="gc-badge">Сөз іздеу</span>
+    </div>
+    <div class="game-card" data-game="truefalse"  style="animation-delay:.28s" onclick="startGame('truefalse')">
+      <span class="gc-num">07</span><span class="gc-icon">⚡</span>
+      <div class="gc-title">Дұрыс па, Бұрыс па?</div>
+      <p class="gc-desc">Әр пікірге 10 секунд! Жылдам шеш — дұрыс па, бұрыс па?</p>
+      <span class="gc-badge">True / False</span>
+    </div>
+    <div class="game-card" data-game="chain"      style="animation-delay:.32s" onclick="startGame('chain')">
+      <span class="gc-num">08</span><span class="gc-icon">⛓️</span>
+      <div class="gc-title">Тізбек</div>
+      <p class="gc-desc">Соңғы топонимнің соңғы әрпінен жаңа атау жаз!</p>
+      <span class="gc-badge">Тізбек ойыны</span>
+    </div>
+    <div class="game-card" data-game="sortgame"   style="animation-delay:.36s" onclick="startGame('sortgame')">
+      <span class="gc-num">09</span><span class="gc-icon">📦</span>
+      <div class="gc-title">Топонимдерді сұрыпта</div>
+      <p class="gc-desc">Ойконим, гидроним немесе ороним — тез сұрыпта!</p>
+      <span class="gc-badge">Сұрыптау</span>
+    </div>
+    <div class="game-card" data-game="memory"     style="animation-delay:.40s" onclick="startGame('memory')">
+      <span class="gc-num">10</span><span class="gc-icon">🃏</span>
+      <div class="gc-title">Жады ойыны</div>
+      <p class="gc-desc">Карталарды ашып, топоним мен мағынасын жұптастыр!</p>
+      <span class="gc-badge">Memory</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 1. QUIZ ═══ -->
+<section class="game-screen" id="screen-quiz">
+  <div class="gbox">
+    <div class="ghead"><span class="ghead-icon">🏆</span><div><div class="ghead-title">Викторина</div><div class="ghead-sub" id="quiz-counter"></div></div><button class="btn-back" onclick="goLobby()">← Артқа</button></div>
+    <div class="prog-wrap"><div class="prog-fill" id="quiz-prog" style="width:0%"></div></div>
+    <div class="qquestion" id="quiz-q"></div>
+    <div class="qopts" id="quiz-opts"></div>
+    <div class="score-b" id="quiz-score" style="display:none"></div>
+    <div class="btn-row" id="quiz-done" style="display:none">
+      <button class="btn-p" onclick="initQuiz()">Қайта бастау</button>
+      <button class="btn-s" onclick="goLobby()">Лоббиге оралу</button>
+    </div>
+    <div class="wrong-list" id="quiz-wrongs"></div>
+  </div>
+</section>
+
+<!-- ═══ 2. MATCH ═══ -->
+<section class="game-screen" id="screen-match">
+  <div class="gbox">
+    <div class="ghead"><span class="ghead-icon">🔗</span><div><div class="ghead-title">Жер-судың сырын аш</div><div class="ghead-sub" id="match-counter"></div></div><button class="btn-back" onclick="goLobby()">← Артқа</button></div>
+    <p style="font-size:.86rem;color:var(--text2);margin-bottom:16px;">Алдымен сол жақтан топоним таңда, сосын оң жақтан мағынасын таңда.</p>
+    <div class="match-grid">
+      <div><div class="mcol-title">Топоним</div><div id="match-left"></div></div>
+      <div><div class="mcol-title">Мағынасы</div><div id="match-right"></div></div>
+    </div>
+    <div class="score-b" id="match-score"></div>
+    <div class="btn-row" id="match-done" style="display:none">
+      <button class="btn-p" onclick="initMatch()">Қайта бастау</button>
+      <button class="btn-s" onclick="goLobby()">Лоббиге оралу</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. ANAGRAM ═══ -->
+<section class="game-screen" id="screen-anagram">
+  <div class="gbox">
+    <div class="ghead"><span class="ghead-icon">🔤</span><div><div class="ghead-title">Топонимдерді жина</div></div><button class="btn-back" onclick="goLobby()">← Артқа</button></div>
+    <div class="aprog" id="ag-prog"></div>
+    <div class="prog-wrap"><div class="prog-fill" id="ag-bar" style="width:0%"></div></div>
+    <div class="ahint" id="ag-hint"></div>
+    <div class="atiles" id="ag-tiles"></div>
+    <div class="arow"   id="ag-answer"></div>
+    <div class="btn-row" style="margin-bottom:13px;">
+      <button class="btn-s" onclick="clearAnagram()">Тазалау</button>
+      <button class="btn-p" onclick="checkAnagram()">Тексеру</button>
+    </div>
+    <div class="gfb" id="ag-fb"></div>
+    <div class="btn-row" id="ag-done" style="display:none;margin-top:16px;">
+      <button class="btn-p" onclick="initAnagram()">Қайта бастау</button>
+      <button class="btn-s" onclick="goLobby()">Лоббиге оралу</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. GUESS ═══ -->
+<section class="game-screen" id="screen-guess">
+  <div class="gbox">
+    <div class="ghead"><span class="ghead-icon">💡</span><div><div class="ghead-title">Мағынасын тап</div><div class="ghead-sub" id="guess-counter"></div></div><button class="btn-back" onclick="goLobby()">← Артқа</button></div>
+    <div class="prog-wrap"><div class="prog-fill" id="guess-bar" style="width:0%"></div></div>
+    <div class="gclue" id="guess-clue"></div>
+    <div class="ginput-row">
+      <input class="ginput" id="guess-input" placeholder="Топоним атауын жаз..." autocomplete="off"/>
+      <button class="btn-p" onclick="checkGuess()">Тексеру</button>
+    </div>
+    <div class="gfb" id="guess-fb"></div>
+    <div style="text-align:center;margin-top:7px;"><button class="gskip" onclick="skipGuess()">Өткізіп жіберу →</button></div>
+    <div class="score-b" id="guess-score" style="display:none;margin-top:13px;"></div>
+    <div class="btn-row" id="guess-done" style="display:none">
+      <button class="btn-p" onclick="initGuess()">Қайта бастау</button>
+      <button class="btn-s" onclick="goLobby()">Лоббиге оралу</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 5. STOP THE BUS ═══ -->
+<section class="game-screen" id="screen-stopbus">
+  <div class="gbox">
+    <div class="ghead"><span class="ghead-icon">🚌</span><div><div class="ghead-title">Stop the Bus!</div></div><button class="btn-back" onclick="goLobby()">← Артқа</button></div>
+    <div id="sb-start">
+      <p style="font-size:.95rem;color:var(--text2);line-height:1.7;margin-bottom:20px;">Компьютер кездейсоқ қазақ алфавитінің бір әрпін таңдайды.<br>Сол әріпке басталатын <strong style="color:var(--green)">СҚО топонимдерін</strong> 60 секундта жаз!</p>
+      <div style="text-align:center;"><button class="btn-p" style="font-size:1.05rem;padding:14px 36px;" onclick="startSB()">🚌 Start the Bus!</button></div>
+    </div>
+    <div id="sb-game" style="display:none">
+      <div class="phaselabel">Берілген әріп</div>
+      <div class="sb-letter" id="sb-letter">?</div>
+      <div class="sb-timer" id="sb-timer">60</div>
+      <input class="sb-input" id="sb-input" placeholder="Топоним жаз да Enter бас..." autocomplete="off"/>
+      <div class="sb-tags" id="sb-tags"></div>
+      <div style="text-align:center;"><button class="btn-p" style="background:linear-gradient(135deg,#8a1a1a,#c03030);" onclick="stopSB()">🛑 Stop the Bus!</button></div>
+    </div>
+    <div id="sb-result" style="display:none;text-align:center;">
+      <div style="font-size:1rem;color:var(--text2);margin-bottom:7px;">Сіз жазған сөздер</div>
+      <div style="font-family:'Cinzel',serif;font-size:2.2rem;color:var(--green);margin:9px 0;" id="sb-count"></div>
+      <div id="sb-result-words" style="margin:13px 0;"></div>
+      <div class="btn-row"><button class="btn-p" onclick="initSB()">Қайта бастау</button><button class="btn-s" onclick="goLobby()">Лоббиге оралу</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6. WORD SEARCH ═══ -->
+<section class="game-screen" id="screen-wordsearch">
+  <div class="gbox" style="max-width:880px;">
+    <div class="ghead"><span class="ghead-icon">🔍</span><div><div class="ghead-title">Сөзді тап</div><div class="ghead-sub">Торда жасырылған топонимдерді тап!</div></div><button class="btn-back" onclick="goLobby()">← Артқа</button></div>
+    <div class="ws-info">
+      <div class="ws-timer-box" id="ws-timer">3:00</div>
+      <div class="ws-found-count" id="ws-found-count">0 / 8 табылды</div>
+    </div>
+    <div class="ws-words-strip" id="ws-chips"></div>
+    <div class="ws-grid-wrap"><div class="ws-grid" id="ws-grid"></div></div>
+    <div class="btn-row" id="ws-done" style="display:none;margin-top:18px;">
+      <button class="btn-p" onclick="initWS()">Қайта бастау</button>
+      <button class="btn-s" onclick="goLobby()">Лоббиге оралу</button>
+    </div>
+    <div class="score-b" id="ws-score" style="display:none;margin-top:14px;"></div>
+  </div>
+</section>
+
+<!-- ═══ 7. TRUE / FALSE ═══ -->
+<section class="game-screen" id="screen-truefalse">
+  <div class="gbox">
+    <div class="ghead"><span class="ghead-icon">⚡</span><div><div class="ghead-title">Дұрыс па, Бұрыс па?</div><div class="ghead-sub" id="tf-counter"></div></div><button class="btn-back" onclick="goLobby()">← Артқа</button></div>
+    <div class="prog-wrap"><div class="prog-fill" id="tf-prog" style="width:0%"></div></div>
+    <div class="tf-timer-bar"><div class="tf-timer-fill" id="tf-tfill" style="width:100%"></div></div>
+    <div class="tf-statement" id="tf-stmt"></div>
+    <div class="tf-btns">
+      <button class="tf-btn true-btn"  onclick="answerTF(true)">✅ Дұрыс</button>
+      <button class="tf-btn false-btn" onclick="answerTF(false)">❌ Бұрыс</button>
+    </div>
+    <div class="gfb" id="tf-fb"></div>
+    <div class="score-b" id="tf-score" style="display:none;margin-top:14px;"></div>
+    <div class="btn-row" id="tf-done" style="display:none">
+      <button class="btn-p" onclick="initTF()">Қайта бастау</button>
+      <button class="btn-s" onclick="goLobby()">Лоббиге оралу</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 8. CHAIN ═══ -->
+<section class="game-screen" id="screen-chain">
+  <div class="gbox">
+    <div class="ghead"><span class="ghead-icon">⛓️</span><div><div class="ghead-title">Тізбек</div><div class="ghead-sub">Соңғы әріптен жаңа топоним жаз!</div></div><button class="btn-back" onclick="stopChain();goLobby()">← Артқа</button></div>
+    <div class="chain-score-row">
+      <div class="chain-score-box" id="chain-score">Ұпай: 0</div>
+      <div class="chain-timer" id="chain-timer">30</div>
+    </div>
+    <div class="phaselabel">Осы әріптен бастау керек:</div>
+    <div class="chain-letter-hint" id="chain-letter">?</div>
+    <div class="chain-history" id="chain-history"></div>
+    <div class="ginput-row">
+      <input class="ginput" id="chain-input" placeholder="Топоним жаз..." autocomplete="off"/>
+      <button class="btn-p" onclick="submitChain()">Жіберу</button>
+    </div>
+    <div class="gfb" id="chain-fb"></div>
+    <div class="btn-row" id="chain-done" style="display:none">
+      <button class="btn-p" onclick="initChain()">Қайта бастау</button>
+      <button class="btn-s" onclick="goLobby()">Лоббиге оралу</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 9. SORT GAME ═══ -->
+<section class="game-screen" id="screen-sortgame">
+  <div class="gbox">
+    <div class="ghead"><span class="ghead-icon">📦</span><div><div class="ghead-title">Топонимдерді сұрыпта</div><div class="ghead-sub" id="sort-counter"></div></div><button class="btn-back" onclick="goLobby()">← Артқа</button></div>
+    <div class="prog-wrap"><div class="prog-fill" id="sort-prog" style="width:0%"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+      <span style="font-size:.86rem;color:var(--text2);" id="sort-streak">Қатарлы дұрыс: 0</span>
+      <span class="score-b" style="margin:0;padding:6px 16px;font-size:.92rem;" id="sort-score">0 ұпай</span>
+    </div>
+    <div class="sort-word-display" id="sort-word"></div>
+    <div class="sort-hint" id="sort-hint"></div>
+    <div class="sort-btns">
+      <button class="sort-btn" data-cat="oikonym"  onclick="answerSort('oikonym')">🏘️ Ойконим<br><small>Елді мекен</small></button>
+      <button class="sort-btn" data-cat="hydronym" onclick="answerSort('hydronym')">🌊 Гидроним<br><small>Су нысаны</small></button>
+      <button class="sort-btn" data-cat="oronym"   onclick="answerSort('oronym')">⛰️ Ороним<br><small>Жер бедері</small></button>
+    </div>
+    <div class="gfb" id="sort-fb"></div>
+    <div class="btn-row" id="sort-done" style="display:none">
+      <button class="btn-p" onclick="initSort()">Қайта бастау</button>
+      <button class="btn-s" onclick="goLobby()">Лоббиге оралу</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10. MEMORY ═══ -->
+<section class="game-screen" id="screen-memory">
+  <div class="gbox" style="max-width:900px;">
+    <div class="ghead"><span class="ghead-icon">🃏</span><div><div class="ghead-title">Жады ойыны</div><div class="ghead-sub">Топоним мен мағынасын жұптастыр!</div></div><button class="btn-back" onclick="goLobby()">← Артқа</button></div>
+    <div class="memory-info">
+      <div class="memory-moves" id="mem-moves">Қозғалыс: 0</div>
+      <div class="score-b" style="margin:0;padding:6px 16px;font-size:.9rem;" id="mem-pairs">0 / 8 жұп</div>
+    </div>
+    <div class="memory-grid" id="mem-grid"></div>
+    <div class="btn-row" id="mem-done" style="display:none">
+      <button class="btn-p" onclick="initMemory()">Қайта бастау</button>
+      <button class="btn-s" onclick="goLobby()">Лоббиге оралу</button>
+    </div>
+    <div class="score-b" id="mem-score" style="display:none;margin-top:14px;"></div>
+  </div>
+</section>
+
+<script>
+// ══════════════════════════════════════════════
+//  LOADING SCREEN
+// ══════════════════════════════════════════════
+(function(){
+  const files=['toponyms_data.json','quiz_questions.kk.json','audio_sfx.bundle',
+    'match_pairs.db','anagram_words.bin','wordsearch_grid.engine',
+    'ui_textures.atlas','font_cinzel.woff2','game_logic.min.js','locale_kk.json'];
+  const bar=document.getElementById('load-bar');
+  const label=document.getElementById('load-label');
+  const file=document.getElementById('load-file');
+  let pct=0,fIdx=0;
+  const steps=[{to:15,delay:55},{to:30,delay:38},{to:42,delay:110},{to:58,delay:33},
+               {to:68,delay:85},{to:78,delay:42},{to:88,delay:100},{to:94,delay:48},{to:100,delay:38}];
+  let si=0;
+  function run(){
+    if(si>=steps.length){finish();return;}
+    const{to,delay}=steps[si++];
+    const t=setInterval(()=>{
+      pct++;bar.style.width=pct+'%';label.textContent=`Жүктелуде: ${pct}%`;
+      if(pct%10===0&&fIdx<files.length)file.textContent='› '+files[fIdx++];
+      if(pct>=to){clearInterval(t);setTimeout(run,delay+Math.random()*50);}
+    },delay);
+  }
+  function finish(){
+    file.textContent='› Дайын!';
+    setTimeout(()=>{
+      const ls=document.getElementById('loading-screen');
+      ls.classList.add('fade-out');
+      setTimeout(()=>ls.remove(),500);
+    },300);
+  }
+  run();
+})();
+
+// ══════════════════════════════════════════════
+//  SOUNDS
+// ══════════════════════════════════════════════
+function playSound(src){try{const a=new Audio(src);a.volume=.5;a.play().catch(()=>{});}catch(e){}}
+const sfx={
+  correct:()=>playSound('/sounds/correct.mp3'),
+  wrong:  ()=>playSound('/sounds/wrong.mp3'),
+  win:    ()=>playSound('/sounds/win.mp3'),
+  found:  ()=>playSound('/sounds/found.mp3'),
+};
+
+// ══════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════
+const quizData=[
+  {q:"Петропавл қаласы қай өзеннің бойында?",opts:["Есіл","Іле","Тобыл","Шу"],a:"Есіл"},
+  {q:"Қызылжар атауы нені білдіреді?",opts:["Қызыл тау","Қызыл өзен","Қызыл жарқабақ","Қызыл орман"],a:"Қызыл жарқабақ"},
+  {q:"СҚО облысының орталығы?",opts:["Көкшетау","Петропавл","Қостанай","Астана"],a:"Петропавл"},
+  {q:"«Есіл» сөзінің мағынасы:",opts:["Ағын","Сабырлы","Мөлдір","Өзен"],a:"Сабырлы"},
+  {q:"Тайынша атауы қай сөзден шыққан?",opts:["Балық","Жануар","Жер","Өсімдік"],a:"Жануар"},
+  {q:"Имантау көлі немен танымал?",opts:["Тұзды суымен","Тазалығымен","Орманмен","Балық аулаумен"],a:"Орманмен"},
+  {q:"«Топонимика» нені зерттейді?",opts:["Жануарлар","Өсімдіктер","Жер-су атауларын","Тілдер тарихын"],a:"Жер-су атауларын"},
+  {q:"Көкшетау атауының мағынасы:",opts:["Көк орман","Көк тау","Көк көл","Көк дала"],a:"Көк тау"},
+  {q:"СҚО-дағы ең үлкен су қоймасы:",opts:["Сергеев","Вячеслав","Қапшағай","Бұқтырма"],a:"Сергеев"},
+  {q:"СҚО шекаралас ел:",opts:["Қытай","Өзбекстан","Ресей","Қырғызстан"],a:"Ресей"},
+  {q:"Шалқар көлі қай ауданда?",opts:["Айыртау","Тимирязев","Шал ақын","Есіл"],a:"Айыртау"},
+  {q:"Сергеевка қаласы қай өзен жағасында?",opts:["Тобыл","Есіл","Ертіс","Нұра"],a:"Есіл"},
+  {q:"СҚО климаты қандай?",opts:["Тропикалық","Шұғыл континентті","Теңіздік","Субтропикалық"],a:"Шұғыл континентті"},
+  {q:"Талдыкөл атауының мағынасы:",opts:["Терең көл","Тұзды көл","Тал ағашы бар көл","Таулы өлке"],a:"Тал ағашы бар көл"},
+  {q:"«Сор» сөзі топонимде нені білдіреді?",opts:["Орман","Тұзды жер","Өзен","Тау"],a:"Тұзды жер"},
+  {q:"Сырымбет тауы қандай тарихи тұлғамен байланысты?",opts:["Абай","Шоқан Уәлиханов","Мағжан","Бөгенбай"],a:"Шоқан Уәлиханов"},
+  {q:"Саумалкөл атауы неден шыққан?",opts:["Тұзды судан","Сүт тағамдарынан","Малдан","Өсімдіктен"],a:"Сүт тағамдарынан"},
+  {q:"Дәуқара атауы нені білдіреді?",opts:["Кіші қара тас","Алып үлкен қара жер/тау","Терең қара суат","Ежелгі қара жол"],a:"Алып үлкен қара жер/тау"},
+  {q:"Айыртау атауы немен байланысты?",opts:["Айыр пішінді тау (екі өркеш)","Ай сәулесімен","Жаз мезгілімен","Биік шыңмен"],a:"Айыр пішінді тау (екі өркеш)"},
+  {q:"Ботай мәдениеті қай облыста табылған?",opts:["Ақмола","Солтүстік Қазақстан","Қарағанды","Шығыс Қазақстан"],a:"Солтүстік Қазақстан"},
+  {q:"Есіл өзені қай бағытта ағады?",opts:["Батыстан шығысқа","Солтүстіктен оңтүстікке","Оңтүстіктен солтүстікке","Шығыстан батысқа"],a:"Оңтүстіктен солтүстікке"},
+  {q:"СҚО табиғаты қандай?",opts:["Таулы","Орманды-дала","Шөлейт","Тропикалық"],a:"Орманды-дала"},
+  {q:"Явленка ауылы қай ауданның орталығы?",opts:["Есіл ауданы","Мамлют ауданы","Шал ақын ауданы","Аққайың ауданы"],a:"Есіл ауданы"},
+  {q:"Қайыңды атауы нені білдіреді?",opts:["Қайыңы көп жер","Қайығы көп жер","Қайраңды өзен","Қайырымды адамдар"],a:"Қайыңы көп жер"},
+  {q:"Бескөл ауылы атауы неден шыққан?",opts:["Бес төбеден","Бес көлдің жақындығынан","Бес ағаштан","Бес рудан"],a:"Бес көлдің жақындығынан"},
+  {q:"«Мамлютка» атауы кімнің есімімен байланысты?",opts:["Қазақ биінің","Татар көпесінің","Орыс патшасының","Жергілікті батырдың"],a:"Татар көпесінің"},
+  {q:"Бурылкөл атауындағы «бурыл» нені білдіреді?",opts:["Терең","Сұрғылт-ақшыл түс","Суық","Балықты"],a:"Сұрғылт-ақшыл түс"},
+  {q:"Құсмұрын нені білдіреді?",opts:["Құстың мұрыны","Құмды жер","Мұрынды тау","Құс мекені"],a:"Құстың мұрыны"},
+  {q:"СҚО-ны ақындар қалай атайды?",opts:["Жетісу","Ақ қайыңдар өлкесі","Алтай маржаны","Ұлы дала"],a:"Ақ қайыңдар өлкесі"},
+  {q:"Айыртау ауданының табиғаты несімен ерекше?",opts:["Даласы","Орманы мен көлі","Қаласы","Тауымен"],a:"Орманы мен көлі"},
+];
+
+const matchSets=[
+  {pairs:[
+    {left:"Жыңғылдысор",right:"Тұзды жер, жиегінде тікенек бұта өседі"},
+    {left:"Талдыкөл",   right:"Жағасында тал ағаштары көп су айдыны"},
+    {left:"Бурылкөл",   right:"Суы сұрғылт-ақшыл, көбіктенген көл"},
+    {left:"Қараңкөл",   right:"Терең немесе көмескі, қарауытып көрінетін көл"},
+    {left:"Алакөл",     right:"Үлкен немесе түсі құбылатын көл"},
+    {left:"Қайраң",     right:"Таяз жер, атпен кешіп өтуге болады"},
+  ]},
+  {pairs:[
+    {left:"Қарағаш",   right:"Орманды, ағашы мол мекен"},
+    {left:"Саумалкөл", right:"Сүт тағамы атымен аталған емдік көл"},
+    {left:"Ақсуат",    right:"Таза суы бар, мал суаруға қолайлы жер"},
+    {left:"Қарасай",   right:"Батырлардың есімімен аталған жер"},
+    {left:"Талшық",    right:"Жас тал өскіндері көп өсетін жер"},
+  ]},
+];
+
+const anagramData=[
+  {word:"АҚСУАТ",   hint:"Таза суы бар елді мекен (Мағжан Жұмабаев ауданы)"},
+  {word:"ТАЛШЫҚ",   hint:"Жас тал ағашына байланысты атау"},
+  {word:"ҚАЛИБЕК",  hint:"Кісі есімімен аталған тұзды көл"},
+  {word:"ҚАРАҒАШ",  hint:"Орманды мекен (Айыртау ауданы)"},
+  {word:"АЛАКӨЛ",   hint:"Үлкен немесе түрлі-түсті көл"},
+  {word:"СЫРЫМБЕТ", hint:"Шоқан Уәлихановтың балалық шағы өткен жер"},
+  {word:"АЙЫРТАУ",  hint:"Айыр пішінді тау (ауданның орталығы)"},
+  {word:"ИМАНТАУ",  hint:"Айыртау ауданындағы танымал көл"},
+];
+
+const guessData=[
+  {clue:"Екі өркешті тауға ұқсайтындықтан қойылған атау. СҚО облысындағы аудан осы атаумен аталады.",answer:"Айыртау"},
+  {clue:"Дәмі ащы немесе тұзды судың орысша атауы. Айыртау ауданындағы балнеологиялық орын.",answer:"Горькое"},
+  {clue:"Шоқан Уәлихановтың балалық шағы өткен, СҚО-дағы тарихи тау және елді мекен.",answer:"Сырымбет"},
+  {clue:"Сүт тағамдарының атымен байланысты. Емдік қасиеті бар, Айыртау ауданындағы танымал көл.",answer:"Саумалкөл"},
+  {clue:"«Алып», «үлкен», «дәу» мен «қара» сөздерінен жасалған топоним. Айыртау ауданының ірі нысаны.",answer:"Дәуқара"},
+  {clue:"Петропавл қаласының ежелгі қазақша атауы. «Қызыл» + «жарқабақ» мағынасында.",answer:"Қызылжар"},
+  {clue:"«Тал» ағашынан туындаған атау. Тал ағаштары жиектеген СҚО-дағы көлдің атауы.",answer:"Талдыкөл"},
+  {clue:"«Жыңғыл» (тікенекті бұта) + «сор» (тұзды жер) тіркесінен жасалған топоним.",answer:"Жыңғылдысор"},
+  {clue:"«Ала» — «түрлі-түсті» немесе «үлкен» деген мағынада. СҚО-дағы кең танымал көл.",answer:"Алакөл"},
+  {clue:"Солтүстік Қазақстандағы ең үлкен жасанды су қоймасы. Есіл өзенінде салынған.",answer:"Сергеев"},
+];
+
+const tfData=[
+  {s:"Петропавл қаласы Есіл өзенінің бойында орналасқан.",a:true},
+  {s:"«Айыртау» атауы «үш өркешті тауға» ұқсайтындықтан қойылған.",a:false},
+  {s:"«Сор» сөзі топонимде тұзды жерді білдіреді.",a:true},
+  {s:"Саумалкөл атауы тұзды судан шыққан.",a:false},
+  {s:"«Талдыкөл» атауы «терең көл» деген мағынаны білдіреді.",a:false},
+  {s:"Ботай мәдениеті Солтүстік Қазақстан облысында табылған.",a:true},
+  {s:"СҚО шекаралас ел — Қытай.",a:false},
+  {s:"Сырымбет — Шоқан Уәлихановтың балалық шағымен байланысты тарихи жер.",a:true},
+  {s:"Имантау — орманы мен табиғатымен танымал СҚО-дағы көл.",a:true},
+  {s:"Есіл өзені батыстан шығысқа қарай ағады.",a:false},
+  {s:"Бескөл ауылы атауы бес көлдің жақындығынан шыққан.",a:true},
+  {s:"«Мамлютка» атауы орыс патшасының есімімен байланысты.",a:false},
+  {s:"СҚО табиғат зонасы — орманды-дала.",a:true},
+  {s:"Дәуқара — «кіші қара тас» деген мағынада.",a:false},
+  {s:"Қызылжар — Петропавл қаласының ежелгі қазақша атауы.",a:true},
+];
+
+const sortData=[
+  {name:"Петропавл",    type:"oikonym",  hint:"СҚО облысының орталығы"},
+  {name:"Есіл",         type:"hydronym", hint:"Солтүстік Қазақстандағы өзен"},
+  {name:"Айыртау",      type:"oronym",   hint:"Айыр пішінді тау"},
+  {name:"Тайынша",      type:"oikonym",  hint:"Аудан орталығы"},
+  {name:"Имантау",      type:"hydronym", hint:"Айыртау ауданындағы көл"},
+  {name:"Сырымбет",     type:"oronym",   hint:"Тарихи тау"},
+  {name:"Саумалкөл",    type:"hydronym", hint:"Емдік қасиетті көл"},
+  {name:"Явленка",      type:"oikonym",  hint:"Есіл ауданының орталығы"},
+  {name:"Дәуқара",      type:"oronym",   hint:"Үлкен қара жер/тау"},
+  {name:"Алакөл",       type:"hydronym", hint:"Үлкен немесе түрлі-түсті көл"},
+  {name:"Мамлютка",     type:"oikonym",  hint:"Татар көпесіне байланысты атау"},
+  {name:"Шалқар",       type:"hydronym", hint:"Айыртау ауданындағы көл"},
+  {name:"Сергеевка",    type:"oikonym",  hint:"Есіл жағасындағы қала"},
+  {name:"Талдыкөл",     type:"hydronym", hint:"Тал ағашты жағалаулы көл"},
+  {name:"Жыңғылдысор",  type:"hydronym", hint:"Тұзды жер, тікенек бұталы"},
+];
+
+const chainToponyms=[
+  "ЕСІЛ","АЙЫРТАУ","ТАЙЫНША","ПЕТРОПАВЛ","ИМАНТАУ","СЫРЫМБЕТ","САУМАЛКӨЛ",
+  "АЛАКӨЛ","ДӘУҚАРА","ҚЫЗЫЛЖАР","ТАЛДЫКӨЛ","ШАЛҚАР","СЕРГЕЕВ","ЯВЛЕНКА",
+  "МАМЛЮТКА","ҚАРАҒАШ","АҚСУАТ","ТАЛШЫҚ","БУРЫЛКӨЛ","ҚАЙРАҢ","ҚАРАСАЙ",
+  "АҚҚАЙЫҢ","БЕСКӨЛ","ТАЙЫНША","ИМАНТАУ","ПЕТРОПАВЛ","СЕРГЕЕВКА",
+];
+
+const memPairs=[
+  {a:"Есіл",       b:"Сабырлы өзен"},
+  {a:"Айыртау",    b:"Айыр пішінді тау"},
+  {a:"Саумалкөл",  b:"Емдік сүт атаулы көл"},
+  {a:"Қызылжар",   b:"Қызыл жарқабақ"},
+  {a:"Сырымбет",   b:"Шоқан өткен тарихи жер"},
+  {a:"Алакөл",     b:"Үлкен түрлі-түсті көл"},
+  {a:"Дәуқара",    b:"Алып үлкен қара жер"},
+  {a:"Талдыкөл",   b:"Тал ағашты жағалаулы көл"},
+];
+
+const WS_WORDS=["ЕСІЛ","АЙЫРТАУ","ПЕТРОПАВЛ","ИМАНТАУ","СЫРЫМБЕТ","АЛАКӨЛ","ҚЫЗЫЛЖАР","ТАЙЫНША"];
+const GRID_SIZE=14;
+const FILL_LETTERS="АБВГДЕЖЗИЙКЛМНОПРСТУФХШЩЫІЭЯӘҒҚҢӨҮПЗНТМРСЛД".split('');
+const kazAlphabet="АБВГДЕЖЗИЙКЛМНОПРСТУҮХШЩЫІЭЯӘҒҚҢӨ".split('');
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+// ══════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════
+let sbInt=null,wsTimerInterval=null,tfInt=null,chainInt=null;
+
+function startGame(type){
+  document.getElementById('screen-lobby').classList.remove('active');
+  document.querySelectorAll('.game-screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+type).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  const map={quiz:initQuiz,match:initMatch,anagram:initAnagram,guess:initGuess,
+    stopbus:initSB,wordsearch:initWS,truefalse:initTF,
+    chain:initChain,sortgame:initSort,memory:initMemory};
+  if(map[type])map[type]();
+}
+function goLobby(){
+  document.querySelectorAll('.game-screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-lobby').classList.add('active');
+  [sbInt,wsTimerInterval,tfInt,chainInt].forEach(i=>{if(i)clearInterval(i);});
+  sbInt=wsTimerInterval=tfInt=chainInt=null;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══════════════════════════════════════════════
+//  1. QUIZ
+// ══════════════════════════════════════════════
+let qS={};
+function initQuiz(){
+  document.getElementById('quiz-done').style.display='none';
+  document.getElementById('quiz-wrongs').innerHTML='';
+  document.getElementById('quiz-score').style.display='none';
+  qS={questions:shuffle([...quizData]).slice(0,5),idx:0,score:0,wrongs:[]};
+  renderQ();
+}
+function renderQ(){
+  const{questions,idx}=qS;
+  document.getElementById('quiz-prog').style.width=(idx/questions.length*100)+'%';
+  document.getElementById('quiz-counter').textContent=`Сұрақ ${idx+1} / ${questions.length}`;
+  const q=questions[idx];
+  document.getElementById('quiz-q').textContent=q.q;
+  const el=document.getElementById('quiz-opts');el.innerHTML='';
+  shuffle([...q.opts]).forEach(opt=>{
+    const b=document.createElement('button');b.className='qopt';b.textContent=opt;
+    b.onclick=()=>answerQ(b,opt,q.a,q.q);el.appendChild(b);
+  });
+}
+function answerQ(btn,chosen,correct,qtext){
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  if(chosen===correct){btn.classList.add('correct');qS.score++;sfx.correct();}
+  else{btn.classList.add('wrong');document.querySelectorAll('.qopt').forEach(b=>{if(b.textContent===correct)b.classList.add('correct');});qS.wrongs.push({q:qtext,user:chosen,correct});sfx.wrong();}
+  setTimeout(()=>{qS.idx++;qS.idx<qS.questions.length?renderQ():finishQ();},900);
+}
+function finishQ(){
+  document.getElementById('quiz-prog').style.width='100%';
+  document.getElementById('quiz-counter').textContent='Ойын аяқталды!';
+  document.getElementById('quiz-q').textContent='';
+  document.getElementById('quiz-opts').innerHTML='';
+  const s=qS.score,t=qS.questions.length;
+  const sc=document.getElementById('quiz-score');
+  sc.textContent=`${s===t?'⭐⭐⭐':s>=t*.6?'⭐⭐':'⭐'}  Нәтиже: ${s} / ${t}`;sc.style.display='inline-block';
+  document.getElementById('quiz-done').style.display='flex';sfx.win();
+  if(qS.wrongs.length){
+    const el=document.getElementById('quiz-wrongs');
+    el.innerHTML='<p style="font-weight:700;color:var(--text);margin-bottom:9px;">Қате жауаптар:</p>';
+    qS.wrongs.forEach(w=>{el.innerHTML+=`<div class="wrong-card"><strong>${w.q}</strong><span class="wa">Сіздің жауабыңыз: ${w.user}</span><br><span class="ca">Дұрыс жауап: ${w.correct}</span></div>`;});
+  }
+}
+
+// ══════════════════════════════════════════════
+//  2. MATCH
+// ══════════════════════════════════════════════
+let mS={};
+function initMatch(){
+  document.getElementById('match-done').style.display='none';
+  document.getElementById('match-score').textContent='';
+  const ds=matchSets[Math.floor(Math.random()*matchSets.length)];
+  mS={pairs:ds.pairs,selected:null,matched:0};
+  const lEl=document.getElementById('match-left'),rEl=document.getElementById('match-right');
+  lEl.innerHTML=rEl.innerHTML='';
+  ds.pairs.forEach((p,i)=>{
+    const l=document.createElement('div');l.className='mitem';l.textContent=p.left;l.dataset.id=i;l.dataset.side='left';l.onclick=()=>pickM(l);lEl.appendChild(l);
+  });
+  shuffle(ds.pairs.map(p=>p.right)).forEach(r=>{
+    const b=document.createElement('div');b.className='mitem';b.textContent=r;b.dataset.side='right';b.onclick=()=>pickM(b);rEl.appendChild(b);
+  });
+  document.getElementById('match-counter').textContent=`0 / ${ds.pairs.length} сәйкестендірілді`;
+}
+function pickM(el){
+  if(el.classList.contains('matched'))return;
+  if(!mS.selected){
+    if(el.dataset.side!=='left')return;
+    document.querySelectorAll('.mitem.selected').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');mS.selected=el;return;
+  }
+  if(el.dataset.side!=='right'){
+    document.querySelectorAll('.mitem.selected').forEach(x=>x.classList.remove('selected'));
+    mS.selected=null;el.classList.add('selected');mS.selected=el;return;
+  }
+  const correct=mS.pairs[parseInt(mS.selected.dataset.id)].right;
+  if(el.textContent===correct){
+    mS.selected.classList.remove('selected');mS.selected.classList.add('matched');
+    el.classList.add('matched');mS.matched++;sfx.correct();
+    document.getElementById('match-counter').textContent=`${mS.matched} / ${mS.pairs.length} сәйкестендірілді`;
+    if(mS.matched===mS.pairs.length){document.getElementById('match-score').textContent='🎉 Барлығы дұрыс!';document.getElementById('match-done').style.display='flex';sfx.win();}
+  } else {
+    mS.selected.classList.add('error');el.classList.add('error');sfx.wrong();
+    setTimeout(()=>{mS.selected.classList.remove('error','selected');el.classList.remove('error');},600);
+  }
+  mS.selected=null;
+}
+
+// ══════════════════════════════════════════════
+//  3. ANAGRAM
+// ══════════════════════════════════════════════
+let agS={};
+function initAnagram(){agS={data:shuffle([...anagramData]),idx:0,score:0};document.getElementById('ag-done').style.display='none';document.getElementById('ag-fb').textContent='';document.getElementById('ag-fb').className='gfb';renderAG();}
+function renderAG(){const item=agS.data[agS.idx];document.getElementById('ag-bar').style.width=(agS.idx/agS.data.length*100)+'%';document.getElementById('ag-prog').textContent=`${agS.idx+1} / ${agS.data.length}`;document.getElementById('ag-hint').textContent='💬 '+item.hint;document.getElementById('ag-fb').textContent='';document.getElementById('ag-fb').className='gfb';agS.current=shuffle(item.word.split(''));agS.answer=[];renderAGTiles();}
+function renderAGTiles(){
+  const tEl=document.getElementById('ag-tiles'),aEl=document.getElementById('ag-answer');
+  tEl.innerHTML=aEl.innerHTML='';
+  agS.current.forEach((l,i)=>{if(!l)return;const t=document.createElement('div');t.className='ltile';t.textContent=l;t.onclick=()=>pickL(i);tEl.appendChild(t);});
+  agS.answer.forEach((item,i)=>{const t=document.createElement('div');t.className='atile';t.textContent=item.letter;t.onclick=()=>returnL(i);aEl.appendChild(t);});
+}
+function pickL(idx){agS.answer.push({letter:agS.current[idx],origIdx:idx});agS.current[idx]=null;renderAGTiles();}
+function returnL(idx){const it=agS.answer.splice(idx,1)[0];agS.current[it.origIdx]=it.letter;renderAGTiles();}
+function clearAnagram(){agS.answer.forEach(it=>agS.current[it.origIdx]=it.letter);agS.answer=[];renderAGTiles();}
+function checkAnagram(){
+  const word=agS.data[agS.idx].word;
+  const attempt=agS.answer.map(a=>a.letter).join('');
+  const fb=document.getElementById('ag-fb');
+  if(attempt.length<word.length){fb.textContent='⚠️ Барлық әріпті орналастыр!';fb.className='gfb err';return;}
+  if(attempt===word){fb.textContent='✅ Дұрыс!';fb.className='gfb ok';agS.score++;sfx.correct();setTimeout(nextAG,800);}
+  else{fb.textContent=`❌ Қате. Дұрыс жауап: ${word}`;fb.className='gfb err';sfx.wrong();setTimeout(nextAG,1400);}
+}
+function nextAG(){
+  agS.idx++;
+  if(agS.idx<agS.data.length){renderAG();}
+  else{
+    document.getElementById('ag-prog').textContent='Ойын аяқталды!';
+    document.getElementById('ag-bar').style.width='100%';
+    document.getElementById('ag-hint').textContent='';
+    document.getElementById('ag-tiles').innerHTML='';
+    document.getElementById('ag-answer').innerHTML='';
+    const fb=document.getElementById('ag-fb');
+    fb.textContent=`🏆 Нәтиже: ${agS.score} / ${agS.data.length}`;fb.className='gfb ok';
+    document.getElementById('ag-done').style.display='flex';sfx.win();
+  }
+}
+
+// ══════════════════════════════════════════════
+//  4. GUESS
+// ══════════════════════════════════════════════
+let gS={};
+function initGuess(){
+  gS={data:shuffle([...guessData]),idx:0,score:0};
+  document.getElementById('guess-done').style.display='none';
+  document.getElementById('guess-score').style.display='none';
+  document.getElementById('guess-input').style.display='';
+  document.querySelector('.gskip').style.display='';
+  renderGuess();
+}
+function renderGuess(){
+  const{data,idx}=gS;
+  document.getElementById('guess-bar').style.width=(idx/data.length*100)+'%';
+  document.getElementById('guess-counter').textContent=`${idx+1} / ${data.length}`;
+  document.getElementById('guess-clue').textContent=data[idx].clue;
+  document.getElementById('guess-input').value='';
+  document.getElementById('guess-fb').textContent='';document.getElementById('guess-fb').className='gfb';
+  document.getElementById('guess-input').focus();
+}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('screen-guess').classList.contains('active')&&e.key==='Enter')checkGuess();
+});
+function checkGuess(){
+  const val=document.getElementById('guess-input').value.trim().toLowerCase();
+  const ans=gS.data[gS.idx].answer.toLowerCase();
+  const fb=document.getElementById('guess-fb');
+  if(!val)return;
+  if(val===ans||(ans.includes(val)&&val.length>=4)){
+    fb.textContent=`✅ Дұрыс! — ${gS.data[gS.idx].answer}`;fb.className='gfb ok';
+    gS.score++;sfx.correct();setTimeout(nextGuess,900);
+  } else {
+    fb.textContent='❌ Дұрыс емес. Тағы байқап көр!';fb.className='gfb err';sfx.wrong();
+  }
+}
+function skipGuess(){
+  const fb=document.getElementById('guess-fb');
+  fb.textContent=`⏭ Дұрыс жауап: ${gS.data[gS.idx].answer}`;fb.className='gfb err';
+  sfx.wrong();setTimeout(nextGuess,1000);
+}
+function nextGuess(){
+  gS.idx++;
+  if(gS.idx<gS.data.length){renderGuess();}
+  else{
+    document.getElementById('guess-bar').style.width='100%';
+    document.getElementById('guess-counter').textContent='Ойын аяқталды!';
+    document.getElementById('guess-clue').textContent='';
+    document.getElementById('guess-input').style.display='none';
+    document.querySelector('.gskip').style.display='none';
+    const s=document.getElementById('guess-score');
+    s.textContent=`🏆 Нәтиже: ${gS.score} / ${gS.data.length}`;s.style.display='inline-block';
+    document.getElementById('guess-done').style.display='flex';
+    document.getElementById('guess-fb').textContent='';sfx.win();
+  }
+}
+
+// ══════════════════════════════════════════════
+//  5. STOP THE BUS
+// ══════════════════════════════════════════════
+let sbState={};
+function initSB(){
+  document.getElementById('sb-start').style.display='block';
+  document.getElementById('sb-game').style.display='none';
+  document.getElementById('sb-result').style.display='none';
+}
+function startSB(){
+  const letter=kazAlphabet[Math.floor(Math.random()*kazAlphabet.length)];
+  sbState={letter,words:[],timeLeft:60};
+  document.getElementById('sb-start').style.display='none';
+  document.getElementById('sb-game').style.display='block';
+  document.getElementById('sb-result').style.display='none';
+  const lEl=document.getElementById('sb-letter');
+  lEl.classList.add('spin');lEl.textContent=letter;
+  setTimeout(()=>lEl.classList.remove('spin'),500);
+  document.getElementById('sb-tags').innerHTML='';
+  document.getElementById('sb-input').value='';
+  document.getElementById('sb-timer').textContent='60';
+  document.getElementById('sb-timer').className='sb-timer';
+  document.getElementById('sb-input').focus();
+  if(sbInt)clearInterval(sbInt);
+  sbInt=setInterval(()=>{
+    sbState.timeLeft--;
+    const tEl=document.getElementById('sb-timer');
+    tEl.textContent=sbState.timeLeft;
+    if(sbState.timeLeft<=10)tEl.className='sb-timer danger';
+    if(sbState.timeLeft<=0){clearInterval(sbInt);sbInt=null;stopSB();}
+  },1000);
+}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('screen-stopbus').classList.contains('active')
+    &&document.getElementById('sb-game').style.display!=='none'
+    &&e.key==='Enter')addSBWord();
+});
+function addSBWord(){
+  const inp=document.getElementById('sb-input');
+  const word=inp.value.trim().toUpperCase();if(!word)return;
+  if(!word.startsWith(sbState.letter)){inp.style.borderColor='var(--red)';setTimeout(()=>inp.style.borderColor='',600);inp.value='';sfx.wrong();return;}
+  if(sbState.words.includes(word)){inp.value='';return;}
+  sbState.words.push(word);inp.value='';sfx.correct();
+  const tag=document.createElement('div');tag.className='sbtag';tag.textContent=word;
+  document.getElementById('sb-tags').appendChild(tag);
+}
+function stopSB(){
+  if(sbInt){clearInterval(sbInt);sbInt=null;}
+  document.getElementById('sb-game').style.display='none';
+  document.getElementById('sb-result').style.display='block';
+  document.getElementById('sb-count').textContent=sbState.words.length+' сөз';
+  const wEl=document.getElementById('sb-result-words');
+  wEl.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center;">'+sbState.words.map(w=>`<span class="sbtag">${w}</span>`).join('')+'</div>';
+  if(!sbState.words.length)wEl.innerHTML+='<p style="color:var(--text2);margin-top:10px;font-size:.88rem;">Сөз жазылмады</p>';
+  if(sbState.words.length>0)sfx.win();
+}
+
+// ══════════════════════════════════════════════
+//  6. WORD SEARCH
+// ══════════════════════════════════════════════
+let wsGrid=[],wsFound=[],wsSelecting=false,wsStartCell=null,wsCurrentCells=[];
+let wsTimerVal=180;
+function initWS(){
+  wsFound=[];wsSelecting=false;wsStartCell=null;wsCurrentCells=[];
+  if(wsTimerInterval){clearInterval(wsTimerInterval);wsTimerInterval=null;}
+  wsTimerVal=180;
+  document.getElementById('ws-done').style.display='none';
+  document.getElementById('ws-score').style.display='none';
+  buildWSGrid();renderWSChips();renderWSGrid();updateWSTimer();
+  wsTimerInterval=setInterval(()=>{
+    wsTimerVal--;updateWSTimer();
+    if(wsTimerVal<=0){clearInterval(wsTimerInterval);wsTimerInterval=null;endWS(false);}
+  },1000);
+}
+function updateWSTimer(){
+  const m=Math.floor(wsTimerVal/60),s=wsTimerVal%60;
+  const el=document.getElementById('ws-timer');
+  el.textContent=`${m}:${s.toString().padStart(2,'0')}`;
+  el.className='ws-timer-box'+(wsTimerVal<=30?' danger':'');
+}
+function buildWSGrid(){
+  wsGrid=Array.from({length:GRID_SIZE},()=>Array(GRID_SIZE).fill(''));
+  const wordPlacements=[];
+  shuffle([...WS_WORDS]).forEach((word,wi)=>{
+    const dirs=[[0,1],[1,0],[0,-1],[-1,0]];
+    let placed=false,attempts=0;
+    while(!placed&&attempts<300){
+      attempts++;
+      const[dr,dc]=dirs[Math.floor(Math.random()*4)];
+      const r=Math.floor(Math.random()*GRID_SIZE),c=Math.floor(Math.random()*GRID_SIZE);
+      let fits=true;const cells=[];
+      for(let i=0;i<word.length;i++){
+        const nr=r+dr*i,nc=c+dc*i;
+        if(nr<0||nr>=GRID_SIZE||nc<0||nc>=GRID_SIZE){fits=false;break;}
+        if(wsGrid[nr][nc]!==''&&wsGrid[nr][nc]!==word[i]){fits=false;break;}
+        cells.push({r:nr,c:nc});
+      }
+      if(fits){cells.forEach((cell,i)=>wsGrid[cell.r][cell.c]=word[i]);wordPlacements.push({word,cells,colorIdx:wi%8});placed=true;}
+    }
+  });
+  for(let r=0;r<GRID_SIZE;r++)
+    for(let c=0;c<GRID_SIZE;c++)
+      if(!wsGrid[r][c])wsGrid[r][c]=FILL_LETTERS[Math.floor(Math.random()*FILL_LETTERS.length)];
+  window._wsPlacements=wordPlacements;
+}
+function renderWSChips(){
+  const el=document.getElementById('ws-chips');el.innerHTML='';
+  WS_WORDS.forEach(w=>{const chip=document.createElement('div');chip.className='ws-word-chip';chip.textContent=w;chip.id='chip-'+w;el.appendChild(chip);});
+}
+function renderWSGrid(){
+  const el=document.getElementById('ws-grid');
+  el.style.gridTemplateColumns=`repeat(${GRID_SIZE},1fr)`;el.innerHTML='';
+  for(let r=0;r<GRID_SIZE;r++){
+    for(let c=0;c<GRID_SIZE;c++){
+      const cell=document.createElement('div');cell.className='ws-cell';cell.textContent=wsGrid[r][c];cell.dataset.r=r;cell.dataset.c=c;
+      cell.addEventListener('mousedown',()=>wsStartSel(r,c));
+      cell.addEventListener('mouseover',()=>wsMoveSel(r,c));
+      cell.addEventListener('mouseup',()=>wsEndSel());
+      cell.addEventListener('touchstart',e=>{e.preventDefault();wsStartSel(r,c);},{passive:false});
+      cell.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];const target=document.elementFromPoint(t.clientX,t.clientY);if(target&&target.classList.contains('ws-cell'))wsMoveSel(+target.dataset.r,+target.dataset.c);},{passive:false});
+      cell.addEventListener('touchend',()=>wsEndSel());
+      el.appendChild(cell);
+    }
+  }
+  document.addEventListener('mouseup',wsEndSel);
+  window._wsPlacements.forEach(p=>{
+    if(wsFound.includes(p.word))p.cells.forEach(({r,c})=>{el.children[r*GRID_SIZE+c].className=`ws-cell found-${p.colorIdx}`;});
+  });
+}
+function wsGetCell(r,c){return document.getElementById('ws-grid').children[r*GRID_SIZE+c];}
+function wsStartSel(r,c){wsSelecting=true;wsStartCell={r,c};wsCurrentCells=[{r,c}];wsHighlight([{r,c}]);}
+function wsMoveSel(r,c){
+  if(!wsSelecting)return;
+  const{r:sr,c:sc}=wsStartCell;const dr=Math.sign(r-sr),dc=Math.sign(c-sc);
+  const cells=[];
+  if(dr===0&&dc===0){cells.push({r:sr,c:sc});}
+  else{let cr=sr,cc=sc;while(true){cells.push({r:cr,c:cc});if(cr===r&&cc===c)break;cr+=dr;cc+=dc;if(cr<0||cr>=GRID_SIZE||cc<0||cc>=GRID_SIZE)break;}}
+  wsCurrentCells=cells;
+  document.querySelectorAll('.ws-cell.selecting').forEach(el=>el.classList.remove('selecting'));
+  wsHighlight(cells);
+}
+function wsHighlight(cells){cells.forEach(({r,c})=>{const el=wsGetCell(r,c);if(![0,1,2,3,4,5,6,7].some(i=>el.classList.contains('found-'+i)))el.classList.add('selecting');});}
+function wsEndSel(){
+  if(!wsSelecting)return;wsSelecting=false;
+  document.querySelectorAll('.ws-cell.selecting').forEach(el=>el.classList.remove('selecting'));
+  const selected=wsCurrentCells.map(({r,c})=>wsGrid[r][c]).join('');
+  const selectedRev=selected.split('').reverse().join('');
+  window._wsPlacements.forEach(p=>{
+    if(wsFound.includes(p.word))return;
+    if(selected===p.word||selectedRev===p.word){
+      wsFound.push(p.word);
+      p.cells.forEach(({r,c})=>{wsGetCell(r,c).className=`ws-cell found-${p.colorIdx}`;});
+      const chip=document.getElementById('chip-'+p.word);if(chip)chip.classList.add('found');
+      document.getElementById('ws-found-count').textContent=`${wsFound.length} / ${WS_WORDS.length} табылды`;
+      sfx.found();
+      if(wsFound.length===WS_WORDS.length)endWS(true);
+    }
+  });
+  wsCurrentCells=[];
+}
+function endWS(win){
+  if(wsTimerInterval){clearInterval(wsTimerInterval);wsTimerInterval=null;}
+  const sc=document.getElementById('ws-score');
+  if(win){sc.textContent=`🎉 Барлық сөз табылды! Уақыт: ${Math.floor(wsTimerVal/60)}:${(wsTimerVal%60).toString().padStart(2,'0')} қалды`;sfx.win();}
+  else   {sc.textContent=`⏰ Уақыт бітті! ${wsFound.length} / ${WS_WORDS.length} сөз табылды`;}
+  sc.style.display='inline-block';
+  document.getElementById('ws-done').style.display='flex';
+}
+
+// ══════════════════════════════════════════════
+//  7. TRUE / FALSE
+// ══════════════════════════════════════════════
+let tfS={};
+function initTF(){
+  if(tfInt){clearInterval(tfInt);tfInt=null;}
+  document.getElementById('tf-done').style.display='none';
+  document.getElementById('tf-score').style.display='none';
+  document.getElementById('tf-fb').textContent='';document.getElementById('tf-fb').className='gfb';
+  tfS={data:shuffle([...tfData]),idx:0,score:0,timeLeft:10,running:false};
+  renderTF();
+}
+function renderTF(){
+  const{data,idx}=tfS;
+  document.getElementById('tf-prog').style.width=(idx/data.length*100)+'%';
+  document.getElementById('tf-counter').textContent=`${idx+1} / ${data.length}`;
+  document.getElementById('tf-stmt').textContent=data[idx].s;
+  document.getElementById('tf-fb').textContent='';document.getElementById('tf-fb').className='gfb';
+  document.querySelectorAll('.tf-btn').forEach(b=>b.disabled=false);
+  tfS.timeLeft=10;
+  document.getElementById('tf-tfill').style.width='100%';
+  if(tfInt)clearInterval(tfInt);
+  tfInt=setInterval(()=>{
+    tfS.timeLeft-=0.1;
+    document.getElementById('tf-tfill').style.width=(tfS.timeLeft/10*100)+'%';
+    if(tfS.timeLeft<=0){clearInterval(tfInt);tfInt=null;timeoutTF();}
+  },100);
+}
+function answerTF(val){
+  if(tfInt){clearInterval(tfInt);tfInt=null;}
+  document.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
+  const correct=tfS.data[tfS.idx].a;
+  const fb=document.getElementById('tf-fb');
+  if(val===correct){fb.textContent='✅ Дұрыс!';fb.className='gfb ok';tfS.score++;sfx.correct();}
+  else{fb.textContent=`❌ Қате! Дұрыс жауап: ${correct?'Дұрыс':'Бұрыс'}`;fb.className='gfb err';sfx.wrong();}
+  setTimeout(nextTF,900);
+}
+function timeoutTF(){
+  document.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('tf-fb');
+  fb.textContent=`⏰ Уақыт бітті! Дұрыс жауап: ${tfS.data[tfS.idx].a?'Дұрыс':'Бұрыс'}`;fb.className='gfb err';
+  sfx.wrong();setTimeout(nextTF,900);
+}
+function nextTF(){
+  tfS.idx++;
+  if(tfS.idx<tfS.data.length){renderTF();}
+  else{
+    if(tfInt){clearInterval(tfInt);tfInt=null;}
+    document.getElementById('tf-prog').style.width='100%';
+    document.getElementById('tf-counter').textContent='Ойын аяқталды!';
+    document.getElementById('tf-stmt').textContent='';
+    document.getElementById('tf-tfill').style.width='0%';
+    const s=document.getElementById('tf-score');
+    const sc=tfS.score,t=tfS.data.length;
+    s.textContent=`${sc===t?'⭐⭐⭐':sc>=t*.6?'⭐⭐':'⭐'}  Нәтиже: ${sc} / ${t}`;
+    s.style.display='inline-block';
+    document.getElementById('tf-done').style.display='flex';sfx.win();
+  }
+}
+
+// ══════════════════════════════════════════════
+//  8. CHAIN GAME
+// ══════════════════════════════════════════════
+let chainS={};
+function initChain(){
+  if(chainInt){clearInterval(chainInt);chainInt=null;}
+  chainS={score:0,used:[],timeLeft:30,currentLetter:null,running:false};
+  document.getElementById('chain-done').style.display='none';
+  document.getElementById('chain-fb').textContent='';document.getElementById('chain-fb').className='gfb';
+  document.getElementById('chain-history').innerHTML='';
+  document.getElementById('chain-score').textContent='Ұпай: 0';
+  document.getElementById('chain-timer').textContent='30';
+  document.getElementById('chain-timer').className='chain-timer';
+  // Start with a random toponym
+  const start=chainToponyms[Math.floor(Math.random()*chainToponyms.length)];
+  chainS.used.push(start);
+  chainS.currentLetter=start[start.length-1];
+  document.getElementById('chain-letter').textContent=chainS.currentLetter;
+  addChainTag(start,true);
+  startChainTimer();
+  document.getElementById('chain-input').value='';
+  document.getElementById('chain-input').focus();
+}
+function addChainTag(word,isFirst){
+  const el=document.getElementById('chain-history');
+  const tag=document.createElement('div');
+  tag.className='chain-tag'+(isFirst?' highlight':'');tag.textContent=word;
+  el.appendChild(tag);el.scrollLeft=el.scrollWidth;
+}
+function startChainTimer(){
+  chainS.running=true;
+  if(chainInt)clearInterval(chainInt);
+  chainInt=setInterval(()=>{
+    chainS.timeLeft--;
+    const tEl=document.getElementById('chain-timer');
+    tEl.textContent=chainS.timeLeft;
+    if(chainS.timeLeft<=10)tEl.className='chain-timer danger';
+    if(chainS.timeLeft<=0){clearInterval(chainInt);chainInt=null;endChain();}
+  },1000);
+}
+function stopChain(){if(chainInt){clearInterval(chainInt);chainInt=null;}chainS.running=false;}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('screen-chain').classList.contains('active')&&e.key==='Enter')submitChain();
+});
+function submitChain(){
+  if(!chainS.running)return;
+  const inp=document.getElementById('chain-input');
+  const word=inp.value.trim().toUpperCase();inp.value='';
+  const fb=document.getElementById('chain-fb');
+  if(!word){return;}
+  if(!word.startsWith(chainS.currentLetter)){
+    fb.textContent=`❌ «${chainS.currentLetter}» әрпінен басталуы керек!`;fb.className='gfb err';sfx.wrong();return;
+  }
+  if(chainS.used.includes(word)){
+    fb.textContent='❌ Бұл сөз бұрын қолданылды!';fb.className='gfb err';sfx.wrong();return;
+  }
+  if(!chainToponyms.includes(word)){
+    fb.textContent='❌ Танылмаған топоним. Тағы байқап көр!';fb.className='gfb err';sfx.wrong();return;
+  }
+  chainS.used.push(word);chainS.score++;
+  chainS.currentLetter=word[word.length-1];
+  document.getElementById('chain-score').textContent=`Ұпай: ${chainS.score}`;
+  document.getElementById('chain-letter').textContent=chainS.currentLetter;
+  fb.textContent=`✅ Дұрыс! Жалғастыр!`;fb.className='gfb ok';
+  addChainTag(word,false);sfx.correct();
+  // Reset timer on correct answer
+  chainS.timeLeft=30;
+  document.getElementById('chain-timer').textContent='30';
+  document.getElementById('chain-timer').className='chain-timer';
+}
+function endChain(){
+  chainS.running=false;
+  const fb=document.getElementById('chain-fb');
+  fb.textContent=`⏰ Уақыт бітті! Жалпы ұпай: ${chainS.score}`;fb.className='gfb err';
+  document.getElementById('chain-done').style.display='flex';sfx.win();
+}
+
+// ══════════════════════════════════════════════
+//  9. SORT GAME
+// ══════════════════════════════════════════════
+let sortS={};
+function initSort(){
+  document.getElementById('sort-done').style.display='none';
+  document.getElementById('sort-fb').textContent='';document.getElementById('sort-fb').className='gfb';
+  sortS={data:shuffle([...sortData]),idx:0,score:0,streak:0};
+  renderSort();
+}
+function renderSort(){
+  const{data,idx}=sortS;
+  document.getElementById('sort-prog').style.width=(idx/data.length*100)+'%';
+  document.getElementById('sort-counter').textContent=`${idx+1} / ${data.length}`;
+  document.getElementById('sort-word').textContent=data[idx].name;
+  document.getElementById('sort-hint').textContent='💬 '+data[idx].hint;
+  document.getElementById('sort-fb').textContent='';document.getElementById('sort-fb').className='gfb';
+  document.getElementById('sort-score').textContent=`${sortS.score} ұпай`;
+  document.getElementById('sort-streak').textContent=`Қатарлы дұрыс: ${sortS.streak}`;
+  document.querySelectorAll('.sort-btn').forEach(b=>b.disabled=false);
+}
+function answerSort(cat){
+  document.querySelectorAll('.sort-btn').forEach(b=>b.disabled=true);
+  const correct=sortS.data[sortS.idx].type;
+  const fb=document.getElementById('sort-fb');
+  const labels={oikonym:'Ойконим',hydronym:'Гидроним',oronym:'Ороним'};
+  if(cat===correct){
+    fb.textContent=`✅ Дұрыс! — ${labels[correct]}`;fb.className='gfb ok';
+    sortS.score+=1+Math.floor(sortS.streak/3);sortS.streak++;sfx.correct();
+  } else {
+    fb.textContent=`❌ Қате! Дұрыс: ${labels[correct]}`;fb.className='gfb err';
+    sortS.streak=0;sfx.wrong();
+  }
+  setTimeout(()=>{
+    sortS.idx++;
+    if(sortS.idx<sortS.data.length){renderSort();}
+    else{
+      document.getElementById('sort-prog').style.width='100%';
+      document.getElementById('sort-counter').textContent='Ойын аяқталды!';
+      document.getElementById('sort-word').textContent='';
+      document.getElementById('sort-hint').textContent='';
+      document.getElementById('sort-score').textContent=`${sortS.score} ұпай`;
+      document.getElementById('sort-done').style.display='flex';sfx.win();
+    }
+  },900);
+}
+
+// ══════════════════════════════════════════════
+//  10. MEMORY GAME
+// ══════════════════════════════════════════════
+let memS={};
+function initMemory(){
+  document.getElementById('mem-done').style.display='none';
+  document.getElementById('mem-score').style.display='none';
+  // Build 16 cards from 8 pairs
+  const cards=[];
+  memPairs.forEach((p,i)=>{
+    cards.push({id:i*2,   pairId:i,text:p.a,type:'term'});
+    cards.push({id:i*2+1, pairId:i,text:p.b,type:'def'});
+  });
+  memS={cards:shuffle(cards),flipped:[],matched:[],moves:0,blocked:false};
+  document.getElementById('mem-moves').textContent='Қозғалыс: 0';
+  document.getElementById('mem-pairs').textContent='0 / 8 жұп';
+  renderMemory();
+}
+function renderMemory(){
+  const el=document.getElementById('mem-grid');
+  const cols=window.innerWidth<500?3:4;
+  el.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+  el.innerHTML='';
+  memS.cards.forEach((card,i)=>{
+    const div=document.createElement('div');
+    div.className='mem-card';
+    div.dataset.idx=i;
+    if(memS.matched.includes(card.pairId)){
+      div.classList.add('flipped','matched');
+      div.textContent=card.text;
+    } else if(memS.flipped.includes(i)){
+      div.classList.add('flipped');
+      div.textContent=card.text;
+    } else {
+      div.innerHTML='<span class="mem-card-back">🗺️</span>';
+    }
+    div.onclick=()=>flipCard(i);
+    el.appendChild(div);
+  });
+}
+function flipCard(idx){
+  if(memS.blocked)return;
+  if(memS.flipped.includes(idx))return;
+  if(memS.matched.includes(memS.cards[idx].pairId))return;
+  memS.flipped.push(idx);
+  renderMemory();
+  if(memS.flipped.length===2){
+    memS.moves++;
+    document.getElementById('mem-moves').textContent=`Қозғалыс: ${memS.moves}`;
+    memS.blocked=true;
+    const[a,b]=memS.flipped;
+    const cA=memS.cards[a],cB=memS.cards[b];
+    if(cA.pairId===cB.pairId&&cA.type!==cB.type){
+      // Match!
+      setTimeout(()=>{
+        memS.matched.push(cA.pairId);memS.flipped=[];memS.blocked=false;
+        document.getElementById('mem-pairs').textContent=`${memS.matched.length} / 8 жұп`;
+        renderMemory();sfx.correct();
+        if(memS.matched.length===memPairs.length){
+          const sc=document.getElementById('mem-score');
+          sc.textContent=`🏆 Барлық жұп табылды! ${memS.moves} қозғалыс`;
+          sc.style.display='inline-block';
+          document.getElementById('mem-done').style.display='flex';sfx.win();
+        }
+      },500);
+    } else {
+      // No match
+      setTimeout(()=>{
+        // Shake animation
+        [a,b].forEach(i=>{
+          const el=document.getElementById('mem-grid').children[i];
+          if(el){el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);}
+        });
+        memS.flipped=[];memS.blocked=false;
+        setTimeout(()=>renderMemory(),420);sfx.wrong();
+      },700);
+    }
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+:root {
+    --primary: #00796b;
+    --accent: #26a69a;
+    --sand: #f8f3e7;
+    --text-dark: #1a1a1a;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    color: var(--text-dark);
+    background: linear-gradient(180deg, #e0f7fa 0%, #f8f3e7 100%);
+    scroll-behavior: smooth;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    overflow-x: hidden;
+}
+
+/* === HEADER === */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.7rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* === NAVIGATION === */
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: 0.3s;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* === DROPDOWN === */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 10px 0;
+    min-width: 180px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 2000;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--text-dark);
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.dropdown-menu li a:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* показать меню при наведении */
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* === HERO === */
+.hero {
+    height: 100vh;
+    background: url('images/ishim12.jpeg') center center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    color: white;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    padding: 0 20px;
+}
+
+.hero h2 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    opacity: 0.95;
+}
+
+/* === MAIN / SECTION FIX === */
+main {
+    padding-top: 100px; /* чтобы контент не лез под фиксированный header */
+}
+
+.section {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 50px 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+}
+
+.section h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+/* === FOOTER === */
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 1rem;
+    margin-top: 100px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 700px) {
+    .hero h2 {
+        font-size: 2rem;
+    }
+    .nav ul {
+        gap: 15px;
+    }
+    .section {
+        margin: 40px 15px;
+        padding: 35px 20px;
+    }
+}
+
+
+/* === PAGE HERO (для внутренних страниц) === */
+.page-hero {
+    height: 45vh;
+    background: linear-gradient(180deg, rgba(0,121,107,0.75), rgba(0,121,107,0.3)),
+    url('images/hero-bg.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    border-bottom: 3px solid var(--accent);
+}
+
+.page-hero h2 {
+    font-size: 2.5rem;
+    z-index: 2;
+}
+
+.page-hero p {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Чтобы секции не прилипали к верху */
+main {
+    padding-top: 90px;
+}
+
+/* Для плавного появления */
+.fade-in {
+    animation: fadeIn 1s ease forwards;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* === HERO IMAGE ENHANCEMENT (обновлённое) === */
+.hero {
+    position: relative;
+    height: 100vh;
+    background: url('images/ishim12.jpeg') center center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    filter: contrast(1.05) brightness(1.1) saturate(1.1);
+}
+
+/* легкое затемнение, теперь фото лучше видно */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25); /* раньше было 0.45 */
+    z-index: 1;
+}
+
+/* тонкая серая сетка */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+            linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* контент поверх */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 700px;
+    padding: 0 20px;
+    animation: fadeInHero 1.2s ease-out;
+}
+
+/* эффект при наведении */
+.hero:hover {
+    transform: scale(1.01);
+    filter: contrast(1.05) brightness(0.95);
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* анимация появления текста */
+@keyframes fadeInHero {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/* === СЕКЦИЯ СЛАЙДЕРА === */
+.media-preview {
+    display: block; /* Важно: элементы идут сверху вниз */
+    padding: 60px 20px;
+    background: #f4f8f9;
+    text-align: center; /* Центрируем заголовок и слайдер */
+    overflow: hidden; /* На всякий случай скрываем лишнее на странице */
+}
+
+/* Заголовок над каруселью */
+.media-preview h2 {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 40px; /* Отступ от текста до фото */
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* === САМА КАРУСЕЛЬ (ОКНО) === */
+.carousel-container {
+    position: relative;
+    /* Размеры "как телефон, но шире" */
+    max-width: 450px; /* Ширина */
+    height: 700px;    /* Высота */
+    width: 100%;      /* Чтобы на мобильных не вылезало */
+
+    margin: 0 auto;   /* Строго по центру */
+    border-radius: 20px;
+    overflow: hidden; /* ГЛАВНОЕ: Обрезает всё, что не влезает в рамку */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    background: #000; /* Черный фон, если картинка не прогрузится */
+    border: 4px solid white; /* Белая рамка */
+}
+
+/* Лента, которая двигается */
+.carousel-track {
+    display: flex; /* Выстраиваем слайды в ряд */
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out; /* Плавность прокрутки */
+}
+
+/* Один слайд */
+.carousel-slide {
+    /* ГЛАВНЫЙ ФИКС: Слайд не может быть меньше ширины контейнера */
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Картинка внутри слайда */
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover; /* Заполняет всё пространство, обрезая лишние края */
+}
+
+/* Текст на фото */
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Кнопки управления */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    color: white;
+    border: none;
+    font-size: 1.8rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn:hover {
+    background: white;
+    color: var(--primary);
+}
+
+.prev-btn { left: 15px; }
+.next-btn { right: 15px; }
+
+/* Адаптив для мобильных телефонов */
+@media (max-width: 500px) {
+    .carousel-container {
+        height: 550px; /* Чуть ниже на маленьких экранах */
+    }
+}
