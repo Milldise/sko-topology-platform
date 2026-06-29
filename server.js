@@ -10,7 +10,7 @@ const pool = new Pool({
     user: 'postgres',
     host: 'localhost',
     database: 'toponyms_db_new',
-    password: 'Zach5461',
+    password: 'enter-your-password',
     port: 5432,
 });
 
